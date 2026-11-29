@@ -3,283 +3,467 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Explore endangered wildlife and conservation in the Visayas.">
+    <meta name="description" content="Explore endangered wildlife and native plants of the Visayas, Philippines.">
 
-  <title>WildVisayas | Explore Wildlife</title>
+    <title>Explore Wildlife & Plants | WildVisayas</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
-  <script src="population_simulator.js" defer></script>
-  <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+    <script src="population_simulator.js" defer></script>
+    <script src="plants.js" defer></script>
 </head>
 
 <body>
 
-  <header class="navbar">
+    <!-- NAVIGATION -->
 
-    <a href="index.html" class="logo">
-      <span class="logo-icon">✳</span> WildVisayas
-    </a>
+    <header class="navbar">
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation"
-      aria-expanded="false">☰</button>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✳</span> WildVisayas
+        </a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="#wildlife">Wildlife</a>
-      <a href="#simulator">Simulator</a>
-      <a href="#mission">Our Mission</a>
-      <a href="#action" class="nav-cta">Take Action ↗</a>
-    </nav>
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
 
-  </header>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="#wildlife">Wildlife</a>
+            <a href="#plants">Plants</a>
+            <a href="#mission">Our Mission</a>
+            <a href="#action" class="nav-cta">Take Action ↗</a>
+        </nav>
 
-  <main>
+    </header>
 
-    <!-- WILDLIFE CAROUSEL -->
+    <main>
 
-    <section class="wildlife-section" id="wildlife">
+        <!-- WILDLIFE CAROUSEL -->
 
-      <div class="section-heading">
+        <section class="wildlife-section" id="wildlife">
 
-        <div>
-          <span class="eyebrow">MEET THE WILDLIFE</span>
-          <h2>Faces of the <em>forest.</em></h2>
-          <p>
-            Explore some of the extraordinary animals
-            that need our protection.
-          </p>
-        </div>
+            <div class="section-heading">
 
-        <div class="carousel-controls">
-          <button id="prevBtn" aria-label="Previous animal">←</button>
-          <button id="nextBtn" aria-label="Next animal">→</button>
-        </div>
+                <div>
+                    <span class="eyebrow">MEET THE WILDLIFE</span>
+                    <h2>Faces of the <em>forest.</em></h2>
+                    <p>
+                        Explore some of the extraordinary animals
+                        that need our protection.
+                    </p>
+                </div>
 
-      </div>
+                <div class="carousel-controls">
+                    <button id="prevBtn" aria-label="Previous animal">←</button>
+                    <button id="nextBtn" aria-label="Next animal">→</button>
+                </div>
 
-      <div class="animal-card">
+            </div>
 
-        <div class="animal-image-wrapper">
+            <div class="animal-card">
 
-          <img id="animalImage"
-            src="images/visayan-hornbill.jpeg"
-            alt="Visayan Hornbill">
+                <div class="animal-image-wrapper">
 
-          <span class="image-tag">
-            VISAYAS · PHILIPPINES
-          </span>
+                    <img id="animalImage"
+                        src="images/visayan-hornbill.jpeg"
+                        alt="Visayan Hornbill">
 
-        </div>
+                    <span class="image-tag">
+                        VISAYAS · PHILIPPINES
+                    </span>
 
-        <div class="animal-content">
+                </div>
 
-          <span class="animal-number" id="animalNumber">
-            01 / 05
-          </span>
+                <div class="animal-content">
 
-          <span class="status" id="animalStatus">
-            ENDANGERED
-          </span>
+                    <span class="animal-number" id="animalNumber">
+                        01 / 07
+                    </span>
 
-          <h3 id="animalName">Visayan Hornbill</h3>
+                    <span class="status" id="animalStatus">
+                        ENDANGERED
+                    </span>
 
-          <p class="scientific-name" id="scientificName">
-            Penelopides panini
-          </p>
+                    <h3 id="animalName">Visayan Hornbill</h3>
 
-          <p class="animal-description" id="animalDescription"></p>
+                    <p class="scientific-name" id="scientificName">
+                        Penelopides panini
+                    </p>
 
-          <button class="learn-btn" id="learnMoreBtn"
-            aria-expanded="false"
-            aria-controls="animalDetails">
+                    <p class="animal-description" id="animalDescription"></p>
 
-            Discover their story
-            <span id="expandIcon">＋</span>
+                    <button class="learn-btn" id="learnMoreBtn"
+                        aria-expanded="false"
+                        aria-controls="animalDetails">
 
-          </button>
+                        Discover their story
+                        <span id="expandIcon">＋</span>
 
-          <div class="animal-details" id="animalDetails" hidden>
+                    </button>
 
-            <h4>Habitat</h4>
-            <p id="animalHabitat"></p>
+                    <div class="animal-details" id="animalDetails" hidden>
 
-            <h4>Threats</h4>
-            <p id="animalThreats"></p>
+                        <h4>Habitat</h4>
+                        <p id="animalHabitat"></p>
 
-            <h4>Why they matter</h4>
-            <p id="animalImportance"></p>
+                        <h4>Threats</h4>
+                        <p id="animalThreats"></p>
 
-          </div>
+                        <h4>Why they matter</h4>
+                        <p id="animalImportance"></p>
 
-        </div>
+                    </div>
 
-      </div>
+                </div>
 
-      <div class="carousel-dots" id="carouselDots"
-        aria-label="Choose featured animal"></div>
+            </div>
 
-    </section>
+            <div class="carousel-dots" id="carouselDots"
+                aria-label="Choose featured animal"></div>
 
+        </section>
 
-    <!-- OUR MISSION -->
 
-    <section class="mission-section" id="mission">
+        <!-- OUR MISSION -->
 
-      <div class="mission-label">
+        <section class="mission-section" id="mission">
 
-        <span class="eyebrow">OUR PURPOSE</span>
+            <div class="mission-label">
 
-        <h2>
-          Nature needs<br>
-          <em>our voices.</em>
-        </h2>
+                <span class="eyebrow">OUR PURPOSE</span>
 
-      </div>
+                <h2>
+                    Nature needs<br>
+                    <em>our voices.</em>
+                </h2>
 
-      <div class="mission-content">
+            </div>
 
-        <p>
-          The Visayas is home to wildlife found nowhere else
-          on Earth. Yet habitat destruction, hunting, and
-          other human pressures threaten their survival.
-        </p>
+            <div class="mission-content">
 
-        <p>
-          WildVisayas exists to inspire awareness,
-          appreciation, and responsible action for
-          endangered species. Because protecting nature
-          begins with understanding it.
-        </p>
+                <p>
+                    The Visayas is home to wildlife and plants found
+                    nowhere else on Earth. Yet habitat destruction,
+                    hunting, illegal collection, and other human
+                    pressures threaten their survival.
+                </p>
 
-      </div>
+                <p>
+                    WildVisayas exists to inspire awareness,
+                    appreciation, and responsible action for
+                    endangered species and native plants.
+                    Because protecting nature begins with understanding it.
+                </p>
 
-    </section>
+            </div>
 
+        </section>
 
-    <!-- POPULATION SIMULATOR -->
 
-    <section class="simulator-section" id="simulator">
+        <!-- WILDLIFE POPULATION SIMULATOR -->
 
-      <div class="section-heading">
+        <section class="simulator-section" id="simulator">
 
-        <div>
-          <span class="eyebrow">EXPLORE THE FUTURE</span>
+            <div class="section-heading">
 
-          <h2>
-            Can we save <em>their future?</em>
-          </h2>
+                <div>
+                    <span class="eyebrow">EXPLORE THE FUTURE</span>
 
-          <p>
-            Simulate how forest conservation and environmental
-            threats may influence wildlife populations.
-          </p>
-        </div>
+                    <h2>
+                        Can we save <em>their future?</em>
+                    </h2>
 
-      </div>
+                    <p>
+                        Simulate how forest conservation and
+                        environmental threats may influence
+                        wildlife populations.
+                    </p>
+                </div>
 
-      <div class="simulator-container">
+            </div>
 
-        <div class="simulator-controls">
+            <div class="simulator-container">
 
-          <h3>Population Simulator</h3>
+                <div class="simulator-controls">
 
-          <label for="speciesSelect">Select a species</label>
+                    <h3>Population Simulator</h3>
 
-          <select id="speciesSelect">
-            <option value="0">Visayan Hornbill</option>
-            <option value="1">Visayan Spotted Deer</option>
-            <option value="2">Visayan Warty Pig</option>
-            <option value="3">Dulungan</option>
-            <option value="4">Negros Bleeding-heart Dove</option>
-            <option value="5">Panay Monitor Lizard</option>
-            <option value="6">Philippine Tarsier</option>
-          </select>
+                    <label for="speciesSelect">Select a species</label>
 
-          <label for="forestInput">
-            Protected Forest Cover:
-            <span id="forestDisplay">65%</span>
-          </label>
+                    <select id="speciesSelect">
+                        <option value="0">Visayan Hornbill</option>
+                        <option value="1">Visayan Spotted Deer</option>
+                        <option value="2">Visayan Warty Pig</option>
+                        <option value="3">Dulungan</option>
+                        <option value="4">Negros Bleeding-heart Dove</option>
+                        <option value="5">Panay Monitor Lizard</option>
+                        <option value="6">Philippine Tarsier</option>
+                    </select>
 
-          <input type="range" id="forestInput"
-            min="10" max="100" value="65">
+                    <label for="forestInput">
+                        Protected Forest Cover:
+                        <span id="forestDisplay">65%</span>
+                    </label>
 
-          <label for="threatInput">
-            Poaching and Habitat Threat:
-            <span id="threatDisplay">30%</span>
-          </label>
+                    <input type="range" id="forestInput"
+                        min="10" max="100" value="65">
 
-          <input type="range" id="threatInput"
-            min="0" max="80" value="30">
+                    <label for="threatInput">
+                        Poaching and Habitat Threat:
+                        <span id="threatDisplay">30%</span>
+                    </label>
 
-          <button type="button" id="runSimulation">
-            Run Simulation ↗
-          </button>
+                    <input type="range" id="threatInput"
+                        min="0" max="80" value="30">
 
-        </div>
+                    <button type="button" id="runSimulation">
+                        Run Simulation ↗
+                    </button>
 
-        <div class="simulator-results">
+                </div>
 
-          <span class="eyebrow">SIMULATION RESULTS</span>
+                <div class="simulator-results">
 
-          <div id="simulationOutput">
+                    <span class="eyebrow">SIMULATION RESULTS</span>
 
-            <h3>Ready to explore?</h3>
+                    <div id="simulationOutput">
+
+                        <h3>Ready to explore?</h3>
+
+                        <p>
+                            Select a species and adjust the environmental
+                            conditions to see its projected population.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="populationChart"></canvas>
+                    </div>
+
+                    <p class="disclaimer">
+                        Educational model only. Results are illustrative
+                        and are not actual wildlife population estimates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANT GALLERY -->
+
+        <section class="wildlife-section" id="plants">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">NATIVE FLORA</span>
+
+                    <h2>
+                        Discover the <em>plants.</em>
+                    </h2>
+
+                    <p>
+                        Explore the remarkable plants of the Philippines
+                        and discover their importance to nature.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="plant-grid" id="plantGrid"></div>
+
+        </section>
+
+
+        <!-- PLANT IDENTIFICATION -->
+
+        <section class="simulator-section" id="plant-identification">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE NATURE</span>
+
+                    <h2>
+                        Identify a <em>plant.</em>
+                    </h2>
+
+                    <p>
+                        Select its characteristics to find a possible match.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="plant-tools">
+
+                <label for="leafType">Leaf characteristics</label>
+
+                <select id="leafType">
+                    <option value="1">Large leaves</option>
+                    <option value="2">Small leaves</option>
+                </select>
+
+                <label for="plantType">Plant characteristics</label>
+
+                <select id="plantType">
+                    <option value="5">Tree</option>
+                    <option value="3">Flowering plant</option>
+                    <option value="4">Orchid</option>
+                </select>
+
+                <button type="button" id="identifyBtn">
+                    Identify Plant
+                </button>
+
+                <div id="identifyResult"></div>
+
+                <p class="disclaimer">
+                    This is an educational matching tool, not a
+                    scientific plant identification system.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANT GROWTH SIMULATOR -->
+
+        <section class="simulator-section" id="plant-simulator">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">GROW WITH NATURE</span>
+
+                    <h2>
+                        Watch plants <em>grow.</em>
+                    </h2>
+
+                    <p>
+                        Explore how environmental conditions affect
+                        plant growth.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="plant-tools">
+
+                <label for="sunlight">Sunlight (%)</label>
+
+                <input type="range" id="sunlight"
+                    min="0" max="100" value="70">
+
+                <span id="sunlightDisplay">70%</span>
+
+                <label for="water">Water (%)</label>
+
+                <input type="range" id="water"
+                    min="0" max="100" value="70">
+
+                <span id="waterDisplay">70%</span>
+
+                <label for="soil">Soil quality (%)</label>
+
+                <input type="range" id="soil"
+                    min="0" max="100" value="70">
+
+                <span id="soilDisplay">70%</span>
+
+                <label for="days">Number of days</label>
+
+                <input type="number" id="days"
+                    min="0" max="365" value="30">
+
+                <button type="button" id="growBtn">
+                    Simulate Growth
+                </button>
+
+                <div id="growthResult"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANT CONSERVATION -->
+
+        <section class="mission-section" id="plant-conservation">
+
+            <div class="mission-label">
+
+                <span class="eyebrow">PROTECT OUR FLORA</span>
+
+                <h2>
+                    Every plant<br>
+                    <em>matters.</em>
+                </h2>
+
+            </div>
+
+            <div class="mission-content">
+
+                <p>
+                    Native plants provide food, shelter, and ecological
+                    balance for wildlife and communities.
+                </p>
+
+                <p>
+                    Protecting forests, planting native species, and
+                    preventing illegal plant collection help preserve
+                    our natural heritage for future generations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TAKE ACTION -->
+
+        <section class="action-section" id="action">
+
+            <span class="eyebrow">BE PART OF THE CHANGE</span>
+
+            <h2>
+                Small actions.<br>
+                <em>Lasting impact.</em>
+            </h2>
 
             <p>
-              Select a species and adjust the environmental
-              conditions to see its projected population.
+                Share what you learn, respect wildlife habitats,
+                support conservation organizations, plant native
+                species, and inspire others to care.
             </p>
 
-          </div>
+            <a href="#wildlife" class="light-btn">
+                Explore Wildlife ↗
+            </a>
 
-        </div>
+        </section>
 
-      </div>
-
-    </section>
+    </main>
 
 
-    <!-- TAKE ACTION -->
+    <!-- FOOTER -->
 
-    <section class="action-section" id="action">
-
-      <span class="eyebrow">BE PART OF THE CHANGE</span>
-
-      <h2>
-        Small actions.<br>
-        <em>Lasting impact.</em>
-      </h2>
-
-      <p>
-        Share what you learn, respect wildlife habitats,
-        support conservation organizations, and inspire
-        others to care.
-      </p>
-
-      <a href="#wildlife" class="light-btn">
-        Explore Wildlife ↗
-      </a>
-
-    </section>
-
-  </main>
-
-  <footer>
-
-    <strong>✳ WildVisayas</strong>
-
-    <span>For the wild. For the future.</span>
-
-    <small>
-      Educational conservation awareness project · 2026
-    </small>
-
-  </footer>
+    <footer>
+        <strong>✳ WildVisayas</strong>
+        <span>For the wild. For the future.</span>
+        <small>Educational conservation awareness project · 2026</small>
+    </footer>
 
 </body>
 </html>
