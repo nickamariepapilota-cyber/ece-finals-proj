@@ -580,7 +580,6 @@ if (plantGrid) {
 
 // ========================================
 // 5. PLANT IDENTIFICATION AND GROWTH
-// Load the C module once for both tools
 // ========================================
 
 const identifyBtn = document.getElementById("identifyBtn");
@@ -602,6 +601,9 @@ const soilDisplay = document.getElementById("soilDisplay");
 
 let plantModule = null;
 
+
+// LOAD PLANT WEBASSEMBLY MODULE ONCE
+
 async function initializePlantTools() {
   if (!identifyBtn && !growBtn) return;
 
@@ -612,11 +614,13 @@ async function initializePlantTools() {
     console.error("createPlantTools is unavailable. Check plant_tools.js.");
 
     if (identifyResult) {
-      identifyResult.textContent = "Plant identification is unavailable. Check plant_tools.js.";
+      identifyResult.textContent =
+        "Plant identification is unavailable. Check plant_tools.js.";
     }
 
     if (growthResult) {
-      growthResult.textContent = "Growth simulator is unavailable. Check plant_tools.js.";
+      growthResult.textContent =
+        "Growth simulator is unavailable. Check plant_tools.js.";
     }
 
     return;
@@ -625,17 +629,22 @@ async function initializePlantTools() {
   try {
     plantModule = await createPlantTools();
 
+    console.log("Plant WebAssembly module loaded successfully.");
+
     if (identifyBtn) identifyBtn.disabled = false;
     if (growBtn) growBtn.disabled = false;
+
   } catch (error) {
     console.error("Plant tools initialization failed:", error);
 
     if (identifyResult) {
-      identifyResult.textContent = "Plant identification is currently unavailable.";
+      identifyResult.textContent =
+        "Unable to load plant identification. Check plant_tools.wasm.";
     }
 
     if (growthResult) {
-      growthResult.textContent = "Growth simulator is currently unavailable.";
+      growthResult.textContent =
+        "Unable to load plant growth. Check plant_tools.wasm.";
     }
   }
 }
@@ -645,7 +654,14 @@ async function initializePlantTools() {
 
 if (identifyBtn) {
   identifyBtn.addEventListener("click", () => {
-    if (!plantModule) return;
+
+    if (!plantModule) {
+      if (identifyResult) {
+        identifyResult.textContent =
+          "Plant module is still loading. Please wait.";
+      }
+      return;
+    }
 
     if (!leafType || !plantType || !identifyResult) return;
 
@@ -654,22 +670,40 @@ if (identifyBtn) {
 
     const result = plantModule._identify_plant(leaf, type);
 
+    // These names correspond to the three return values
+    // of the existing plants.c identification function.
     const names = {
-      1: "Philippine Teak",
-      2: "Rafflesia",
+      1: "Narra",
+      2: "Rafflesia speciosa",
       3: "Waling-waling"
     };
 
-    identifyResult.innerHTML = result
-      ? `<h3>Possible Match: ${names[result]}</h3>
-         <p>This is a characteristic-based demonstration,
-         not a verified plant identification.</p>`
-      : "<h3>No matching plant found.</h3>";
+    if (names[result]) {
+      identifyResult.innerHTML = `
+        <h3>Possible Match: ${names[result]}</h3>
+        <p>
+          This result is based on the selected plant
+          characteristics in the educational model.
+        </p>
+        <small>
+          This is not a scientific identification or
+          image-recognition system.
+        </small>
+      `;
+    } else {
+      identifyResult.innerHTML = `
+        <h3>No Matching Plant Found</h3>
+        <p>
+          The selected characteristics do not match
+          the combinations in the current database.
+        </p>
+      `;
+    }
   });
 }
 
 
-// PLANT GROWTH SLIDER LABELS
+// UPDATE PLANT GROWTH SLIDER LABELS
 
 if (sunlightInput && sunlightDisplay) {
   sunlightInput.addEventListener("input", () => {
@@ -694,7 +728,14 @@ if (soilInput && soilDisplay) {
 
 if (growBtn) {
   growBtn.addEventListener("click", () => {
-    if (!plantModule) return;
+
+    if (!plantModule) {
+      if (growthResult) {
+        growthResult.textContent =
+          "Plant module is still loading. Please wait.";
+      }
+      return;
+    }
 
     if (
       !sunlightInput ||
@@ -709,9 +750,15 @@ if (growBtn) {
     const soil = Number(soilInput.value);
     const days = Number(daysInput.value);
 
-    if (!Number.isInteger(days) || days < 0 || days > 365) {
-      growthResult.textContent =
-        "Enter a number of days between 0 and 365.";
+    if (
+      !Number.isInteger(days) ||
+      days < 0 ||
+      days > 365
+    ) {
+      growthResult.innerHTML = `
+        <h3>Invalid Simulation Period</h3>
+        <p>Please enter a whole number between 0 and 365 days.</p>
+      `;
       return;
     }
 
@@ -724,17 +771,32 @@ if (growBtn) {
 
     growthResult.innerHTML = `
       <h3>Plant Growth Result</h3>
-      <p>Sunlight: ${sunlight}%</p>
-      <p>Water: ${water}%</p>
-      <p>Soil Quality: ${soil}%</p>
-      <h2>${growth.toFixed(2)} growth points</h2>
-      <p>Simulation period: ${days} days</p>
+
+      <div class="growth-value">
+        ${growth.toFixed(2)}
+      </div>
+
+      <h4>Growth Points</h4>
+
+      <p>Simulation Period: ${days} days</p>
+
+      <p>
+        Sunlight: ${sunlight}%<br>
+        Water: ${water}%<br>
+        Soil Quality: ${soil}%
+      </p>
+
+      <small>
+        Growth Points are educational model results,
+        not actual plant height or growth in centimeters.
+      </small>
     `;
   });
 }
 
 
-// Initialize plant tools once
+// INITIALIZE THE PLANT MODULE ONLY ONCE
+
 initializePlantTools();
 
 
