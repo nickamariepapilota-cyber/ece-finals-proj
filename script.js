@@ -74,14 +74,37 @@ const animals = [
 
 
 // ========================================
-// 1. WILDLIFE CAROUSEL
-// Runs only on wildlife.html
+// 1. MOBILE NAVIGATION
+// ========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+
+// ========================================
+// 2. WILDLIFE CAROUSEL
 // ========================================
 
 const animalImage = document.getElementById("animalImage");
 
 if (animalImage) {
-
   let currentIndex = 0;
 
   const animalName = document.getElementById("animalName");
@@ -96,47 +119,49 @@ if (animalImage) {
   const learnMoreBtn = document.getElementById("learnMoreBtn");
   const expandIcon = document.getElementById("expandIcon");
   const dotsContainer = document.getElementById("carouselDots");
-
   const nextBtn = document.getElementById("nextBtn");
   const prevBtn = document.getElementById("prevBtn");
 
   function showAnimal(index) {
-
     currentIndex = (index + animals.length) % animals.length;
-
     const animal = animals[currentIndex];
 
     animalImage.src = animal.image;
     animalImage.alt = animal.name;
 
-    animalName.textContent = animal.name;
-    scientificName.textContent = animal.scientific;
-    animalStatus.textContent = animal.status;
+    if (animalName) animalName.textContent = animal.name;
+    if (scientificName) scientificName.textContent = animal.scientific;
+    if (animalStatus) animalStatus.textContent = animal.status;
 
-    animalNumber.textContent =
-      String(currentIndex + 1).padStart(2, "0") +
-      " / " +
-      String(animals.length).padStart(2, "0");
+    if (animalNumber) {
+      animalNumber.textContent =
+        String(currentIndex + 1).padStart(2, "0") +
+        " / " +
+        String(animals.length).padStart(2, "0");
+    }
 
-    animalDescription.textContent = animal.description;
-    animalHabitat.textContent = animal.habitat;
-    animalThreats.textContent = animal.threats;
-    animalImportance.textContent = animal.importance;
+    if (animalDescription) animalDescription.textContent = animal.description;
+    if (animalHabitat) animalHabitat.textContent = animal.habitat;
+    if (animalThreats) animalThreats.textContent = animal.threats;
+    if (animalImportance) animalImportance.textContent = animal.importance;
 
-    animalDetails.hidden = true;
+    if (animalDetails) animalDetails.hidden = true;
 
-    learnMoreBtn.setAttribute("aria-expanded", "false");
-    expandIcon.textContent = "＋";
+    if (learnMoreBtn) {
+      learnMoreBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (expandIcon) expandIcon.textContent = "＋";
 
     updateDots();
   }
 
   function updateDots() {
+    if (!dotsContainer) return;
 
     dotsContainer.innerHTML = "";
 
     animals.forEach((animal, index) => {
-
       const dot = document.createElement("button");
 
       dot.type = "button";
@@ -147,87 +172,38 @@ if (animalImage) {
         dot.setAttribute("aria-current", "true");
       }
 
-      dot.addEventListener("click", () => {
-        showAnimal(index);
-      });
-
+      dot.addEventListener("click", () => showAnimal(index));
       dotsContainer.appendChild(dot);
-
     });
   }
 
-  nextBtn.addEventListener("click", () => {
-    showAnimal(currentIndex + 1);
-  });
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => showAnimal(currentIndex + 1));
+  }
 
-  prevBtn.addEventListener("click", () => {
-    showAnimal(currentIndex - 1);
-  });
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => showAnimal(currentIndex - 1));
+  }
 
-  learnMoreBtn.addEventListener("click", () => {
+  if (learnMoreBtn && animalDetails) {
+    learnMoreBtn.addEventListener("click", () => {
+      const willOpen = animalDetails.hidden;
+      animalDetails.hidden = !willOpen;
 
-    const willOpen = animalDetails.hidden;
+      learnMoreBtn.setAttribute("aria-expanded", String(willOpen));
 
-    animalDetails.hidden = !willOpen;
-
-    learnMoreBtn.setAttribute(
-      "aria-expanded",
-      String(willOpen)
-    );
-
-    expandIcon.textContent = willOpen ? "−" : "＋";
-
-  });
-
-  // Display first animal
-  showAnimal(0);
-
-}
-
-
-// ========================================
-// 2. MOBILE NAVIGATION
-// Runs on pages containing navigation
-// ========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-
-  menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("open");
-
-      menuToggle.setAttribute("aria-expanded", "false");
-
-      menuToggle.textContent = "☰";
-
+      if (expandIcon) {
+        expandIcon.textContent = willOpen ? "−" : "＋";
+      }
     });
+  }
 
-  });
-
+  showAnimal(0);
 }
 
 
 // ========================================
-// 3. C POPULATION SIMULATOR
-// Runs only on wildlife.html
+// 3. WILDLIFE POPULATION SIMULATOR
 // ========================================
 
 const speciesSelect = document.getElementById("speciesSelect");
@@ -247,13 +223,11 @@ if (
   runSimulation &&
   simulationOutput
 ) {
-
   let populationModule = null;
   let outcomePieChart = null;
   let habitatPieChart = null;
 
   function destroySimulatorCharts() {
-
     if (outcomePieChart) {
       outcomePieChart.destroy();
       outcomePieChart = null;
@@ -263,11 +237,9 @@ if (
       habitatPieChart.destroy();
       habitatPieChart = null;
     }
-
   }
 
   function renderSimulatorCharts(initialPop, finalPop, forest, threat) {
-
     destroySimulatorCharts();
 
     if (typeof Chart !== "function") return;
@@ -280,47 +252,22 @@ if (
     const roundedFinal = Math.max(0, Math.round(finalPop));
     const delta = roundedFinal - initialPop;
 
-    let outcomeLabels;
-    let outcomeValues;
-    let outcomeColors;
+    const outcomeLabels = delta < 0
+      ? ["Projected Survivors (Yr 10)", "Projected Loss"]
+      : ["Initial Baseline", "Net 10-Yr Gain"];
 
-    if (delta < 0) {
+    const outcomeValues = delta < 0
+      ? [roundedFinal, Math.abs(delta)]
+      : [initialPop, delta];
 
-      outcomeLabels = [
-        "Projected Survivors (Yr 10)",
-        "Projected Loss"
-      ];
-
-      outcomeValues = [
-        roundedFinal,
-        Math.abs(delta)
-      ];
-
-      outcomeColors = ["#2e6f40", "#c85a32"];
-
-    } else {
-
-      outcomeLabels = [
-        "Initial Baseline",
-        "Net 10-Yr Gain"
-      ];
-
-      outcomeValues = [
-        initialPop,
-        delta
-      ];
-
-      outcomeColors = ["#2e6f40", "#5ca469"];
-
-    }
+    const outcomeColors = delta < 0
+      ? ["#2e6f40", "#c85a32"]
+      : ["#2e6f40", "#5ca469"];
 
     outcomePieChart = new Chart(outcomeCanvas.getContext("2d"), {
-
       type: "pie",
-
       data: {
         labels: outcomeLabels,
-
         datasets: [{
           data: outcomeValues,
           backgroundColor: outcomeColors,
@@ -328,14 +275,10 @@ if (
           borderWidth: 2
         }]
       },
-
       options: {
-
         responsive: true,
         maintainAspectRatio: true,
-
         plugins: {
-
           legend: {
             position: "bottom",
             labels: {
@@ -343,70 +286,31 @@ if (
               padding: 12,
               font: { size: 12 }
             }
-          },
-
-          tooltip: {
-
-            callbacks: {
-
-              label: (ctx) => {
-
-                const total =
-                  ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-
-                const val = ctx.parsed;
-                const pct = ((val / total) * 100).toFixed(1);
-
-                return ` ${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
-
-              }
-
-            }
-
           }
-
         }
-
       }
-
     });
 
     const unprotectedForest = Math.max(0, 100 - forest);
 
     habitatPieChart = new Chart(habitatCanvas.getContext("2d"), {
-
       type: "pie",
-
       data: {
-
         labels: [
           `Protected Forest (${forest}%)`,
           `Unprotected Area (${unprotectedForest}%)`
         ],
-
         datasets: [{
-
           data: [forest, unprotectedForest],
-
-          backgroundColor: [
-            "#245c36",
-            "#d9822b"
-          ],
-
+          backgroundColor: ["#245c36", "#d9822b"],
           borderColor: "#ffffff",
           borderWidth: 2
-
         }]
-
       },
-
       options: {
-
         responsive: true,
         maintainAspectRatio: true,
-
         plugins: {
-
           legend: {
             position: "bottom",
             labels: {
@@ -414,51 +318,26 @@ if (
               padding: 12,
               font: { size: 12 }
             }
-          },
-
-          tooltip: {
-
-            callbacks: {
-
-              label: (ctx) => {
-                return ` ${ctx.label} · Threat Level: ${threat}%`;
-              }
-
-            }
-
           }
-
         }
-
       }
-
     });
-
   }
 
-
-  // LOAD COMPILED C PROGRAM
-
   async function initializeSimulator() {
-
     runSimulation.disabled = true;
 
     if (typeof createPopulationSimulator !== "function") {
-
       simulationOutput.innerHTML =
         "<h3>Simulator unavailable</h3>" +
-        "<p>WebAssembly could not be loaded. Please check the generated files and try again.</p>";
-
+        "<p>WebAssembly could not be loaded. Check the generated files.</p>";
       return;
-
     }
 
     try {
-
       populationModule = await createPopulationSimulator();
 
-      const speciesCount =
-        populationModule._get_species_count();
+      const speciesCount = populationModule._get_species_count();
 
       if (speciesCount !== animals.length) {
         throw new Error("Species database mismatch.");
@@ -468,10 +347,8 @@ if (
 
       simulationOutput.innerHTML =
         "<h3>Ready to explore!</h3>" +
-        "<p>Select a species and adjust the environmental conditions to see its projected population.</p>";
-
+        "<p>Select a species and adjust the environmental conditions.</p>";
     } catch (error) {
-
       console.error("Simulator initialization failed:", error);
 
       simulationOutput.innerHTML =
@@ -479,13 +356,8 @@ if (
         "<p>Please check the WebAssembly files and try again.</p>";
 
       runSimulation.disabled = true;
-
     }
-
   }
-
-
-  // UPDATE SLIDER LABELS
 
   forestInput.addEventListener("input", () => {
     forestDisplay.textContent = forestInput.value + "%";
@@ -495,18 +367,11 @@ if (
     threatDisplay.textContent = threatInput.value + "%";
   });
 
-
-  // RUN C SIMULATION
-
   function executeSimulation() {
-
     if (!populationModule) {
-
       simulationOutput.innerHTML =
         "<p>The simulator is still loading. Please wait.</p>";
-
       return;
-
     }
 
     const speciesIndex = Number(speciesSelect.value);
@@ -518,37 +383,27 @@ if (
       speciesIndex < 0 ||
       speciesIndex >= animals.length
     ) {
-
-      simulationOutput.innerHTML =
-        "<p>Invalid species selection.</p>";
-
+      simulationOutput.innerHTML = "<p>Invalid species selection.</p>";
       return;
-
     }
 
     const initialPopulation =
       populationModule._get_initial_population(speciesIndex);
 
     if (initialPopulation < 0) {
-
-      simulationOutput.innerHTML =
-        "<p>Invalid species selection.</p>";
-
+      simulationOutput.innerHTML = "<p>Invalid species selection.</p>";
       return;
-
     }
 
     let rows = "";
 
     for (let year = 0; year <= 10; year++) {
-
-      const population =
-        populationModule._get_population_at_year(
-          speciesIndex,
-          forest,
-          threat,
-          year
-        );
+      const population = populationModule._get_population_at_year(
+        speciesIndex,
+        forest,
+        threat,
+        year
+      );
 
       rows += `
         <tr>
@@ -556,121 +411,90 @@ if (
           <td>${Math.round(population).toLocaleString()}</td>
         </tr>
       `;
-
     }
 
-    const finalPopulation =
-      populationModule._get_population_at_year(
-        speciesIndex,
-        forest,
-        threat,
-        10
-      );
+    const finalPopulation = populationModule._get_population_at_year(
+      speciesIndex,
+      forest,
+      threat,
+      10
+    );
 
     const roundedFinal = Math.max(0, Math.round(finalPopulation));
-
     const change = roundedFinal - initialPopulation;
 
-    const changeText =
-      change > 0
-        ? "Increase of " + change.toLocaleString()
-        : change < 0
-          ? "Decrease of " + Math.abs(change).toLocaleString()
-          : "No change";
+    const changeText = change > 0
+      ? "Increase of " + change.toLocaleString()
+      : change < 0
+        ? "Decrease of " + Math.abs(change).toLocaleString()
+        : "No change";
 
-    const changeClass =
-      change > 0
-        ? "trend-positive"
-        : change < 0
-          ? "trend-negative"
-          : "trend-neutral";
+    const changeClass = change > 0
+      ? "trend-positive"
+      : change < 0
+        ? "trend-negative"
+        : "trend-neutral";
 
     simulationOutput.innerHTML = `
-
       <div class="sim-header">
-
         <div>
           <h3>${animals[speciesIndex].name}</h3>
-
           <p class="sim-sci">
             <em>${animals[speciesIndex].scientific}</em>
             · ${animals[speciesIndex].status}
           </p>
         </div>
-
         <div class="sim-projected-badge">
           <span>10-Yr Projection</span>
           <strong>${roundedFinal.toLocaleString()}</strong>
         </div>
-
       </div>
 
       <div class="sim-summary-grid">
-
         <div class="sim-stat-card">
           <small>Initial Population</small>
           <strong>${initialPopulation.toLocaleString()}</strong>
         </div>
-
         <div class="sim-stat-card ${changeClass}">
           <small>10-Year Net Change</small>
           <strong>${changeText} individuals</strong>
         </div>
-
         <div class="sim-stat-card">
           <small>Forest / Threat</small>
           <strong>${forest}% forest · ${threat}% threat</strong>
         </div>
-
       </div>
 
       <div class="sim-charts-grid">
-
         <div class="sim-chart-card">
           <h4>10-Year Population Breakdown</h4>
-
           <div class="pie-box">
             <canvas id="outcomePieCanvas"></canvas>
           </div>
         </div>
-
         <div class="sim-chart-card">
           <h4>Forest Protection Split</h4>
-
           <div class="pie-box">
             <canvas id="habitatPieCanvas"></canvas>
           </div>
         </div>
-
       </div>
 
       <h4>10-Year Population Projection</h4>
-
       <div class="projection-table-wrapper">
-
         <table class="projection-table">
-
           <thead>
-            <tr>
-              <th>Year</th>
-              <th>Population</th>
-            </tr>
+            <tr><th>Year</th><th>Population</th></tr>
           </thead>
-
-          <tbody>
-            ${rows}
-          </tbody>
-
+          <tbody>${rows}</tbody>
         </table>
-
       </div>
 
       <p class="simulation-note">
-        Educational mathematical projection based on the
-        selected environmental conditions. This is not an
-        actual wildlife population census or scientific forecast.
+        Educational mathematical projection based on the selected
+        environmental conditions. This is not an actual wildlife
+        population census or scientific forecast.
       </p>
-
     `;
 
     renderSimulatorCharts(
@@ -679,309 +503,330 @@ if (
       forest,
       threat
     );
-
   }
 
   runSimulation.addEventListener("click", executeSimulation);
-
-  // Initialize the compiled C simulator
   initializeSimulator();
-
 }
+
 
 // ========================================
 // 4. PLANT GALLERY
 // ========================================
 
 const plants = [
-    {
-        name: "Rafflesia speciosa",
-        scientific: "Rafflesia speciosa",
-        type: "Flowering parasitic plant",
-        habitat: "Tropical forests of Panay",
-        description: "A remarkable parasitic plant known for its enormous flower.",
-        image: "images/rafflesia.jpg"
-    },
-    {
-        name: "Cebu Cinnamon",
-        scientific: "Cinnamomum cebuense",
-        type: "Native tree",
-        habitat: "Cebu Island",
-        description: "A native Philippine tree associated with the forests of Cebu.",
-        image: "images/cebu-cinnamon.jpg"
-    },
-    {
-        name: "Narra",
-        scientific: "Pterocarpus indicus",
-        type: "Native tree",
-        habitat: "Philippine forests",
-        description: "A valuable native tree known for its beautiful wood and ecological importance.",
-        image: "images/narra.jpg"
-    }
+  {
+    name: "Rafflesia speciosa",
+    scientific: "Rafflesia speciosa",
+    type: "Flowering parasitic plant",
+    habitat: "Tropical forests of Panay",
+    description: "A remarkable parasitic plant known for its enormous flower.",
+    image: "images/rafflesia.jpg"
+  },
+  {
+    name: "Cebu Cinnamon",
+    scientific: "Cinnamomum cebuense",
+    type: "Native tree",
+    habitat: "Cebu Island",
+    description: "A native Philippine tree associated with the forests of Cebu.",
+    image: "images/cebu-cinnamon.jpg"
+  },
+  {
+    name: "Narra",
+    scientific: "Pterocarpus indicus",
+    type: "Native tree",
+    habitat: "Philippine forests",
+    description: "A valuable native tree known for its beautiful wood and ecological importance.",
+    image: "images/narra.jpg"
+  }
 ];
 
 const plantGrid = document.getElementById("plantGrid");
 
 if (plantGrid) {
-    plantGrid.innerHTML = plants.map((plant, index) => `
-        <article class="plant-card">
-            <img src="${plant.image}" alt="${plant.name}">
-            <div class="plant-card-content">
-                <span class="eyebrow">NATIVE FLORA</span>
-                <h3>${plant.name}</h3>
-                <p><em>${plant.scientific}</em></p>
-                <p>${plant.description}</p>
-                <button class="learn-btn" data-plant="${index}">
-                    View Information ↗
-                </button>
-                <div class="plant-details" hidden>
-                    <p><strong>Type:</strong> ${plant.type}</p>
-                    <p><strong>Habitat:</strong> ${plant.habitat}</p>
-                </div>
-            </div>
-        </article>
-    `).join("");
+  plantGrid.innerHTML = plants.map((plant, index) => `
+    <article class="plant-card">
+      <img src="${plant.image}" alt="${plant.name}">
+      <div class="plant-card-content">
+        <span class="eyebrow">NATIVE FLORA</span>
+        <h3>${plant.name}</h3>
+        <p><em>${plant.scientific}</em></p>
+        <p>${plant.description}</p>
+        <button type="button" class="learn-btn" data-plant="${index}">
+          View Information ↗
+        </button>
+        <div class="plant-details" hidden>
+          <p><strong>Type:</strong> ${plant.type}</p>
+          <p><strong>Habitat:</strong> ${plant.habitat}</p>
+        </div>
+      </div>
+    </article>
+  `).join("");
 
-    plantGrid.addEventListener("click", event => {
-        const button = event.target.closest("[data-plant]");
-        if (!button) return;
+  plantGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-plant]");
+    if (!button) return;
 
-        const details = button.parentElement.querySelector(".plant-details");
-        details.hidden = !details.hidden;
-        button.textContent = details.hidden
-            ? "View Information ↗"
-            : "Hide Information";
-    });
+    const details = button.parentElement.querySelector(".plant-details");
+    if (!details) return;
+
+    details.hidden = !details.hidden;
+    button.textContent = details.hidden
+      ? "View Information ↗"
+      : "Hide Information";
+  });
 }
 
 
 // ========================================
-// 5. PLANT IDENTIFICATION USING C
+// 5. PLANT IDENTIFICATION AND GROWTH
+// Load the C module once for both tools
 // ========================================
 
 const identifyBtn = document.getElementById("identifyBtn");
-
-if (identifyBtn) {
-    let plantModule = null;
-
-    createPlantTools().then(module => {
-        plantModule = module;
-        identifyBtn.disabled = false;
-    }).catch(error => {
-        console.error("Plant module failed:", error);
-        document.getElementById("identifyResult").textContent =
-            "Plant identification is currently unavailable.";
-    });
-
-    identifyBtn.disabled = true;
-
-    identifyBtn.addEventListener("click", () => {
-        if (!plantModule) return;
-
-        const leaf = Number(document.getElementById("leafType").value);
-        const type = Number(document.getElementById("plantType").value);
-
-        const result = plantModule._identify_plant(leaf, type);
-
-        const names = {
-            1: "Philippine Teak",
-            2: "Rafflesia",
-            3: "Waling-waling"
-        };
-
-        document.getElementById("identifyResult").innerHTML =
-            result
-                ? `<h3>Possible Match: ${names[result]}</h3>
-                   <p>This is a characteristic-based demonstration,
-                   not a verified plant identification.</p>`
-                : "<h3>No matching plant found.</h3>";
-    });
-}
-
-
-// ========================================
-// 6. PLANT GROWTH SIMULATOR USING C
-// ========================================
-
 const growBtn = document.getElementById("growBtn");
 
-if (growBtn) {
-    let plantModule = null;
+const leafType = document.getElementById("leafType");
+const plantType = document.getElementById("plantType");
+const identifyResult = document.getElementById("identifyResult");
 
-    createPlantTools().then(module => {
-        plantModule = module;
-        growBtn.disabled = false;
-    }).catch(error => {
-        console.error("Growth module failed:", error);
-        document.getElementById("growthResult").textContent =
-            "Growth simulator is currently unavailable.";
-    });
+const sunlightInput = document.getElementById("sunlight");
+const waterInput = document.getElementById("water");
+const soilInput = document.getElementById("soil");
+const daysInput = document.getElementById("days");
+const growthResult = document.getElementById("growthResult");
 
-    growBtn.disabled = true;
+const sunlightDisplay = document.getElementById("sunlightDisplay");
+const waterDisplay = document.getElementById("waterDisplay");
+const soilDisplay = document.getElementById("soilDisplay");
 
-    growBtn.addEventListener("click", () => {
-        if (!plantModule) return;
+let plantModule = null;
 
-        const sunlight = Number(document.getElementById("sunlight").value);
-        const water = Number(document.getElementById("water").value);
-        const soil = Number(document.getElementById("soil").value);
-        const days = Number(document.getElementById("days").value);
+async function initializePlantTools() {
+  if (!identifyBtn && !growBtn) return;
 
-        if (!Number.isInteger(days) || days < 0 || days > 365) {
-            document.getElementById("growthResult").textContent =
-                "Enter a number of days between 0 and 365.";
-            return;
-        }
+  if (identifyBtn) identifyBtn.disabled = true;
+  if (growBtn) growBtn.disabled = true;
 
-        const growth = plantModule._calculate_growth(
-            sunlight, water, soil, days
-        );
+  if (typeof createPlantTools !== "function") {
+    console.error("createPlantTools is unavailable. Check plant_tools.js.");
 
-        document.getElementById("growthResult").innerHTML = `
-            <h3>Plant Growth Result</h3>
-            <p>Sunlight: ${sunlight}%</p>
-            <p>Water: ${water}%</p>
-            <p>Soil Quality: ${soil}%</p>
-            <h2>${growth.toFixed(2)} growth points</h2>
-            <p>Simulation period: ${days} days</p>
-        `;
-    });
+    if (identifyResult) {
+      identifyResult.textContent = "Plant identification is unavailable. Check plant_tools.js.";
+    }
+
+    if (growthResult) {
+      growthResult.textContent = "Growth simulator is unavailable. Check plant_tools.js.";
+    }
+
+    return;
+  }
+
+  try {
+    plantModule = await createPlantTools();
+
+    if (identifyBtn) identifyBtn.disabled = false;
+    if (growBtn) growBtn.disabled = false;
+  } catch (error) {
+    console.error("Plant tools initialization failed:", error);
+
+    if (identifyResult) {
+      identifyResult.textContent = "Plant identification is currently unavailable.";
+    }
+
+    if (growthResult) {
+      growthResult.textContent = "Growth simulator is currently unavailable.";
+    }
+  }
 }
 
 
-document.addEventListener("DOMContentLoaded", function () {
+// PLANT IDENTIFICATION
 
-    const carousel = document.getElementById("wildlifeCarousel");
+if (identifyBtn) {
+  identifyBtn.addEventListener("click", () => {
+    if (!plantModule) return;
 
-    if (!carousel) return;
+    if (!leafType || !plantType || !identifyResult) return;
 
-    const slides = carousel.querySelectorAll(".carousel-slide");
-    const dots = carousel.querySelectorAll(".carousel-dot");
+    const leaf = Number(leafType.value);
+    const type = Number(plantType.value);
 
-    // Check that slides and indicators match
-    if (!slides.length || slides.length !== dots.length) {
-        console.error("Carousel slides and indicators do not match.");
-        return;
+    const result = plantModule._identify_plant(leaf, type);
+
+    const names = {
+      1: "Philippine Teak",
+      2: "Rafflesia",
+      3: "Waling-waling"
+    };
+
+    identifyResult.innerHTML = result
+      ? `<h3>Possible Match: ${names[result]}</h3>
+         <p>This is a characteristic-based demonstration,
+         not a verified plant identification.</p>`
+      : "<h3>No matching plant found.</h3>";
+  });
+}
+
+
+// PLANT GROWTH SLIDER LABELS
+
+if (sunlightInput && sunlightDisplay) {
+  sunlightInput.addEventListener("input", () => {
+    sunlightDisplay.textContent = sunlightInput.value + "%";
+  });
+}
+
+if (waterInput && waterDisplay) {
+  waterInput.addEventListener("input", () => {
+    waterDisplay.textContent = waterInput.value + "%";
+  });
+}
+
+if (soilInput && soilDisplay) {
+  soilInput.addEventListener("input", () => {
+    soilDisplay.textContent = soilInput.value + "%";
+  });
+}
+
+
+// PLANT GROWTH SIMULATOR
+
+if (growBtn) {
+  growBtn.addEventListener("click", () => {
+    if (!plantModule) return;
+
+    if (
+      !sunlightInput ||
+      !waterInput ||
+      !soilInput ||
+      !daysInput ||
+      !growthResult
+    ) return;
+
+    const sunlight = Number(sunlightInput.value);
+    const water = Number(waterInput.value);
+    const soil = Number(soilInput.value);
+    const days = Number(daysInput.value);
+
+    if (!Number.isInteger(days) || days < 0 || days > 365) {
+      growthResult.textContent =
+        "Enter a number of days between 0 and 365.";
+      return;
     }
 
-    let currentIndex = 0;
-    let autoSlide;
+    const growth = plantModule._calculate_growth(
+      sunlight,
+      water,
+      soil,
+      days
+    );
+
+    growthResult.innerHTML = `
+      <h3>Plant Growth Result</h3>
+      <p>Sunlight: ${sunlight}%</p>
+      <p>Water: ${water}%</p>
+      <p>Soil Quality: ${soil}%</p>
+      <h2>${growth.toFixed(2)} growth points</h2>
+      <p>Simulation period: ${days} days</p>
+    `;
+  });
+}
+
+
+// Initialize plant tools once
+initializePlantTools();
+
+
+// ========================================
+// 6. HOMEPAGE WILDLIFE CAROUSEL
+// ========================================
+
+const homepageCarousel = document.getElementById("wildlifeCarousel");
+
+if (homepageCarousel) {
+  const slides = homepageCarousel.querySelectorAll(".carousel-slide");
+  const dots = homepageCarousel.querySelectorAll(".carousel-dot");
+
+  if (!slides.length || slides.length !== dots.length) {
+    console.error("Homepage carousel slides and indicators do not match.");
+  } else {
+    let currentSlide = 0;
+    let autoSlide = null;
     let isPaused = false;
 
     const interval = 5000;
 
-    // DISPLAY SELECTED SLIDE
     function showSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+      dots[currentSlide].removeAttribute("aria-current");
 
-        slides[currentIndex].classList.remove("active");
-        dots[currentIndex].classList.remove("active");
-        dots[currentIndex].removeAttribute("aria-current");
+      currentSlide = (index + slides.length) % slides.length;
 
-        currentIndex = (index + slides.length) % slides.length;
-
-        slides[currentIndex].classList.add("active");
-        dots[currentIndex].classList.add("active");
-
-        dots[currentIndex].setAttribute("aria-current", "true");
-
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+      dots[currentSlide].setAttribute("aria-current", "true");
     }
 
-    // AUTOMATIC SLIDE
-    function nextSlide() {
-        showSlide(currentIndex + 1);
-    }
-
-    // STOP AUTOMATIC SLIDING
     function stopAutoSlide() {
+      if (autoSlide !== null) {
         clearInterval(autoSlide);
+        autoSlide = null;
+      }
     }
 
-    // START AUTOMATIC SLIDING
     function startAutoSlide() {
+      stopAutoSlide();
 
-        stopAutoSlide();
+      if (isPaused || document.hidden) return;
 
-        if (isPaused) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
 
-        if (document.hidden) return;
-
-        if (window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches) return;
-
-        autoSlide = setInterval(nextSlide, interval);
-
+      autoSlide = setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, interval);
     }
 
-    // INDICATOR DOTS
-    dots.forEach(function (dot, index) {
-
-        dot.addEventListener("click", function () {
-
-            showSlide(index);
-            startAutoSlide();
-
-        });
-
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startAutoSlide();
+      });
     });
 
-    // PAUSE WHEN HOVERING
-    carousel.addEventListener("mouseenter", function () {
-
-        isPaused = true;
-        stopAutoSlide();
-
+    homepageCarousel.addEventListener("mouseenter", () => {
+      isPaused = true;
+      stopAutoSlide();
     });
 
-    // RESUME WHEN MOUSE LEAVES
-    carousel.addEventListener("mouseleave", function () {
+    homepageCarousel.addEventListener("mouseleave", () => {
+      isPaused = false;
+      startAutoSlide();
+    });
 
+    homepageCarousel.addEventListener("focusin", () => {
+      isPaused = true;
+      stopAutoSlide();
+    });
+
+    homepageCarousel.addEventListener("focusout", event => {
+      if (!homepageCarousel.contains(event.relatedTarget)) {
         isPaused = false;
         startAutoSlide();
-
+      }
     });
 
-    // PAUSE WHEN KEYBOARD FOCUSES ON CAROUSEL
-    carousel.addEventListener("focusin", function () {
-
-        isPaused = true;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
         stopAutoSlide();
-
+      } else {
+        startAutoSlide();
+      }
     });
 
-    carousel.addEventListener("focusout", function (event) {
-
-        if (!carousel.contains(event.relatedTarget)) {
-
-            isPaused = false;
-            startAutoSlide();
-
-        }
-
-    });
-
-    // PAUSE WHEN TAB IS HIDDEN
-    document.addEventListener("visibilitychange", function () {
-
-        if (document.hidden) {
-            stopAutoSlide();
-        } else {
-            startAutoSlide();
-        }
-
-    });
-
-    // INITIALIZE
     startAutoSlide();
-
-});
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", function () {
-            const isOpen = navLinks.classList.toggle("open");
-            menuToggle.setAttribute("aria-expanded", isOpen);
-            menuToggle.textContent = isOpen ? "✕" : "☰";
-        });
-    }
+  }
+}
