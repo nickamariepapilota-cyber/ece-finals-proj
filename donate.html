@@ -1,59 +1,366 @@
 
-<section class="donation-section" id="donate">
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="donation-heading">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <span class="eyebrow">SUPPORT WILDVISAYAS</span>
+    <meta name="description"
+        content="Support WildVisayas and help protect endangered wildlife and native plants of the Visayas.">
 
-        <h2>
-            Give nature a<br>
-            <em>brighter future.</em>
-        </h2>
+    <title>Donate | WildVisayas</title>
 
-        <p>
-            Scan the bank QR code below to support
-            wildlife and plant conservation awareness.
-            Every contribution makes a difference.
-        </p>
+    <link rel="stylesheet" href="style.css">
 
-    </div>
+    <style>
 
-    <div class="bank-qr-card">
+        /* DONATION SECTION */
 
-        <span class="eyebrow">BANK TRANSFER</span>
+        .donation-section {
+            padding: 100px 9%;
+            background: #fafbf8;
+        }
 
-        <h3>Scan to Donate</h3>
+        .donation-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
 
-        <p>Use your mobile banking application.</p>
+        .donation-heading .eyebrow {
+            color: #71866a;
+            letter-spacing: 2px;
+            font-size: .8rem;
+            font-weight: 600;
+        }
 
-        <img
-            src="images/bank-qr.png"
-            alt="WildVisayas bank donation QR code"
-            class="bank-qr-image"
-        >
+        .donation-heading h2 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            color: #294333;
+            margin: 18px 0;
+        }
 
-        <div class="bank-details">
+        .donation-heading h2 em {
+            color: #71866a;
+        }
 
-            <p><span>Bank</span>
-                <strong>YOUR BANK NAME</strong>
+        .donation-heading p {
+            color: #69736a;
+            line-height: 1.8;
+        }
+
+        /* BANK QR CARD */
+
+        .bank-qr-card {
+            max-width: 480px;
+            margin: auto;
+            padding: 40px;
+            text-align: center;
+            background: #f3f5ef;
+            border: 1px solid #e2e8de;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(37, 62, 48, .07);
+        }
+
+        .bank-qr-card .eyebrow {
+            color: #71866a;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .bank-qr-card h3 {
+            color: #294333;
+            font-size: 1.8rem;
+            margin: 15px 0 8px;
+        }
+
+        .bank-qr-card > p {
+            color: #69736a;
+            line-height: 1.7;
+        }
+
+        /* QR IMAGE */
+
+        .bank-qr-image {
+            display: block;
+            width: 100%;
+            max-width: 270px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: white;
+            padding: 12px;
+            border: 1px solid #e2e8de;
+            border-radius: 10px;
+            margin: 28px auto;
+        }
+
+        /* BANK DETAILS */
+
+        .bank-details {
+            text-align: left;
+            border-top: 1px solid #d5ddd0;
+            padding-top: 15px;
+        }
+
+        .bank-details p {
+            margin: 18px 0;
+        }
+
+        .bank-details span {
+            display: block;
+            font-size: .85rem;
+            color: #778174;
+            margin-bottom: 6px;
+        }
+
+        .bank-details strong {
+            display: block;
+            color: #294333;
+            font-size: .95rem;
+            overflow-wrap: anywhere;
+        }
+
+        /* BANK NOTE */
+
+        .bank-note {
+            font-size: .8rem;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #d5ddd0;
+            color: #788078;
+            line-height: 1.7;
+        }
+
+        /* FINAL MESSAGE */
+
+        .donation-message {
+            text-align: center;
+            padding: 100px 9%;
+            background: #294333;
+            color: white;
+        }
+
+        .donation-message h2 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            margin: 15px 0;
+            line-height: 1.15;
+        }
+
+        .donation-message h2 em {
+            color: #c7d7b8;
+        }
+
+        .donation-message p {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #e1e8dc;
+        }
+
+        .donation-message .light-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .donation-section {
+                padding: 75px 7%;
+            }
+
+            .donation-heading {
+                margin-bottom: 35px;
+            }
+
+            .bank-qr-card {
+                padding: 30px 22px;
+            }
+
+            .bank-qr-image {
+                max-width: 240px;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .bank-qr-card {
+                padding: 25px 18px;
+            }
+
+            .bank-qr-card h3 {
+                font-size: 1.5rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✳</span> WildVisayas
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#wildlife">Wildlife</a>
+
+            <a href="index.html#plants">Plants</a>
+
+            <a href="index.html#mission">Our Mission</a>
+
+            <a href="donate.html" class="nav-cta">
+                Donate ↗
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- DONATION SECTION -->
+
+        <section class="donation-section" id="donate">
+
+            <div class="donation-heading">
+
+                <span class="eyebrow">
+                    SUPPORT WILDVISAYAS
+                </span>
+
+                <h2>
+                    Give nature a<br>
+                    <em>brighter future.</em>
+                </h2>
+
+                <p>
+                    Scan the bank QR code below to support
+                    wildlife and plant conservation awareness.
+                    Every contribution makes a difference.
+                </p>
+
+            </div>
+
+
+            <!-- BANK QR CARD -->
+
+            <div class="bank-qr-card">
+
+                <span class="eyebrow">
+                    BANK TRANSFER
+                </span>
+
+                <h3>Scan to Donate</h3>
+
+                <p>
+                    Use your mobile banking application.
+                </p>
+
+                <img
+                    src="images/bank-qr.png"
+                    alt="WildVisayas bank donation QR code"
+                    class="bank-qr-image"
+                >
+
+                <div class="bank-details">
+
+                    <p>
+                        <span>Bank</span>
+                        <strong>YOUR BANK NAME</strong>
+                    </p>
+
+                    <p>
+                        <span>Account Name</span>
+                        <strong>YOUR ACCOUNT NAME</strong>
+                    </p>
+
+                    <p>
+                        <span>Account Number</span>
+                        <strong>YOUR ACCOUNT NUMBER</strong>
+                    </p>
+
+                </div>
+
+                <p class="bank-note">
+                    Please verify the recipient's details
+                    before confirming your transaction.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- THANK YOU MESSAGE -->
+
+        <section class="donation-message">
+
+            <span class="eyebrow">
+                FOR THE WILD. FOR THE FUTURE.
+            </span>
+
+            <h2>
+                Together, we can<br>
+                protect <em>their future.</em>
+            </h2>
+
+            <p>
+                Your generosity helps inspire a future where
+                wildlife and native plants continue to thrive.
+                Thank you for being part of the change.
             </p>
 
-            <p><span>Account Name</span>
-                <strong>YOUR ACCOUNT NAME</strong>
-            </p>
+            <a href="index.html" class="light-btn">
+                Back to WildVisayas ↗
+            </a>
 
-            <p><span>Account Number</span>
-                <strong>YOUR ACCOUNT NUMBER</strong>
-            </p>
+        </section>
 
-        </div>
+    </main>
 
-        <p class="bank-note">
-            Please verify the recipient's details
-            before confirming your transaction.
-        </p>
 
-    </div>
+    <!-- FOOTER -->
 
-</section>
+    <footer>
+
+        <strong>✳ WildVisayas</strong>
+
+        <span>For the wild. For the future.</span>
+
+        <small>
+            Educational conservation awareness project · 2026
+        </small>
+
+    </footer>
+
+
+    <!-- NAVIGATION SCRIPT -->
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
 
