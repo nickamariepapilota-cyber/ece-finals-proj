@@ -1,44 +1,72 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover and protect endangered wildlife and native plants in the Visayas, Philippines.">
+
+    <meta name="description"
+        content="Discover and protect endangered wildlife and native plants in the Visayas, Philippines.">
+
+    <meta name="theme-color" content="#f7f5ed">
 
     <title>WildVisayas | Protect Our Wildlife</title>
 
     <link rel="stylesheet" href="style.css">
+
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <header class="navbar">
+
         <a href="index.html" class="logo">
-            <span class="logo-icon">✳</span> WildVisayas
+            <span class="logo-icon">✳</span>
+            WildVisayas
         </a>
 
-        <button class="menu-toggle" id="menuToggle"
+        <button
+            class="menu-toggle"
+            id="menuToggle"
             aria-label="Toggle navigation"
-            aria-expanded="false">☰</button>
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+            ☰
+
+        </button>
 
         <nav class="nav-links" id="navLinks">
+
             <a href="index.html">Home</a>
+
             <a href="explore.html#wildlife">Wildlife</a>
+
             <a href="explore.html#plants">Plants</a>
+
             <a href="explore.html#mission">Our Mission</a>
-            <a href="explore.html#action" class="nav-cta">Take Action ↗</a>
+
+            <a href="explore.html#action" class="nav-cta">
+                Take Action ↗
+            </a>
+
         </nav>
+
     </header>
 
     <main>
 
         <section class="hero" id="home">
 
+            <!-- LEFT SIDE: INTRODUCTION -->
+
             <div class="hero-content">
 
-                <span class="eyebrow">THE WILD IS WORTH SAVING</span>
+                <span class="eyebrow">
+                    THE WILD IS WORTH SAVING
+                </span>
 
                 <h1>
                     Every species has a <em>story.</em><br>
@@ -56,93 +84,225 @@
                 </a>
 
                 <div class="hero-footnote">
+
                     <span class="pulse-dot"></span>
+
                     Protecting biodiversity, one story at a time.
+
                 </div>
 
             </div>
 
-            <!-- FEATURED WILDLIFE CAROUSEL -->
+
+            <!-- RIGHT SIDE: WILDLIFE CAROUSEL -->
+
             <div class="hero-art">
 
-                <div class="wildlife-carousel" id="wildlifeCarousel">
+                <div
+                    class="wildlife-carousel"
+                    id="wildlifeCarousel"
+                    aria-label="Featured Visayan wildlife carousel">
+
+                    <!-- SLIDE 1: VISAYAN HORNBILL -->
 
                     <div class="carousel-slide active">
-                        <img src="images/visayan-hornbill.jpeg"
-                             alt="Visayan Hornbill">
+
+                        <img
+                            src="images/visayan-hornbill.jpeg"
+                            alt="Visayan Hornbill"
+                            fetchpriority="high">
+
                         <div class="hero-image-label">
+
                             <span>FEATURED WILDLIFE · 01</span>
+
                             <strong>Visayan Hornbill</strong>
+
                             <small>Penelopides panini</small>
+
                         </div>
+
                     </div>
 
+
+                    <!-- SLIDE 2: VISAYAN SPOTTED DEER -->
+
                     <div class="carousel-slide">
-                        <img src="images/visayan-deer.jpeg"
-                             alt="Visayan Spotted Deer">
+
+                        <img
+                            src="images/visayan-deer.jpeg"
+                            alt="Visayan Spotted Deer"
+                            loading="lazy">
+
                         <div class="hero-image-label">
+
                             <span>FEATURED WILDLIFE · 02</span>
+
                             <strong>Visayan Spotted Deer</strong>
+
                             <small>Rusa alfredi</small>
+
                         </div>
+
                     </div>
 
+
+                    <!-- SLIDE 3: VISAYAN WARTY PIG -->
+
                     <div class="carousel-slide">
-                        <img src="images/warty-pig.jpeg"
-                             alt="Visayan Warty Pig">
+
+                        <img
+                            src="images/warty-pig.jpeg"
+                            alt="Visayan Warty Pig"
+                            loading="lazy">
+
                         <div class="hero-image-label">
+
                             <span>FEATURED WILDLIFE · 03</span>
+
                             <strong>Visayan Warty Pig</strong>
+
                             <small>Sus cebifrons</small>
+
                         </div>
+
                     </div>
 
+
+                    <!-- SLIDE 4: NEGROS BLEEDING-HEART -->
+
                     <div class="carousel-slide">
-                        <img src="images/monitor-lizard.jpeg"
-                             alt="Panay Monitor Lizard">
+
+                        <img
+                            src="images/bleeding-heart.jpeg"
+                            alt="Negros Bleeding-heart"
+                            loading="lazy">
+
                         <div class="hero-image-label">
+
                             <span>FEATURED WILDLIFE · 04</span>
-                            <strong>Panay Monitor Lizard</strong>
-                            <small>Varanus mabitang</small>
+
+                            <strong>Negros Bleeding-heart</strong>
+
+                            <small>Gallicolumba keayi</small>
+
                         </div>
+
                     </div>
+
+
+                    <!-- SLIDE 5: PHILIPPINE TARSIER -->
 
                     <div class="carousel-slide">
-                        <img src="images/bleeding-heart.jpeg"
-                             alt="Negros Bleeding-heart">
+
+                        <img
+                            src="images/ph-tarsiers.jpeg"
+                            alt="Philippine Tarsier"
+                            loading="lazy">
+
                         <div class="hero-image-label">
+
                             <span>FEATURED WILDLIFE · 05</span>
-                            <strong>Negros Bleeding-heart</strong>
-                            <small>Gallicolumba keayi</small>
+
+                            <strong>Philippine Tarsier</strong>
+
+                            <small>Carlito syrichta</small>
+
                         </div>
+
                     </div>
 
-                    <!-- PREVIOUS / NEXT BUTTONS -->
-                    <button class="carousel-btn prev"
-                            id="carouselPrev"
-                            aria-label="Previous animal">
+
+                    <!-- SLIDE 6: MONITOR LIZARD -->
+
+                    <div class="carousel-slide">
+
+                        <img
+                            src="images/monitor-lizard.jpeg"
+                            alt="Monitor Lizard"
+                            loading="lazy">
+
+                        <div class="hero-image-label">
+
+                            <span>FEATURED WILDLIFE · 06</span>
+
+                            <strong>Monitor Lizard</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PREVIOUS BUTTON -->
+
+                    <button
+                        type="button"
+                        class="carousel-btn prev"
+                        id="carouselPrev"
+                        aria-label="Previous animal">
+
                         &#10094;
+
                     </button>
 
-                    <button class="carousel-btn next"
-                            id="carouselNext"
-                            aria-label="Next animal">
+
+                    <!-- NEXT BUTTON -->
+
+                    <button
+                        type="button"
+                        class="carousel-btn next"
+                        id="carouselNext"
+                        aria-label="Next animal">
+
                         &#10095;
+
                     </button>
 
-                    <!-- INDICATOR DOTS -->
-                    <div class="carousel-indicators"
-                         id="carouselIndicators">
-                        <button class="carousel-dot active"
-                                aria-label="Show animal 1"></button>
-                        <button class="carousel-dot"
-                                aria-label="Show animal 2"></button>
-                        <button class="carousel-dot"
-                                aria-label="Show animal 3"></button>
-                        <button class="carousel-dot"
-                                aria-label="Show animal 4"></button>
-                        <button class="carousel-dot"
-                                aria-label="Show animal 5"></button>
+
+                    <!-- CAROUSEL INDICATORS -->
+
+                    <div
+                        class="carousel-indicators"
+                        id="carouselIndicators"
+                        aria-label="Choose featured animal">
+
+                        <button
+                            type="button"
+                            class="carousel-dot active"
+                            aria-label="Show animal 1"
+                            aria-current="true">
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-dot"
+                            aria-label="Show animal 2">
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-dot"
+                            aria-label="Show animal 3">
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-dot"
+                            aria-label="Show animal 4">
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-dot"
+                            aria-label="Show animal 5">
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-dot"
+                            aria-label="Show animal 6">
+                        </button>
+
                     </div>
 
                 </div>
@@ -154,82 +314,236 @@
     </main>
 
     <footer>
+
         <strong>✳ WildVisayas</strong>
+
         <span>For the wild. For the future.</span>
-        <small>Educational conservation awareness project · 2026</small>
+
+        <small>
+            Educational conservation awareness project · 2026
+        </small>
+
     </footer>
 
-    <!-- CAROUSEL SCRIPT -->
+
+    <!-- ==============================
+         WILDLIFE CAROUSEL JAVASCRIPT
+    =============================== -->
+
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
 
-        const carousel = document.getElementById("wildlifeCarousel");
+        document.addEventListener("DOMContentLoaded", function () {
 
-        if (!carousel) return;
+            const carousel =
+                document.getElementById("wildlifeCarousel");
 
-        const slides = carousel.querySelectorAll(".carousel-slide");
-        const dots = carousel.querySelectorAll(".carousel-dot");
-        const prevBtn = document.getElementById("carouselPrev");
-        const nextBtn = document.getElementById("carouselNext");
+            if (!carousel) return;
 
-        let currentIndex = 0;
-        let autoSlide;
+            const slides =
+                carousel.querySelectorAll(".carousel-slide");
 
-        function showSlide(index) {
+            const dots =
+                carousel.querySelectorAll(".carousel-dot");
 
-            slides[currentIndex].classList.remove("active");
-            dots[currentIndex].classList.remove("active");
+            const prevBtn =
+                document.getElementById("carouselPrev");
 
-            currentIndex = (index + slides.length) % slides.length;
+            const nextBtn =
+                document.getElementById("carouselNext");
 
-            slides[currentIndex].classList.add("active");
-            dots[currentIndex].classList.add("active");
+            let currentIndex = 0;
 
-        }
+            let autoSlide;
 
-        function nextSlide() {
-            showSlide(currentIndex + 1);
-        }
+            const interval = 5000;
 
-        function prevSlide() {
-            showSlide(currentIndex - 1);
-        }
+            let isPaused = false;
 
-        function startAutoSlide() {
-            clearInterval(autoSlide);
-            autoSlide = setInterval(nextSlide, 5000);
-        }
 
-        nextBtn.addEventListener("click", function () {
-            nextSlide();
-            startAutoSlide();
-        });
+            // DISPLAY SELECTED SLIDE
 
-        prevBtn.addEventListener("click", function () {
-            prevSlide();
-            startAutoSlide();
-        });
+            function showSlide(index) {
 
-        dots.forEach(function (dot, index) {
-            dot.addEventListener("click", function () {
-                showSlide(index);
+                slides[currentIndex].classList.remove("active");
+
+                dots[currentIndex].classList.remove("active");
+
+                dots[currentIndex].removeAttribute("aria-current");
+
+                currentIndex =
+                    (index + slides.length) % slides.length;
+
+                slides[currentIndex].classList.add("active");
+
+                dots[currentIndex].classList.add("active");
+
+                dots[currentIndex].setAttribute(
+                    "aria-current",
+                    "true"
+                );
+
+            }
+
+
+            // NEXT SLIDE
+
+            function nextSlide() {
+
+                showSlide(currentIndex + 1);
+
+            }
+
+
+            // PREVIOUS SLIDE
+
+            function prevSlide() {
+
+                showSlide(currentIndex - 1);
+
+            }
+
+
+            // STOP AUTOMATIC SLIDING
+
+            function stopAutoSlide() {
+
+                clearInterval(autoSlide);
+
+            }
+
+
+            // START AUTOMATIC SLIDING
+
+            function startAutoSlide() {
+
+                stopAutoSlide();
+
+                if (isPaused) return;
+
+                if (window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches) return;
+
+                autoSlide = setInterval(
+                    nextSlide,
+                    interval
+                );
+
+            }
+
+
+            // NEXT BUTTON EVENT
+
+            nextBtn.addEventListener("click", function () {
+
+                nextSlide();
+
                 startAutoSlide();
+
             });
-        });
 
-        carousel.addEventListener("mouseenter", function () {
-            clearInterval(autoSlide);
-        });
 
-        carousel.addEventListener("mouseleave", function () {
+            // PREVIOUS BUTTON EVENT
+
+            prevBtn.addEventListener("click", function () {
+
+                prevSlide();
+
+                startAutoSlide();
+
+            });
+
+
+            // INDICATOR DOT EVENTS
+
+            dots.forEach(function (dot, index) {
+
+                dot.addEventListener("click", function () {
+
+                    showSlide(index);
+
+                    startAutoSlide();
+
+                });
+
+            });
+
+
+            // PAUSE WHEN MOUSE HOVERS OVER CAROUSEL
+
+            carousel.addEventListener("mouseenter", function () {
+
+                isPaused = true;
+
+                stopAutoSlide();
+
+            });
+
+
+            // RESUME WHEN MOUSE LEAVES
+
+            carousel.addEventListener("mouseleave", function () {
+
+                isPaused = false;
+
+                startAutoSlide();
+
+            });
+
+
+            // PAUSE WHEN CAROUSEL RECEIVES KEYBOARD FOCUS
+
+            carousel.addEventListener("focusin", function () {
+
+                isPaused = true;
+
+                stopAutoSlide();
+
+            });
+
+
+            carousel.addEventListener("focusout", function (event) {
+
+                if (!carousel.contains(event.relatedTarget)) {
+
+                    isPaused = false;
+
+                    startAutoSlide();
+
+                }
+
+            });
+
+
+            // PAUSE WHEN TAB IS NOT VISIBLE
+
+            document.addEventListener(
+                "visibilitychange",
+                function () {
+
+                    if (document.hidden) {
+
+                        stopAutoSlide();
+
+                    } else {
+
+                        startAutoSlide();
+
+                    }
+
+                }
+            );
+
+
+            // INITIALIZE CAROUSEL
+
             startAutoSlide();
+
         });
 
-        startAutoSlide();
-
-    });
     </script>
 
 </body>
+
 </html>
 
