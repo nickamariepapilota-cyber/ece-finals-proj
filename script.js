@@ -688,3 +688,162 @@ if (
   initializeSimulator();
 
 }
+
+// ========================================
+// 4. PLANT GALLERY
+// ========================================
+
+const plants = [
+    {
+        name: "Rafflesia speciosa",
+        scientific: "Rafflesia speciosa",
+        type: "Flowering parasitic plant",
+        habitat: "Tropical forests of Panay",
+        description: "A remarkable parasitic plant known for its enormous flower.",
+        image: "images/rafflesia.jpg"
+    },
+    {
+        name: "Cebu Cinnamon",
+        scientific: "Cinnamomum cebuense",
+        type: "Native tree",
+        habitat: "Cebu Island",
+        description: "A native Philippine tree associated with the forests of Cebu.",
+        image: "images/cebu-cinnamon.jpg"
+    },
+    {
+        name: "Narra",
+        scientific: "Pterocarpus indicus",
+        type: "Native tree",
+        habitat: "Philippine forests",
+        description: "A valuable native tree known for its beautiful wood and ecological importance.",
+        image: "images/narra.jpg"
+    }
+];
+
+const plantGrid = document.getElementById("plantGrid");
+
+if (plantGrid) {
+    plantGrid.innerHTML = plants.map((plant, index) => `
+        <article class="plant-card">
+            <img src="${plant.image}" alt="${plant.name}">
+            <div class="plant-card-content">
+                <span class="eyebrow">NATIVE FLORA</span>
+                <h3>${plant.name}</h3>
+                <p><em>${plant.scientific}</em></p>
+                <p>${plant.description}</p>
+                <button class="learn-btn" data-plant="${index}">
+                    View Information ↗
+                </button>
+                <div class="plant-details" hidden>
+                    <p><strong>Type:</strong> ${plant.type}</p>
+                    <p><strong>Habitat:</strong> ${plant.habitat}</p>
+                </div>
+            </div>
+        </article>
+    `).join("");
+
+    plantGrid.addEventListener("click", event => {
+        const button = event.target.closest("[data-plant]");
+        if (!button) return;
+
+        const details = button.parentElement.querySelector(".plant-details");
+        details.hidden = !details.hidden;
+        button.textContent = details.hidden
+            ? "View Information ↗"
+            : "Hide Information";
+    });
+}
+
+
+// ========================================
+// 5. PLANT IDENTIFICATION USING C
+// ========================================
+
+const identifyBtn = document.getElementById("identifyBtn");
+
+if (identifyBtn) {
+    let plantModule = null;
+
+    createPlantTools().then(module => {
+        plantModule = module;
+        identifyBtn.disabled = false;
+    }).catch(error => {
+        console.error("Plant module failed:", error);
+        document.getElementById("identifyResult").textContent =
+            "Plant identification is currently unavailable.";
+    });
+
+    identifyBtn.disabled = true;
+
+    identifyBtn.addEventListener("click", () => {
+        if (!plantModule) return;
+
+        const leaf = Number(document.getElementById("leafType").value);
+        const type = Number(document.getElementById("plantType").value);
+
+        const result = plantModule._identify_plant(leaf, type);
+
+        const names = {
+            1: "Philippine Teak",
+            2: "Rafflesia",
+            3: "Waling-waling"
+        };
+
+        document.getElementById("identifyResult").innerHTML =
+            result
+                ? `<h3>Possible Match: ${names[result]}</h3>
+                   <p>This is a characteristic-based demonstration,
+                   not a verified plant identification.</p>`
+                : "<h3>No matching plant found.</h3>";
+    });
+}
+
+
+// ========================================
+// 6. PLANT GROWTH SIMULATOR USING C
+// ========================================
+
+const growBtn = document.getElementById("growBtn");
+
+if (growBtn) {
+    let plantModule = null;
+
+    createPlantTools().then(module => {
+        plantModule = module;
+        growBtn.disabled = false;
+    }).catch(error => {
+        console.error("Growth module failed:", error);
+        document.getElementById("growthResult").textContent =
+            "Growth simulator is currently unavailable.";
+    });
+
+    growBtn.disabled = true;
+
+    growBtn.addEventListener("click", () => {
+        if (!plantModule) return;
+
+        const sunlight = Number(document.getElementById("sunlight").value);
+        const water = Number(document.getElementById("water").value);
+        const soil = Number(document.getElementById("soil").value);
+        const days = Number(document.getElementById("days").value);
+
+        if (!Number.isInteger(days) || days < 0 || days > 365) {
+            document.getElementById("growthResult").textContent =
+                "Enter a number of days between 0 and 365.";
+            return;
+        }
+
+        const growth = plantModule._calculate_growth(
+            sunlight, water, soil, days
+        );
+
+        document.getElementById("growthResult").innerHTML = `
+            <h3>Plant Growth Result</h3>
+            <p>Sunlight: ${sunlight}%</p>
+            <p>Water: ${water}%</p>
+            <p>Soil Quality: ${soil}%</p>
+            <h2>${growth.toFixed(2)} growth points</h2>
+            <p>Simulation period: ${days} days</p>
+        `;
+    });
+}
