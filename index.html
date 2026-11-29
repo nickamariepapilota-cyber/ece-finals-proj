@@ -62,14 +62,89 @@
 
             </div>
 
+            <!-- FEATURED WILDLIFE CAROUSEL -->
             <div class="hero-art">
 
-                <div class="hero-image"></div>
+                <div class="wildlife-carousel" id="wildlifeCarousel">
 
-                <div class="hero-image-label">
-                    <span>FEATURED WILDLIFE</span>
-                    <strong>Visayan Hornbill</strong>
-                    <small>Penelopides panini</small>
+                    <div class="carousel-slide active">
+                        <img src="images/visayan-hornbill.jpeg"
+                             alt="Visayan Hornbill">
+                        <div class="hero-image-label">
+                            <span>FEATURED WILDLIFE · 01</span>
+                            <strong>Visayan Hornbill</strong>
+                            <small>Penelopides panini</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="images/visayan-spotted-deer.jpeg"
+                             alt="Visayan Spotted Deer">
+                        <div class="hero-image-label">
+                            <span>FEATURED WILDLIFE · 02</span>
+                            <strong>Visayan Spotted Deer</strong>
+                            <small>Rusa alfredi</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="images/visayan-warty-pig.jpeg"
+                             alt="Visayan Warty Pig">
+                        <div class="hero-image-label">
+                            <span>FEATURED WILDLIFE · 03</span>
+                            <strong>Visayan Warty Pig</strong>
+                            <small>Sus cebifrons</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="images/philippine-crocodile.jpeg"
+                             alt="Philippine Crocodile">
+                        <div class="hero-image-label">
+                            <span>FEATURED WILDLIFE · 04</span>
+                            <strong>Philippine Crocodile</strong>
+                            <small>Crocodylus mindorensis</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="images/negros-bleeding-heart.jpeg"
+                             alt="Negros Bleeding-heart">
+                        <div class="hero-image-label">
+                            <span>FEATURED WILDLIFE · 05</span>
+                            <strong>Negros Bleeding-heart</strong>
+                            <small>Gallicolumba keayi</small>
+                        </div>
+                    </div>
+
+                    <!-- PREVIOUS / NEXT BUTTONS -->
+                    <button class="carousel-btn prev"
+                            id="carouselPrev"
+                            aria-label="Previous animal">
+                        &#10094;
+                    </button>
+
+                    <button class="carousel-btn next"
+                            id="carouselNext"
+                            aria-label="Next animal">
+                        &#10095;
+                    </button>
+
+                    <!-- INDICATOR DOTS -->
+                    <div class="carousel-indicators"
+                         id="carouselIndicators">
+                        <button class="carousel-dot active"
+                                aria-label="Show animal 1"></button>
+                        <button class="carousel-dot"
+                                aria-label="Show animal 2"></button>
+                        <button class="carousel-dot"
+                                aria-label="Show animal 3"></button>
+                        <button class="carousel-dot"
+                                aria-label="Show animal 4"></button>
+                        <button class="carousel-dot"
+                                aria-label="Show animal 5"></button>
+                    </div>
+
                 </div>
 
             </div>
@@ -84,5 +159,77 @@
         <small>Educational conservation awareness project · 2026</small>
     </footer>
 
+    <!-- CAROUSEL SCRIPT -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const carousel = document.getElementById("wildlifeCarousel");
+
+        if (!carousel) return;
+
+        const slides = carousel.querySelectorAll(".carousel-slide");
+        const dots = carousel.querySelectorAll(".carousel-dot");
+        const prevBtn = document.getElementById("carouselPrev");
+        const nextBtn = document.getElementById("carouselNext");
+
+        let currentIndex = 0;
+        let autoSlide;
+
+        function showSlide(index) {
+
+            slides[currentIndex].classList.remove("active");
+            dots[currentIndex].classList.remove("active");
+
+            currentIndex = (index + slides.length) % slides.length;
+
+            slides[currentIndex].classList.add("active");
+            dots[currentIndex].classList.add("active");
+
+        }
+
+        function nextSlide() {
+            showSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentIndex - 1);
+        }
+
+        function startAutoSlide() {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(nextSlide, 5000);
+        }
+
+        nextBtn.addEventListener("click", function () {
+            nextSlide();
+            startAutoSlide();
+        });
+
+        prevBtn.addEventListener("click", function () {
+            prevSlide();
+            startAutoSlide();
+        });
+
+        dots.forEach(function (dot, index) {
+            dot.addEventListener("click", function () {
+                showSlide(index);
+                startAutoSlide();
+            });
+        });
+
+        carousel.addEventListener("mouseenter", function () {
+            clearInterval(autoSlide);
+        });
+
+        carousel.addEventListener("mouseleave", function () {
+            startAutoSlide();
+        });
+
+        startAutoSlide();
+
+    });
+    </script>
+
 </body>
 </html>
+
