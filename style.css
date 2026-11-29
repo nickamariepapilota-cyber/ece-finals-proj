@@ -871,152 +871,186 @@ footer small { color: #9baa9b; }
     }
 }
 
+/* Preserve original two-column layout */
+.hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 650px;
+}
 
-/* =================================
-   WILDLIFE IMAGE CAROUSEL
-================================= */
+/* Original right-side image container */
+.hero-art {
+    position: relative;
+    min-height: 560px;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow: hidden;
+}
 
+/* Carousel dimensions */
 .wildlife-carousel {
     position: relative;
     width: 100%;
-    height: 520px;
+    max-width: 560px;
+    height: 460px;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: 8px;
+    isolation: isolate;
 }
 
+/* Individual slides */
 .carousel-slide {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 1s ease, visibility 1s ease;
+    pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
 .carousel-slide.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     z-index: 1;
 }
 
+/* Animal images */
 .carousel-slide img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
+/* Dark image overlay */
 .carousel-slide::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.7),
-        transparent 55%
+        rgba(10, 30, 17, 0.75),
+        transparent 60%
     );
+    pointer-events: none;
 }
 
+/* Caption */
 .carousel-slide .hero-image-label {
     position: absolute;
-    bottom: 65px;
-    left: 28px;
+    left: 25px;
+    bottom: 55px;
+    right: 25px;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
     color: white;
 }
 
 .carousel-slide .hero-image-label span {
-    display: block;
-    font-size: 11px;
+    font-size: 0.65rem;
     letter-spacing: 2px;
     margin-bottom: 8px;
 }
 
 .carousel-slide .hero-image-label strong {
-    display: block;
-    font-size: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
 }
 
 .carousel-slide .hero-image-label small {
-    display: block;
-    margin-top: 5px;
+    font-size: 0.8rem;
+    opacity: 0.85;
     font-style: italic;
+    margin-top: 5px;
 }
 
-/* Navigation buttons */
-
+/* Previous and next buttons */
 .carousel-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border: none;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    color: #253e30;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.3s ease;
+    background: rgba(247, 245, 237, 0.9);
+    color: var(--forest);
+    font-size: 15px;
+    transition: 0.25s;
 }
 
 .carousel-btn:hover {
     background: white;
-    transform: translateY(-50%) scale(1.1);
+    transform: translateY(-50%) scale(1.08);
 }
 
 .carousel-btn.prev {
-    left: 15px;
+    left: 14px;
 }
 
 .carousel-btn.next {
-    right: 15px;
+    right: 14px;
 }
 
 /* Indicator dots */
-
 .carousel-indicators {
     position: absolute;
-    bottom: 25px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
+    align-items: center;
     gap: 9px;
     z-index: 3;
 }
 
 .carousel-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     padding: 0;
     border: none;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.55);
-    cursor: pointer;
-    transition: 0.3s ease;
 }
 
 .carousel-dot.active {
-    width: 25px;
-    border-radius: 10px;
+    width: 23px;
+    border-radius: 20px;
     background: white;
 }
 
-/* Responsive layout */
+/* Tablet */
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
 
-@media (max-width: 768px) {
+    .hero-art {
+        min-height: 440px;
+        padding: 20px;
+    }
 
     .wildlife-carousel {
+        max-width: 600px;
         height: 400px;
     }
-
-    .carousel-slide .hero-image-label strong {
-        font-size: 21px;
-    }
-
 }
 
+/* Mobile */
 @media (max-width: 480px) {
+    .hero-art {
+        min-height: 370px;
+        padding: 15px;
+    }
 
     .wildlife-carousel {
         height: 340px;
@@ -1024,9 +1058,8 @@ footer small { color: #9baa9b; }
 
     .carousel-slide .hero-image-label {
         left: 18px;
-        bottom: 60px;
+        bottom: 55px;
     }
-
 }
 
 
