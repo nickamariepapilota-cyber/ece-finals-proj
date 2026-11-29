@@ -858,57 +858,120 @@ document.addEventListener("DOMContentLoaded", function () {
     const slides = carousel.querySelectorAll(".carousel-slide");
     const dots = carousel.querySelectorAll(".carousel-dot");
 
+    // Check that slides and indicators match
+    if (!slides.length || slides.length !== dots.length) {
+        console.error("Carousel slides and indicators do not match.");
+        return;
+    }
+
     let currentIndex = 0;
     let autoSlide;
     let isPaused = false;
 
+    const interval = 5000;
+
+    // DISPLAY SELECTED SLIDE
     function showSlide(index) {
 
         slides[currentIndex].classList.remove("active");
         dots[currentIndex].classList.remove("active");
+        dots[currentIndex].removeAttribute("aria-current");
 
         currentIndex = (index + slides.length) % slides.length;
 
         slides[currentIndex].classList.add("active");
         dots[currentIndex].classList.add("active");
 
+        dots[currentIndex].setAttribute("aria-current", "true");
+
     }
 
+    // AUTOMATIC SLIDE
+    function nextSlide() {
+        showSlide(currentIndex + 1);
+    }
+
+    // STOP AUTOMATIC SLIDING
+    function stopAutoSlide() {
+        clearInterval(autoSlide);
+    }
+
+    // START AUTOMATIC SLIDING
     function startAutoSlide() {
 
-        clearInterval(autoSlide);
+        stopAutoSlide();
 
         if (isPaused) return;
+
+        if (document.hidden) return;
 
         if (window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches) return;
 
-        autoSlide = setInterval(function () {
-            showSlide(currentIndex + 1);
-        }, 5000);
+        autoSlide = setInterval(nextSlide, interval);
 
     }
 
+    // INDICATOR DOTS
     dots.forEach(function (dot, index) {
 
         dot.addEventListener("click", function () {
+
             showSlide(index);
             startAutoSlide();
+
         });
 
     });
 
+    // PAUSE WHEN HOVERING
     carousel.addEventListener("mouseenter", function () {
+
         isPaused = true;
-        clearInterval(autoSlide);
+        stopAutoSlide();
+
     });
 
+    // RESUME WHEN MOUSE LEAVES
     carousel.addEventListener("mouseleave", function () {
+
         isPaused = false;
         startAutoSlide();
+
     });
 
+    // PAUSE WHEN KEYBOARD FOCUSES ON CAROUSEL
+    carousel.addEventListener("focusin", function () {
+
+        isPaused = true;
+        stopAutoSlide();
+
+    });
+
+    carousel.addEventListener("focusout", function (event) {
+
+        if (!carousel.contains(event.relatedTarget)) {
+
+            isPaused = false;
+            startAutoSlide();
+
+        }
+
+    });
+
+    // PAUSE WHEN TAB IS HIDDEN
+    document.addEventListener("visibilitychange", function () {
+
+        if (document.hidden) {
+            stopAutoSlide();
+        } else {
+            startAutoSlide();
+        }
+
+    });
+
+    // INITIALIZE
     startAutoSlide();
 
 });
