@@ -15,20 +15,20 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Libraries -->
+    <!-- External library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
     <!-- WebAssembly modules -->
     <script src="plant_tools.js" defer></script>
     <script src="population_simulator.js" defer></script>
 
-    <!-- Main JavaScript: load after both modules -->
+    <!-- Main JavaScript must load last -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- NAVIGATION -->
     <header class="navbar">
         <div class="nav-container">
 
@@ -63,7 +63,10 @@
 
     <main>
 
-        <!-- HOME / HERO SECTION -->
+        <!-- =====================================
+             HOME / HERO
+        ====================================== -->
+
         <section class="hero" id="home">
 
             <div class="hero-content">
@@ -100,6 +103,7 @@
 
 
             <!-- HOMEPAGE WILDLIFE CAROUSEL -->
+
             <div class="hero-art">
 
                 <div class="wildlife-carousel" id="wildlifeCarousel">
@@ -184,40 +188,48 @@
                         <div class="hero-image-label">
                             <span>07 / 07</span>
                             <h2>Monitor Lizard</h2>
-                            <p>Native Philippine Wildlife</p>
+                            <p>Varanus mabitang</p>
                         </div>
                     </div>
 
 
-                    <!-- CAROUSEL INDICATORS -->
-                    <div class="carousel-indicators" id="carouselIndicators">
+                    <div
+                        class="carousel-indicators"
+                        id="carouselIndicators">
 
-                        <button class="carousel-dot active"
+                        <button
+                            class="carousel-dot active"
                             type="button"
                             aria-label="Show animal 1"
                             aria-current="true"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 2"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 3"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 4"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 5"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 6"></button>
 
-                        <button class="carousel-dot"
+                        <button
+                            class="carousel-dot"
                             type="button"
                             aria-label="Show animal 7"></button>
 
@@ -230,7 +242,10 @@
         </section>
 
 
-        <!-- WILDLIFE DETAILS SECTION -->
+        <!-- =====================================
+             WILDLIFE DETAILS
+        ====================================== -->
+
         <section class="wildlife-section" id="wildlife">
 
             <div class="section-heading">
@@ -249,10 +264,14 @@
                 </div>
 
                 <div class="carousel-controls">
-                    <button type="button" id="prevBtn"
+                    <button
+                        type="button"
+                        id="prevBtn"
                         aria-label="Previous animal">←</button>
 
-                    <button type="button" id="nextBtn"
+                    <button
+                        type="button"
+                        id="nextBtn"
                         aria-label="Next animal">→</button>
                 </div>
 
@@ -289,11 +308,14 @@
                         Visayan Hornbill
                     </h3>
 
-                    <p class="scientific-name" id="scientificName">
+                    <p
+                        class="scientific-name"
+                        id="scientificName">
                         Penelopides panini
                     </p>
 
-                    <p class="animal-description"
+                    <p
+                        class="animal-description"
                         id="animalDescription"></p>
 
                     <button
@@ -339,7 +361,10 @@
         </section>
 
 
-        <!-- OUR MISSION -->
+        <!-- =====================================
+             OUR MISSION
+        ====================================== -->
+
         <section class="mission-section" id="mission">
 
             <div class="mission-label">
@@ -375,7 +400,10 @@
         </section>
 
 
-        <!-- WILDLIFE POPULATION SIMULATOR -->
+        <!-- =====================================
+             WILDLIFE POPULATION SIMULATOR
+        ====================================== -->
+
         <section class="simulator-section" id="simulator">
 
             <div class="section-heading">
@@ -480,7 +508,10 @@
         </section>
 
 
-        <!-- PLANT GALLERY -->
+        <!-- =====================================
+             PLANT GALLERY
+        ====================================== -->
+
         <section class="wildlife-section" id="plants">
 
             <div class="section-heading">
@@ -500,12 +531,16 @@
 
             </div>
 
+            <!-- Populated by script.js -->
             <div class="plant-grid" id="plantGrid"></div>
 
         </section>
 
 
-        <!-- PLANT IDENTIFICATION -->
+        <!-- =====================================
+             PLANT IDENTIFICATION
+        ====================================== -->
+
         <section
             class="simulator-section"
             id="plant-identification">
@@ -520,7 +555,8 @@
                     </h2>
 
                     <p>
-                        Select its characteristics to find a possible match.
+                        Select the plant characteristics to find a
+                        possible match in the educational database.
                     </p>
                 </div>
 
@@ -529,8 +565,10 @@
 
             <div class="plant-tools">
 
+                <h3>Plant Identification Tool</h3>
+
                 <label for="leafType">
-                    Leaf characteristics
+                    Leaf Characteristics
                 </label>
 
                 <select id="leafType">
@@ -540,7 +578,7 @@
 
 
                 <label for="plantType">
-                    Plant characteristics
+                    Plant Characteristics
                 </label>
 
                 <select id="plantType">
@@ -550,16 +588,30 @@
                 </select>
 
 
-                <button type="button" id="identifyBtn">
+                <button
+                    type="button"
+                    id="identifyBtn"
+                    disabled>
                     Identify Plant
                 </button>
 
-                <div id="identifyResult"></div>
+
+                <div
+                    id="identifyResult"
+                    aria-live="polite">
+
+                    <p>
+                        Select the characteristics and click
+                        Identify Plant.
+                    </p>
+
+                </div>
 
 
                 <p class="disclaimer">
-                    This is an educational matching tool, not a
-                    scientific plant identification system.
+                    This is an educational characteristic-matching tool.
+                    It does not use image recognition or provide
+                    scientifically verified identification.
                 </p>
 
             </div>
@@ -567,7 +619,10 @@
         </section>
 
 
-        <!-- PLANT GROWTH SIMULATOR -->
+        <!-- =====================================
+             PLANT GROWTH SIMULATOR
+        ====================================== -->
+
         <section
             class="simulator-section"
             id="plant-simulator">
@@ -582,8 +637,8 @@
                     </h2>
 
                     <p>
-                        Explore how environmental conditions affect
-                        plant growth.
+                        Explore how sunlight, water, and soil quality
+                        affect the simulated growth of a plant.
                     </p>
                 </div>
 
@@ -648,7 +703,10 @@
                         value="30">
 
 
-                    <button type="button" id="growBtn">
+                    <button
+                        type="button"
+                        id="growBtn"
+                        disabled>
                         Simulate Growth ↗
                     </button>
 
@@ -661,7 +719,9 @@
                         GROWTH RESULTS
                     </span>
 
-                    <div id="growthResult">
+                    <div
+                        id="growthResult"
+                        aria-live="polite">
 
                         <h3>Ready to grow?</h3>
 
@@ -673,8 +733,9 @@
                     </div>
 
                     <p class="disclaimer">
-                        Educational model only. Results are illustrative
-                        and are not actual plant growth measurements.
+                        Educational model only. Results are expressed
+                        in Growth Points, not actual plant height
+                        or centimeters.
                     </p>
 
                 </div>
@@ -684,7 +745,10 @@
         </section>
 
 
-        <!-- PLANT CONSERVATION -->
+        <!-- =====================================
+             PLANT CONSERVATION
+        ====================================== -->
+
         <section
             class="mission-section"
             id="plant-conservation">
@@ -719,7 +783,10 @@
         </section>
 
 
-        <!-- TAKE ACTION -->
+        <!-- =====================================
+             TAKE ACTION
+        ====================================== -->
+
         <section class="action-section" id="action">
 
             <span class="eyebrow">BE PART OF THE CHANGE</span>
@@ -744,7 +811,10 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
     <footer class="footer">
 
         <div class="footer-content">
