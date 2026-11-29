@@ -872,60 +872,70 @@ footer small { color: #9baa9b; }
 }
 
 
-/* DONATION QR */
 
-.qr-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    max-width: 750px;
+/* BANK QR DONATION */
+
+.bank-qr-card {
+    max-width: 480px;
     margin: auto;
-}
-
-.qr-card {
-    background: #f3f5ef;
-    padding: 35px;
-    border-radius: 14px;
+    padding: 40px;
     text-align: center;
+    background: #f3f5ef;
+    border-radius: 14px;
 }
 
-.qr-card h3 {
+.bank-qr-card h3 {
     color: #294333;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
+    margin: 15px 0 8px;
 }
 
-.qr-card p {
+.bank-qr-card > p {
     color: #69736a;
-    margin: 12px 0 20px;
+    line-height: 1.7;
 }
 
-.qr-card img {
+.bank-qr-image {
+    display: block;
     width: 100%;
-    max-width: 250px;
+    max-width: 270px;
     aspect-ratio: 1;
     object-fit: contain;
     background: white;
-    padding: 10px;
+    padding: 12px;
     border-radius: 10px;
+    margin: 25px auto;
 }
 
-.qr-card span {
+.bank-details {
+    text-align: left;
+    border-top: 1px solid #d5ddd0;
+    padding-top: 15px;
+}
+
+.bank-details p {
+    margin: 15px 0;
+}
+
+.bank-details span {
     display: block;
-    margin-top: 18px;
-    font-weight: 600;
+    font-size: .85rem;
+    color: #778174;
+    margin-bottom: 5px;
+}
+
+.bank-details strong {
     color: #294333;
+    overflow-wrap: anywhere;
 }
 
-.qr-note {
-    text-align: center;
-    margin: 35px auto 0;
-    max-width: 600px;
-    line-height: 1.8;
-    color: #69736a;
+.bank-note {
+    font-size: .8rem;
+    margin-top: 20px;
 }
 
-@media (max-width: 650px) {
-    .qr-container {
-        grid-template-columns: 1fr;
+@media (max-width: 600px) {
+    .bank-qr-card {
+        padding: 25px;
     }
 }
