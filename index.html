@@ -15,11 +15,15 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Libraries and JavaScript files -->
+    <!-- Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- WebAssembly modules -->
     <script src="plant_tools.js" defer></script>
-    <script src="script.js" defer></script>
     <script src="population_simulator.js" defer></script>
+
+    <!-- Main JavaScript: load after both modules -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -32,7 +36,10 @@
                 Wild<span>Visayas</span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
                 aria-label="Toggle navigation"
                 aria-expanded="false">
                 ☰
@@ -56,10 +63,7 @@
 
     <main>
 
-        <!-- ========================================
-             HOME / HERO SECTION
-        ========================================= -->
-
+        <!-- HOME / HERO SECTION -->
         <section class="hero" id="home">
 
             <div class="hero-content">
@@ -101,114 +105,87 @@
                 <div class="wildlife-carousel" id="wildlifeCarousel">
 
                     <div class="carousel-slide active">
-
                         <img
                             src="images/visayan-hornbill.jpeg"
-                            alt="Visayan Hornbill"
-                        >
+                            alt="Visayan Hornbill">
 
                         <div class="hero-image-label">
                             <span>01 / 07</span>
                             <h2>Visayan Hornbill</h2>
                             <p>Penelopides panini</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/dulungan.jpeg"
-                            alt="Dulungan"
-                        >
+                            alt="Dulungan">
 
                         <div class="hero-image-label">
                             <span>02 / 07</span>
                             <h2>Dulungan</h2>
                             <p>Visayan Hornbill</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/visayan-deer.jpeg"
-                            alt="Visayan Spotted Deer"
-                        >
+                            alt="Visayan Spotted Deer">
 
                         <div class="hero-image-label">
                             <span>03 / 07</span>
                             <h2>Visayan Spotted Deer</h2>
                             <p>Rusa alfredi</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/warty-pig.jpeg"
-                            alt="Visayan Warty Pig"
-                        >
+                            alt="Visayan Warty Pig">
 
                         <div class="hero-image-label">
                             <span>04 / 07</span>
                             <h2>Visayan Warty Pig</h2>
                             <p>Sus cebifrons</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/bleeding-heart.jpeg"
-                            alt="Negros Bleeding-heart"
-                        >
+                            alt="Negros Bleeding-heart Dove">
 
                         <div class="hero-image-label">
                             <span>05 / 07</span>
                             <h2>Negros Bleeding-heart</h2>
                             <p>Gallicolumba keayi</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/ph-tarsiers.jpeg"
-                            alt="Philippine Tarsier"
-                        >
+                            alt="Philippine Tarsier">
 
                         <div class="hero-image-label">
                             <span>06 / 07</span>
                             <h2>Philippine Tarsier</h2>
                             <p>Carlito syrichta</p>
                         </div>
-
                     </div>
 
-
                     <div class="carousel-slide">
-
                         <img
                             src="images/monitor-lizard.jpeg"
-                            alt="Monitor Lizard"
-                        >
+                            alt="Panay Monitor Lizard">
 
                         <div class="hero-image-label">
                             <span>07 / 07</span>
                             <h2>Monitor Lizard</h2>
                             <p>Native Philippine Wildlife</p>
                         </div>
-
                     </div>
 
 
@@ -218,38 +195,31 @@
                         <button class="carousel-dot active"
                             type="button"
                             aria-label="Show animal 1"
-                            aria-current="true">
-                        </button>
+                            aria-current="true"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 2">
-                        </button>
+                            aria-label="Show animal 2"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 3">
-                        </button>
+                            aria-label="Show animal 3"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 4">
-                        </button>
+                            aria-label="Show animal 4"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 5">
-                        </button>
+                            aria-label="Show animal 5"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 6">
-                        </button>
+                            aria-label="Show animal 6"></button>
 
                         <button class="carousel-dot"
                             type="button"
-                            aria-label="Show animal 7">
-                        </button>
+                            aria-label="Show animal 7"></button>
 
                     </div>
 
@@ -260,10 +230,7 @@
         </section>
 
 
-        <!-- ========================================
-             WILDLIFE CAROUSEL / DETAILS
-        ========================================= -->
-
+        <!-- WILDLIFE DETAILS SECTION -->
         <section class="wildlife-section" id="wildlife">
 
             <div class="section-heading">
@@ -282,10 +249,10 @@
                 </div>
 
                 <div class="carousel-controls">
-                    <button id="prevBtn"
+                    <button type="button" id="prevBtn"
                         aria-label="Previous animal">←</button>
 
-                    <button id="nextBtn"
+                    <button type="button" id="nextBtn"
                         aria-label="Next animal">→</button>
                 </div>
 
@@ -296,7 +263,8 @@
 
                 <div class="animal-image-wrapper">
 
-                    <img id="animalImage"
+                    <img
+                        id="animalImage"
                         src="images/visayan-hornbill.jpeg"
                         alt="Visayan Hornbill">
 
@@ -328,7 +296,9 @@
                     <p class="animal-description"
                         id="animalDescription"></p>
 
-                    <button class="learn-btn"
+                    <button
+                        type="button"
+                        class="learn-btn"
                         id="learnMoreBtn"
                         aria-expanded="false"
                         aria-controls="animalDetails">
@@ -339,7 +309,8 @@
                     </button>
 
 
-                    <div class="animal-details"
+                    <div
+                        class="animal-details"
                         id="animalDetails"
                         hidden>
 
@@ -359,7 +330,8 @@
             </div>
 
 
-            <div class="carousel-dots"
+            <div
+                class="carousel-dots"
                 id="carouselDots"
                 aria-label="Choose featured animal">
             </div>
@@ -367,10 +339,7 @@
         </section>
 
 
-        <!-- ========================================
-             OUR MISSION
-        ========================================= -->
-
+        <!-- OUR MISSION -->
         <section class="mission-section" id="mission">
 
             <div class="mission-label">
@@ -406,10 +375,7 @@
         </section>
 
 
-        <!-- ========================================
-             WILDLIFE POPULATION SIMULATOR
-        ========================================= -->
-
+        <!-- WILDLIFE POPULATION SIMULATOR -->
         <section class="simulator-section" id="simulator">
 
             <div class="section-heading">
@@ -457,7 +423,8 @@
                         <span id="forestDisplay">65%</span>
                     </label>
 
-                    <input type="range"
+                    <input
+                        type="range"
                         id="forestInput"
                         min="10"
                         max="100"
@@ -469,7 +436,8 @@
                         <span id="threatDisplay">30%</span>
                     </label>
 
-                    <input type="range"
+                    <input
+                        type="range"
                         id="threatInput"
                         min="0"
                         max="80"
@@ -500,12 +468,6 @@
 
                     </div>
 
-
-                    <div class="chart-wrapper">
-                        <canvas id="populationChart"></canvas>
-                    </div>
-
-
                     <p class="disclaimer">
                         Educational model only. Results are illustrative
                         and are not actual wildlife population estimates.
@@ -518,10 +480,7 @@
         </section>
 
 
-        <!-- ========================================
-             PLANT GALLERY
-        ========================================= -->
-
+        <!-- PLANT GALLERY -->
         <section class="wildlife-section" id="plants">
 
             <div class="section-heading">
@@ -546,11 +505,9 @@
         </section>
 
 
-        <!-- ========================================
-             PLANT IDENTIFICATION
-        ========================================= -->
-
-        <section class="simulator-section"
+        <!-- PLANT IDENTIFICATION -->
+        <section
+            class="simulator-section"
             id="plant-identification">
 
             <div class="section-heading">
@@ -610,11 +567,9 @@
         </section>
 
 
-        <!-- ========================================
-             PLANT GROWTH SIMULATOR
-        ========================================= -->
-
-        <section class="simulator-section"
+        <!-- PLANT GROWTH SIMULATOR -->
+        <section
+            class="simulator-section"
             id="plant-simulator">
 
             <div class="section-heading">
@@ -647,7 +602,8 @@
                         <span id="sunlightDisplay">70%</span>
                     </label>
 
-                    <input type="range"
+                    <input
+                        type="range"
                         id="sunlight"
                         min="0"
                         max="100"
@@ -659,7 +615,8 @@
                         <span id="waterDisplay">70%</span>
                     </label>
 
-                    <input type="range"
+                    <input
+                        type="range"
                         id="water"
                         min="0"
                         max="100"
@@ -671,7 +628,8 @@
                         <span id="soilDisplay">70%</span>
                     </label>
 
-                    <input type="range"
+                    <input
+                        type="range"
                         id="soil"
                         min="0"
                         max="100"
@@ -682,7 +640,8 @@
                         Simulation Period (Days):
                     </label>
 
-                    <input type="number"
+                    <input
+                        type="number"
                         id="days"
                         min="0"
                         max="365"
@@ -713,7 +672,6 @@
 
                     </div>
 
-
                     <p class="disclaimer">
                         Educational model only. Results are illustrative
                         and are not actual plant growth measurements.
@@ -726,11 +684,9 @@
         </section>
 
 
-        <!-- ========================================
-             PLANT CONSERVATION
-        ========================================= -->
-
-        <section class="mission-section"
+        <!-- PLANT CONSERVATION -->
+        <section
+            class="mission-section"
             id="plant-conservation">
 
             <div class="mission-label">
@@ -763,10 +719,7 @@
         </section>
 
 
-        <!-- ========================================
-             TAKE ACTION
-        ========================================= -->
-
+        <!-- TAKE ACTION -->
         <section class="action-section" id="action">
 
             <span class="eyebrow">BE PART OF THE CHANGE</span>
@@ -791,10 +744,7 @@
     </main>
 
 
-    <!-- ========================================
-         FOOTER
-    ========================================= -->
-
+    <!-- FOOTER -->
     <footer class="footer">
 
         <div class="footer-content">
