@@ -870,3 +870,62 @@ footer small { color: #9baa9b; }
         grid-template-columns: 1fr;
     }
 }
+
+
+/* DONATION QR */
+
+.qr-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.qr-card {
+    background: #f3f5ef;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.qr-card h3 {
+    color: #294333;
+    font-size: 1.5rem;
+}
+
+.qr-card p {
+    color: #69736a;
+    margin: 12px 0 20px;
+}
+
+.qr-card img {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.qr-card span {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    color: #294333;
+}
+
+.qr-note {
+    text-align: center;
+    margin: 35px auto 0;
+    max-width: 600px;
+    line-height: 1.8;
+    color: #69736a;
+}
+
+@media (max-width: 650px) {
+    .qr-container {
+        grid-template-columns: 1fr;
+    }
+}
