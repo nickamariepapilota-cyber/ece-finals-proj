@@ -972,35 +972,6 @@ footer small { color: #9baa9b; }
     margin-top: 5px;
 }
 
-/* Previous and next buttons */
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 3;
-    width: 38px;
-    height: 38px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(247, 245, 237, 0.9);
-    color: var(--forest);
-    font-size: 15px;
-    transition: 0.25s;
-}
-
-.carousel-btn:hover {
-    background: white;
-    transform: translateY(-50%) scale(1.08);
-}
-
-.carousel-btn.prev {
-    left: 14px;
-}
-
-.carousel-btn.next {
-    right: 14px;
-}
-
 /* Indicator dots */
 .carousel-indicators {
     position: absolute;
