@@ -537,7 +537,7 @@ const plants = [
     type: "Flowering plant",
     habitat: "Iloilo and Capiz",
     description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell shape seed capsules.",
-    image: "./images/begonia.jpg"
+    image: "./images/begonia.jpeg"
   },
   {
     name: "Narra",
