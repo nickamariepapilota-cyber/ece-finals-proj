@@ -531,6 +531,14 @@ const plants = [
     description: "A native Philippine tree associated with the forests of Cebu.",
     image: "./images/cebu-cinnamon.jpg"
   },
+    {
+    name: "Cebu Cinnamon",
+    scientific: "Begonia jurgenneae",
+    type: "Flowering plant",
+    habitat: "Iloilo and Capiz",
+    description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell shape seed capsules.",
+    image: "./images/cebu-cinnamon.jpg"
+  },
   {
     name: "Narra",
     scientific: "Pterocarpus indicus",
