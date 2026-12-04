@@ -521,7 +521,7 @@ const plants = [
     type: "Flowering parasitic plant",
     habitat: "Tropical forests of Panay",
     description: "A remarkable parasitic plant known for its enormous flower.",
-    image: "images/rafflesia.jpg"
+    image: ".images/rafflesia.jpg"
   },
   {
     name: "Cebu Cinnamon",
@@ -529,7 +529,7 @@ const plants = [
     type: "Native tree",
     habitat: "Cebu Island",
     description: "A native Philippine tree associated with the forests of Cebu.",
-    image: "images/cebu-cinnamon.jpg"
+    image: ".images/cebu-cinnamon.jpg"
   },
   {
     name: "Narra",
@@ -537,7 +537,7 @@ const plants = [
     type: "Native tree",
     habitat: "Philippine forests",
     description: "A valuable native tree known for its beautiful wood and ecological importance.",
-    image: "images/narra.jpg"
+    image: ".images/narra.jpg"
   }
 ];
 
