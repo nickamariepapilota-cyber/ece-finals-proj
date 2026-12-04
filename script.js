@@ -532,12 +532,12 @@ const plants = [
     image: "./images/cebu-cinnamon.jpg"
   },
     {
-    name: "Cebu Cinnamon",
+    name: "Begonia",
     scientific: "Begonia jurgenneae",
     type: "Flowering plant",
     habitat: "Iloilo and Capiz",
     description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell shape seed capsules.",
-    image: "./images/cebu-cinnamon.jpg"
+    image: "./images/begonia.jpg"
   },
   {
     name: "Narra",
