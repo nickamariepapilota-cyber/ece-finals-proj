@@ -586,7 +586,7 @@ if (plantGrid) {
 }
 
 // ========================================
-// 5. PLANT IDENTIFICATION AND GROWTH (DROP-IN FIX)
+// 5. PLANT IDENTIFICATION AND GROWTH
 // ========================================
 
 const identifyBtn = document.getElementById("identifyBtn");
@@ -609,44 +609,57 @@ const soilDisplay = document.getElementById("soilDisplay");
 let plantModule = null;
 let useFallbackPlantLogic = false;
 
-// Fallback characteristic matcher keyed by "<leafValue>:<plantValue>"
-// Update the keys/values below to match the exact <option value="..."> attributes in home.html
-const fallbackPlantMatches = {
-  "1:1": {
+// Matches home.html <select> values:
+// leafType: "1" = Large leaves, "2" = Small leaves
+// plantType: "5" = Tree, "3" = Flowering plant, "4" = Orchid
+const plantLookupByCombo = {
+  "1:5": {
     name: "Narra",
-    note: "Compound/large canopy leaves paired with a tall native hardwood tree."
+    note: "Native Philippine hardwood tree associated with forest ecosystems."
   },
-  "2:2": {
+  "1:3": {
     name: "Rafflesia speciosa",
-    note: "Distinctive parasitic forest species without conventional green leaves or stems."
+    note: "Distinctive flowering species found in Visayan tropical forests."
   },
-  "3:3": {
+  "2:3": {
+    name: "Begonia",
+    note: "Flowering plant with delicate blooms and forest habitat associations."
+  },
+  "2:5": {
+    name: "Cebu Cinnamon",
+    note: "Native tree associated with Philippine forests, including Cebu."
+  },
+  "1:4": {
     name: "Waling-waling",
-    note: "Epiphytic orchid (Vanda sanderiana) associated with forest trees."
+    scientific: "Vanda sanderiana",
+    habitat: "Philippine forest trees",
+    description: "An iconic Philippine orchid species known for its large, vibrant blossoms.",
+    image: "./images/rafflesia.jpg",
+    note: "Orchid species associated with forest canopy habitats."
   }
 };
 
-function getPlantDetailsByName(name) {
-  if (!Array.isArray(plants)) return null;
-  return (
-    plants.find(
+function findPlantRecord(name) {
+  if (Array.isArray(plants)) {
+    const found = plants.find(
       p => p.name.toLowerCase() === String(name).toLowerCase()
-    ) || null
-  );
+    );
+    if (found) return found;
+  }
+  return null;
 }
 
-function fallbackIdentifyPlant(leafVal, typeVal) {
-  const key = `${String(leafVal).trim()}:${String(typeVal).trim()}`;
-  return fallbackPlantMatches[key] || null;
+function fallbackIdentifyPlant(leaf, type) {
+  const key = `${leaf}:${type}`;
+  return plantLookupByCombo[key] || null;
 }
 
 function fallbackCalculateGrowth(sunlight, water, soil, days) {
-  // Normalized educational growth score (0-100 scale per factor)
-  const sunFactor = Math.max(0, Math.min(100, sunlight)) / 100;
-  const waterFactor = Math.max(0, Math.min(100, water)) / 100;
-  const soilFactor = Math.max(0, Math.min(100, soil)) / 100;
-  const balanceScore = (sunFactor * 0.35 + waterFactor * 0.35 + soilFactor * 0.30);
-  return balanceScore * days * 1.5;
+  const sunScore = Math.max(0, Math.min(100, sunlight)) / 100;
+  const waterScore = Math.max(0, Math.min(100, water)) / 100;
+  const soilScore = Math.max(0, Math.min(100, soil)) / 100;
+  const combinedFactor = sunScore * 0.35 + waterScore * 0.35 + soilScore * 0.30;
+  return combinedFactor * days * 1.5;
 }
 
 async function initializePlantTools() {
@@ -657,17 +670,11 @@ async function initializePlantTools() {
 
   if (typeof createPlantTools !== "function") {
     console.warn(
-      "createPlantTools not found; enabling built-in browser fallback for plant tools."
+      "createPlantTools not found; using built-in browser fallback for plant tools."
     );
     useFallbackPlantLogic = true;
-
     if (identifyBtn) identifyBtn.disabled = false;
     if (growBtn) growBtn.disabled = false;
-
-    if (identifyResult && !identifyResult.innerHTML.trim()) {
-      identifyResult.innerHTML =
-        "<p>Select leaf and plant characteristics, then click Identify Plant.</p>";
-    }
     return;
   }
 
@@ -700,61 +707,73 @@ if (identifyBtn) {
       return;
     }
 
-    const rawLeaf = leafType.value;
-    const rawType = plantType.value;
+    const leaf = Number(leafType.value);
+    const type = Number(plantType.value);
 
-    let matchedName = null;
-    let extraNote =
-      "This result is based on the selected plant characteristics in the educational model.";
+    if (Number.isNaN(leaf) || Number.isNaN(type)) {
+      identifyResult.innerHTML = `
+        <h3>Invalid Selection</h3>
+        <p>Please choose valid leaf and plant characteristics.</p>
+      `;
+      return;
+    }
+
+    let matchInfo = null;
 
     if (plantModule && typeof plantModule._identify_plant === "function") {
-      const leaf = Number(rawLeaf);
-      const type = Number(rawType);
-
-      if (Number.isNaN(leaf) || Number.isNaN(type)) {
-        identifyResult.innerHTML = `
-          <h3>Invalid Selection</h3>
-          <p>Please choose valid options for both leaf and plant characteristics.</p>
-        `;
-        return;
-      }
-
       const code = plantModule._identify_plant(leaf, type);
-      const wasmNames = {
+      const wasmCodeToName = {
         1: "Narra",
         2: "Rafflesia speciosa",
-        3: "Waling-waling"
+        3: "Waling-waling",
+        4: "Begonia",
+        5: "Cebu Cinnamon"
       };
-      matchedName = wasmNames[code] || null;
+      const matchedName = wasmCodeToName[code];
+      if (matchedName) {
+        const record = findPlantRecord(matchedName);
+        matchInfo = record || {
+          name: matchedName,
+          note: "Match returned by the plant identification model."
+        };
+      }
     } else {
-      const match = fallbackIdentifyPlant(rawLeaf, rawType);
-      if (match) {
-        matchedName = match.name;
-        extraNote = match.note;
+      const fallback = fallbackIdentifyPlant(leaf, type);
+      if (fallback) {
+        const record = findPlantRecord(fallback.name);
+        matchInfo = {
+          ...fallback,
+          ...(record || {})
+        };
       }
     }
 
-    if (matchedName) {
-      const details = getPlantDetailsByName(matchedName);
-
+    if (matchInfo) {
       identifyResult.innerHTML = `
-        <h3>Possible Match: ${matchedName}</h3>
-        ${details ? `<p><em>${details.scientific}</em> — ${details.habitat}</p>` : ""}
-        <p>${details ? details.description : extraNote}</p>
+        <h3>Possible Match: ${matchInfo.name}</h3>
+        <div class="plant-match-card">
+          ${matchInfo.image ? `<img src="${matchInfo.image}" alt="${matchInfo.name}">` : ""}
+          <div>
+            ${matchInfo.scientific ? `<p><em>${matchInfo.scientific}</em></p>` : ""}
+            ${matchInfo.habitat ? `<p><strong>Habitat:</strong> ${matchInfo.habitat}</p>` : ""}
+            <p>${matchInfo.description || matchInfo.note}</p>
+          </div>
+        </div>
         <small>
           Educational characteristic-matching model only; not a scientific
           identification or image-recognition system.
         </small>
       `;
     } else {
+      const selectedLeafText = leafType.options[leafType.selectedIndex]?.text || leaf;
+      const selectedPlantText = plantType.options[plantType.selectedIndex]?.text || type;
+
       identifyResult.innerHTML = `
-        <h3>No Exact Match Found</h3>
+        <h3>No Matching Plant Found</h3>
         <p>
-          No single plant in the current educational dataset matched
-          <strong>${leafType.options[leafType.selectedIndex]?.text || rawLeaf}</strong>
-          with
-          <strong>${plantType.options[plantType.selectedIndex]?.text || rawType}</strong>.
-          Try another combination from the dropdowns.
+          No match in the current educational dataset for
+          <strong>${selectedLeafText}</strong> + <strong>${selectedPlantText}</strong>.
+          Try another combination.
         </p>
       `;
     }
@@ -781,9 +800,13 @@ if (soilInput && soilDisplay) {
 
 if (growBtn) {
   growBtn.addEventListener("click", () => {
-    if (!sunlightInput || !waterInput || !soilInput || !daysInput || !growthResult) {
-      return;
-    }
+    if (
+      !sunlightInput ||
+      !waterInput ||
+      !soilInput ||
+      !daysInput ||
+      !growthResult
+    ) return;
 
     if (!plantModule && !useFallbackPlantLogic) {
       growthResult.innerHTML =
