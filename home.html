@@ -420,7 +420,7 @@
 
 
         <!-- =====================================
-             PLANT GALLERY
+             PLANT GALLERY CAROUSEL
         ====================================== -->
         <section class="wildlife-section section-alt" id="plants">
 
@@ -433,10 +433,19 @@
                         and discover their importance to nature.
                     </p>
                 </div>
+
+                <div class="carousel-controls">
+                    <button type="button" id="plantPrevBtn" aria-label="Previous plant">←</button>
+                    <button type="button" id="plantNextBtn" aria-label="Next plant">→</button>
+                </div>
             </div>
 
-            <!-- Populated by script.js -->
-            <div class="plant-grid" id="plantGrid"></div>
+            <div class="plant-carousel" aria-roledescription="carousel" aria-label="Native plants gallery">
+                <!-- Populated by script.js -->
+                <div class="plant-track" id="plantGrid"></div>
+            </div>
+
+            <div class="carousel-dots" id="plantCarouselDots" aria-label="Choose featured plant"></div>
 
         </section>
 
