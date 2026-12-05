@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Discover and protect endangered wildlife and native plants in the Visayas, Philippines.">
+
+    <meta name="theme-color" content="#f7f5ed">
+
+    <title>WildVisayas | Protect Our Wildlife</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Interactive biodiversity map (Leaflet + OpenStreetMap) -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- External library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- WebAssembly modules -->
+    <script src="plant_tools.js" defer></script>
+    <script src="population_simulator.js" defer></script>
+
+    <!-- Main JavaScript must load last -->
+    <script src="script.js" defer></script>
+
+    <style>
+        /* WildVisayas interactive map - styles are scoped to .wv-map-section */
+        .wv-map-section {
+            padding: 100px max(6%, calc((100% - 1240px) / 2));
+            background: #f3f1e8;
+            color: #243b2d;
+        }
+        .wv-map-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+        .wv-map-heading h2 {
+            margin: 12px 0; font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1.1; color: #243b2d;
+        }
+        .wv-map-heading h2 em { color: #66845c; }
+        .wv-map-heading p { color: #647064; line-height: 1.7; }
+        .wv-map-tools {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; margin: 0 0 18px; flex-wrap: wrap;
+        }
+        .wv-map-search { flex: 1 1 260px; }
+        .wv-map-search input {
+            width: 100%; min-height: 48px; border: 1px solid #d5d9cc;
+            border-radius: 8px; padding: 0 15px; background: #fff;
+            color: #243b2d; font: inherit; box-sizing: border-box;
+        }
+        .wv-map-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .wv-filter-btn {
+            border: 1px solid #cbd3c4; background: #fff; color: #36513a;
+            border-radius: 30px; padding: 10px 16px; cursor: pointer;
+            font: inherit; transition: .2s ease;
+        }
+        .wv-filter-btn:hover, .wv-filter-btn.is-active {
+            background: #365b3d; color: #fff; border-color: #365b3d;
+        }
+        .wv-map-layout {
+            display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .8fr);
+            gap: 20px; align-items: stretch;
+        }
+        .wv-map-frame, .wv-map-panel {
+            background: #fff; border: 1px solid #e0e3d8; border-radius: 14px;
+            overflow: hidden; box-shadow: 0 12px 35px rgba(36,59,45,.07);
+        }
+        #wildvisayasMap { width: 100%; height: 540px; background: #e7eee6; z-index: 1; }
+        .wv-map-note {
+            padding: 12px 16px; color: #697568; font-size: .82rem; line-height: 1.5;
+            border-top: 1px solid #edf0e9;
+        }
+        .wv-map-panel { padding: 25px; box-sizing: border-box; }
+        .wv-map-panel h3 { margin: 9px 0; color: #263f2e; font-size: 1.55rem; }
+        .wv-map-panel > p { color: #697568; line-height: 1.65; font-size: .94rem; }
+        .wv-map-results { display: grid; gap: 11px; margin-top: 20px; }
+        .wv-species-card {
+            border: 1px solid #e3e8de; border-radius: 10px; padding: 14px;
+            background: #fbfcf9;
+        }
+        .wv-species-card h4 { margin: 0 0 5px; color: #2d4934; font-size: 1rem; }
+        .wv-species-card p { margin: 5px 0; color: #687568; font-size: .88rem; line-height: 1.5; }
+        .wv-species-meta {
+            display: inline-block; margin-top: 5px; padding: 4px 9px;
+            border-radius: 20px; background: #e9f0e4; color: #426344;
+            font-size: .72rem; font-weight: 700; text-transform: uppercase;
+        }
+        .wv-map-empty { color: #778174; font-size: .9rem; }
+        .wv-map-source-note {
+            margin-top: 20px; padding: 13px; border-radius: 8px;
+            background: #f1f5ed; color: #687568; font-size: .78rem; line-height: 1.55;
+        }
+        .wv-map-source-note strong { color: #3c5c40; }
+        .wv-sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+        .wv-map-popup strong { color: #2e5035; }
+        @media (max-width: 850px) {
+            .wv-map-section { padding: 70px 5%; }
+            .wv-map-layout { grid-template-columns: 1fr; }
+            #wildvisayasMap { height: 430px; }
+        }
+        @media (max-width: 520px) {
+            .wv-map-section { padding: 55px 4%; }
+            .wv-map-panel { padding: 19px; }
+            #wildvisayasMap { height: 360px; }
+            .wv-map-filters { width: 100%; }
+            .wv-filter-btn { flex: 1; padding: 9px 10px; }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                Wild<span>Visayas</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#wildlife">Wildlife</a>\n                <a href="#biodiversity-map">Explore Map</a>
+                <a href="#plants">Plants</a>
+                <a href="#mission">Our Mission</a>
+                <a href="#action">Take Action</a>
+            </nav>
+
+            <a href="donate.html" class="nav-donate">
+                Donate ↗
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HOME / HERO
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    THE WILD IS WORTH SAVING
+                </span>
+
+                <h1>
+                    Every species has a story.
+                    Every story deserves a
+                    <em>future.</em>
+                </h1>
+
+                <p>
+                    The Visayas is home to extraordinary wildlife and
+                    native plants found nowhere else on Earth. But
+                    habitat loss, illegal hunting, and environmental
+                    threats put many of these species at risk.
+                    Together, we can help protect their future.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#wildlife" class="btn-primary">
+                        Get Started ↗
+                    </a>
+                </div>
+
+                <span class="hero-note">
+                    Discover. Understand. Protect.
+                </span>
+
+            </div>
+
+
+            <!-- HOMEPAGE WILDLIFE CAROUSEL -->
+
+            <div class="hero-art">
+
+                <div class="wildlife-carousel" id="wildlifeCarousel">
+
+                    <div class="carousel-slide active">
+                        <img
+                            src="images/visayan-hornbill.jpeg"
+                            alt="Visayan Hornbill">
+
+                        <div class="hero-image-label">
+                            <span>01 / 07</span>
+                            <h2>Visayan Hornbill</h2>
+                            <p>Penelopides panini</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/dulungan.jpeg"
+                            alt="Dulungan">
+
+                        <div class="hero-image-label">
+                            <span>02 / 07</span>
+                            <h2>Dulungan</h2>
+                            <p>Visayan Hornbill</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/visayan-deer.jpeg"
+                            alt="Visayan Spotted Deer">
+
+                        <div class="hero-image-label">
+                            <span>03 / 07</span>
+                            <h2>Visayan Spotted Deer</h2>
+                            <p>Rusa alfredi</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/warty-pig.jpeg"
+                            alt="Visayan Warty Pig">
+
+                        <div class="hero-image-label">
+                            <span>04 / 07</span>
+                            <h2>Visayan Warty Pig</h2>
+                            <p>Sus cebifrons</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/bleeding-heart.jpeg"
+                            alt="Negros Bleeding-heart Dove">
+
+                        <div class="hero-image-label">
+                            <span>05 / 07</span>
+                            <h2>Negros Bleeding-heart</h2>
+                            <p>Gallicolumba keayi</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/ph-tarsiers.jpeg"
+                            alt="Philippine Tarsier">
+
+                        <div class="hero-image-label">
+                            <span>06 / 07</span>
+                            <h2>Philippine Tarsier</h2>
+                            <p>Carlito syrichta</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img
+                            src="images/monitor-lizard.jpeg"
+                            alt="Panay Monitor Lizard">
+
+                        <div class="hero-image-label">
+                            <span>07 / 07</span>
+                            <h2>Monitor Lizard</h2>
+                            <p>Varanus mabitang</p>
+                        </div>
+                    </div>
+
+
+                    <div
+                        class="carousel-indicators"
+                        id="carouselIndicators">
+
+                        <button
+                            class="carousel-dot active"
+                            type="button"
+                            aria-label="Show animal 1"
+                            aria-current="true"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 2"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 3"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 4"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 5"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 6"></button>
+
+                        <button
+                            class="carousel-dot"
+                            type="button"
+                            aria-label="Show animal 7"></button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WILDLIFE DETAILS
+        ====================================== -->
+
+        <section class="wildlife-section" id="wildlife">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MEET THE WILDLIFE</span>
+
+                    <h2>
+                        Faces of the <em>forest.</em>
+                    </h2>
+
+                    <p>
+                        Explore some of the extraordinary animals
+                        that need our protection.
+                    </p>
+                </div>
+
+                <div class="carousel-controls">
+                    <button
+                        type="button"
+                        id="prevBtn"
+                        aria-label="Previous animal">←</button>
+
+                    <button
+                        type="button"
+                        id="nextBtn"
+                        aria-label="Next animal">→</button>
+                </div>
+
+            </div>
+
+
+            <div class="animal-card">
+
+                <div class="animal-image-wrapper">
+
+                    <img
+                        id="animalImage"
+                        src="images/visayan-hornbill.jpeg"
+                        alt="Visayan Hornbill">
+
+                    <span class="image-tag">
+                        VISAYAS · PHILIPPINES
+                    </span>
+
+                </div>
+
+
+                <div class="animal-content">
+
+                    <span class="animal-number" id="animalNumber">
+                        01 / 07
+                    </span>
+
+                    <span class="status" id="animalStatus">
+                        ENDANGERED
+                    </span>
+
+                    <h3 id="animalName">
+                        Visayan Hornbill
+                    </h3>
+
+                    <p
+                        class="scientific-name"
+                        id="scientificName">
+                        Penelopides panini
+                    </p>
+
+                    <p
+                        class="animal-description"
+                        id="animalDescription"></p>
+
+                    <button
+                        type="button"
+                        class="learn-btn"
+                        id="learnMoreBtn"
+                        aria-expanded="false"
+                        aria-controls="animalDetails">
+
+                        Discover their story
+                        <span id="expandIcon">＋</span>
+
+                    </button>
+
+
+                    <div
+                        class="animal-details"
+                        id="animalDetails"
+                        hidden>
+
+                        <h4>Habitat</h4>
+                        <p id="animalHabitat"></p>
+
+                        <h4>Threats</h4>
+                        <p id="animalThreats"></p>
+
+                        <h4>Why they matter</h4>
+                        <p id="animalImportance"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="carousel-dots"
+                id="carouselDots"
+                aria-label="Choose featured animal">
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             INTERACTIVE BIODIVERSITY MAP
+        ====================================== -->
+
+        <section class="wv-map-section" id="biodiversity-map">
+            <div class="wv-map-heading">
+                <span class="eyebrow">EXPLORE THE REGION</span>
+                <h2>Discover Visayas <em>biodiversity.</em></h2>
+                <p>
+                    Explore selected islands and learn about wildlife and native plant
+                    habitats across the Visayas. Select a marker to discover more.
+                </p>
+            </div>
+
+            <div class="wv-map-tools">
+                <label class="wv-map-search">
+                    <span class="wv-sr-only">Search species or island</span>
+                    <input type="search" id="wvMapSearch"
+                        placeholder="Search an animal, plant, or island..."
+                        autocomplete="off">
+                </label>
+                <div class="wv-map-filters" role="group" aria-label="Filter map records">
+                    <button type="button" class="wv-filter-btn is-active" data-filter="all">All</button>
+                    <button type="button" class="wv-filter-btn" data-filter="animal">Animals</button>
+                    <button type="button" class="wv-filter-btn" data-filter="plant">Plants & habitats</button>
+                </div>
+            </div>
+
+            <div class="wv-map-layout">
+                <div class="wv-map-frame">
+                    <div id="wildvisayasMap" role="application"
+                        aria-label="Interactive map of the Visayas with biodiversity markers"></div>
+                    <div class="wv-map-note">
+                        <span aria-hidden="true">ⓘ</span>
+                        Marker locations are island-level educational references, not exact
+                        sightings or confirmed current population locations.
+                    </div>
+                </div>
+
+                <aside class="wv-map-panel" aria-live="polite">
+                    <span class="eyebrow">SPECIES EXPLORER</span>
+                    <h3 id="wvMapPanelTitle">Explore the Visayas</h3>
+                    <p id="wvMapPanelIntro">
+                        Choose a marker on the map or search for a species to see its
+                        island association, habitat, and conservation information.
+                    </p>
+                    <div id="wvMapResults" class="wv-map-results">
+                        <p class="wv-map-empty">Select a map marker to get started.</p>
+                    </div>
+                    <div class="wv-map-source-note">
+                        <strong>Reminder:</strong> Conservation categories and species
+                        distributions can change as new research becomes available.
+                        Verify details with current conservation references before using
+                        them as scientific records.
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================
+             OUR MISSION
+        ====================================== -->
+
+        <section class="mission-section" id="mission">
+
+            <div class="mission-label">
+
+                <span class="eyebrow">OUR PURPOSE</span>
+
+                <h2>
+                    Nature needs<br>
+                    <em>our voices.</em>
+                </h2>
+
+            </div>
+
+
+            <div class="mission-content">
+
+                <p>
+                    The Visayas is home to wildlife and plants found
+                    nowhere else on Earth. Yet habitat destruction,
+                    hunting, illegal collection, and other human
+                    pressures threaten their survival.
+                </p>
+
+                <p>
+                    WildVisayas exists to inspire awareness,
+                    appreciation, and responsible action for
+                    endangered species and native plants.
+                    Because protecting nature begins with understanding it.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WILDLIFE POPULATION SIMULATOR
+        ====================================== -->
+
+        <section class="simulator-section" id="simulator">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE THE FUTURE</span>
+
+                    <h2>
+                        Can we save <em>their future?</em>
+                    </h2>
+
+                    <p>
+                        Simulate how forest conservation and
+                        environmental threats may influence
+                        wildlife populations.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="simulator-container">
+
+                <div class="simulator-controls">
+
+                    <h3>Population Simulator</h3>
+
+                    <label for="speciesSelect">
+                        Select a species
+                    </label>
+
+                    <select id="speciesSelect">
+                        <option value="0">Visayan Hornbill</option>
+                        <option value="1">Visayan Spotted Deer</option>
+                        <option value="2">Visayan Warty Pig</option>
+                        <option value="3">Dulungan</option>
+                        <option value="4">Negros Bleeding-heart Dove</option>
+                        <option value="5">Panay Monitor Lizard</option>
+                        <option value="6">Philippine Tarsier</option>
+                    </select>
+
+
+                    <label for="forestInput">
+                        Protected Forest Cover:
+                        <span id="forestDisplay">65%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="forestInput"
+                        min="10"
+                        max="100"
+                        value="65">
+
+
+                    <label for="threatInput">
+                        Poaching and Habitat Threat:
+                        <span id="threatDisplay">30%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="threatInput"
+                        min="0"
+                        max="80"
+                        value="30">
+
+
+                    <button type="button" id="runSimulation">
+                        Run Simulation ↗
+                    </button>
+
+                </div>
+
+
+                <div class="simulator-results">
+
+                    <span class="eyebrow">
+                        SIMULATION RESULTS
+                    </span>
+
+                    <div id="simulationOutput">
+
+                        <h3>Ready to explore?</h3>
+
+                        <p>
+                            Select a species and adjust the environmental
+                            conditions to see its projected population.
+                        </p>
+
+                    </div>
+
+                    <p class="disclaimer">
+                        Educational model only. Results are illustrative
+                        and are not actual wildlife population estimates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PLANT GALLERY
+        ====================================== -->
+
+        <section class="wildlife-section" id="plants">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">NATIVE FLORA</span>
+
+                    <h2>
+                        Discover the <em>plants.</em>
+                    </h2>
+
+                    <p>
+                        Explore the remarkable plants of the Philippines
+                        and discover their importance to nature.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Populated by script.js -->
+            <div class="plant-grid" id="plantGrid"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             PLANT IDENTIFICATION
+        ====================================== -->
+
+        <section
+            class="simulator-section"
+            id="plant-identification">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE NATURE</span>
+
+                    <h2>
+                        Identify a <em>plant.</em>
+                    </h2>
+
+                    <p>
+                        Select the plant characteristics to find a
+                        possible match in the educational database.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="plant-tools">
+
+                <h3>Plant Identification Tool</h3>
+
+                <label for="leafType">
+                    Leaf Characteristics
+                </label>
+
+                <select id="leafType">
+                    <option value="1">Large leaves</option>
+                    <option value="2">Small leaves</option>
+                </select>
+
+
+                <label for="plantType">
+                    Plant Characteristics
+                </label>
+
+                <select id="plantType">
+                    <option value="5">Tree</option>
+                    <option value="3">Flowering plant</option>
+                    <option value="4">Orchid</option>
+                </select>
+
+
+                <button
+                    type="button"
+                    id="identifyBtn"
+                    disabled>
+                    Identify Plant
+                </button>
+
+
+                <div
+                    id="identifyResult"
+                    aria-live="polite">
+
+                    <p>
+                        Select the characteristics and click
+                        Identify Plant.
+                    </p>
+
+                </div>
+
+
+                <p class="disclaimer">
+                    This is an educational characteristic-matching tool.
+                    It does not use image recognition or provide
+                    scientifically verified identification.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PLANT GROWTH SIMULATOR
+        ====================================== -->
+
+        <section
+            class="simulator-section"
+            id="plant-simulator">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">GROW WITH NATURE</span>
+
+                    <h2>
+                        Watch plants <em>grow.</em>
+                    </h2>
+
+                    <p>
+                        Explore how sunlight, water, and soil quality
+                        affect the simulated growth of a plant.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="simulator-container">
+
+                <div class="simulator-controls">
+
+                    <h3>Plant Growth Simulator</h3>
+
+
+                    <label for="sunlight">
+                        Sunlight:
+                        <span id="sunlightDisplay">70%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="sunlight"
+                        min="0"
+                        max="100"
+                        value="70">
+
+
+                    <label for="water">
+                        Water:
+                        <span id="waterDisplay">70%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="water"
+                        min="0"
+                        max="100"
+                        value="70">
+
+
+                    <label for="soil">
+                        Soil Quality:
+                        <span id="soilDisplay">70%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="soil"
+                        min="0"
+                        max="100"
+                        value="70">
+
+
+                    <label for="days">
+                        Simulation Period (Days):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="days"
+                        min="0"
+                        max="365"
+                        value="30">
+
+
+                    <button
+                        type="button"
+                        id="growBtn"
+                        disabled>
+                        Simulate Growth ↗
+                    </button>
+
+                </div>
+
+
+                <div class="simulator-results">
+
+                    <span class="eyebrow">
+                        GROWTH RESULTS
+                    </span>
+
+                    <div
+                        id="growthResult"
+                        aria-live="polite">
+
+                        <h3>Ready to grow?</h3>
+
+                        <p>
+                            Adjust the environmental conditions and
+                            simulate how your plant grows over time.
+                        </p>
+
+                    </div>
+
+                    <p class="disclaimer">
+                        Educational model only. Results are expressed
+                        in Growth Points, not actual plant height
+                        or centimeters.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PLANT CONSERVATION
+        ====================================== -->
+
+        <section
+            class="mission-section"
+            id="plant-conservation">
+
+            <div class="mission-label">
+
+                <span class="eyebrow">PROTECT OUR FLORA</span>
+
+                <h2>
+                    Every plant<br>
+                    <em>matters.</em>
+                </h2>
+
+            </div>
+
+
+            <div class="mission-content">
+
+                <p>
+                    Native plants provide food, shelter, and ecological
+                    balance for wildlife and communities.
+                </p>
+
+                <p>
+                    Protecting forests, planting native species, and
+                    preventing illegal plant collection help preserve
+                    our natural heritage for future generations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TAKE ACTION
+        ====================================== -->
+
+        <section class="action-section" id="action">
+
+            <span class="eyebrow">BE PART OF THE CHANGE</span>
+
+            <h2>
+                Small actions.<br>
+                <em>Lasting impact.</em>
+            </h2>
+
+            <p>
+                Share what you learn, respect wildlife habitats,
+                support conservation organizations, plant native
+                species, and inspire others to care.
+            </p>
+
+            <a href="donate.html" class="light-btn">
+                Support Our Wildlife ↗
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>WildVisayas</h3>
+                <p>For the wild. For the future.</p>
+            </div>
+
+            <p class="footer-note">
+                Educational conservation awareness project · 2026
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Interactive biodiversity map -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+    <script>
+    (() => {
+        const mapElement = document.getElementById("wildvisayasMap");
+        if (!mapElement || typeof L === "undefined") return;
+
+        // Educational island-level associations. These are not exact sightings.
+        const records = [
+            {
+                id: "panay-animals", island: "Panay", type: "animal",
+                lat: 11.10, lng: 122.55,
+                species: [
+                    { name: "Visayan Warty Pig", scientific: "Sus cebifrons",
+                      status: "Critically Endangered", habitat: "Remaining forest habitats on Panay and Negros.",
+                      detail: "A wild pig native to the Western Visayas. Forest protection helps preserve its food sources and shelter." },
+                    { name: "Visayan Spotted Deer", scientific: "Rusa alfredi",
+                      status: "Endangered", habitat: "Forest areas on Panay and Negros.",
+                      detail: "A shy forest deer threatened by habitat loss and hunting." },
+                    { name: "Panay Monitor Lizard", scientific: "Varanus mabitang",
+                      status: "Vulnerable (reported assessment)", habitat: "Forest habitats on Panay.",
+                      detail: "A tree-dwelling monitor lizard associated with forest ecosystems." },
+                    { name: "Visayan Hornbill", scientific: "Penelopides panini",
+                      status: "Endangered", habitat: "Forest habitats in parts of the Visayas, including Panay.",
+                      detail: "A forest bird that depends on suitable trees for nesting and feeding." }
+                ]
+            },
+            {
+                id: "negros-animals", island: "Negros", type: "animal",
+                lat: 10.35, lng: 123.05,
+                species: [
+                    { name: "Visayan Warty Pig", scientific: "Sus cebifrons",
+                      status: "Critically Endangered", habitat: "Remaining forest habitats on Negros and Panay.",
+                      detail: "Protecting connected forest areas is important for this native wild pig." },
+                    { name: "Visayan Spotted Deer", scientific: "Rusa alfredi",
+                      status: "Endangered", habitat: "Forest areas on Negros and Panay.",
+                      detail: "Its survival is linked to the protection of remaining forest habitat." },
+                    { name: "Negros Bleeding-heart", scientific: "Gallicolumba keayi",
+                      status: "Critically Endangered", habitat: "Lowland and foothill forests of Negros.",
+                      detail: "A ground-dwelling dove that is especially vulnerable to forest disturbance and hunting." }
+                ]
+            },
+            {
+                id: "cebu-plants", island: "Cebu", type: "plant",
+                lat: 10.35, lng: 123.85,
+                species: [
+                    { name: "Cebu Native Forest Flora", scientific: "Native trees and understory plants",
+                      status: "Habitat information", habitat: "Remaining native forest patches and limestone areas.",
+                      detail: "Native plants provide food, shelter, and ecological connections for local wildlife. Protecting original vegetation helps maintain biodiversity." }
+                ]
+            },
+            {
+                id: "bohol-animals", island: "Bohol", type: "animal",
+                lat: 9.85, lng: 124.15,
+                species: [
+                    { name: "Philippine Tarsier", scientific: "Carlito syrichta",
+                      status: "Near Threatened (check latest assessment)", habitat: "Forest and secondary-forest habitats in parts of the central and eastern Philippines, including Bohol.",
+                      detail: "A small nocturnal primate that needs quiet, connected vegetation for shelter and feeding." }
+                ]
+            },
+            {
+                id: "samar-leyte-plants", island: "Samar & Leyte", type: "plant",
+                lat: 11.15, lng: 125.05,
+                species: [
+                    { name: "Native Forest Plants", scientific: "Visayan native flora",
+                      status: "Habitat information", habitat: "Tropical forests and forest edges of Samar and Leyte.",
+                      detail: "Native trees, shrubs, ferns, and other plants support forest structure, soil protection, and wildlife food webs." }
+                ]
+            }
+        ];
+
+        const map = L.map("wildvisayasMap", { scrollWheelZoom: false })
+            .setView([10.55, 123.55], 7);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const markerLayer = L.layerGroup().addTo(map);
+        const panelTitle = document.getElementById("wvMapPanelTitle");
+        const panelIntro = document.getElementById("wvMapPanelIntro");
+        const results = document.getElementById("wvMapResults");
+        const search = document.getElementById("wvMapSearch");
+        const filterButtons = [...document.querySelectorAll(".wv-filter-btn")];
+        let activeFilter = "all";
+        let activeRecord = null;
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
+        function renderRecord(record) {
+            activeRecord = record;
+            panelTitle.textContent = record.island;
+            panelIntro.textContent = "Explore selected " +
+                (record.type === "animal" ? "wildlife" : "native plant and habitat") +
+                " information associated with this island.";
+            results.innerHTML = record.species.map(item => `
+                <article class="wv-species-card">
+                    <h4>${escapeHTML(item.name)}</h4>
+                    <p><em>${escapeHTML(item.scientific)}</em></p>
+                    <span class="wv-species-meta">${escapeHTML(item.status)}</span>
+                    <p><strong>Habitat:</strong> ${escapeHTML(item.habitat)}</p>
+                    <p>${escapeHTML(item.detail)}</p>
+                </article>
+            `).join("");
+        }
+
+        function matchingRecords() {
+            const term = search.value.trim().toLowerCase();
+            return records.filter(record => {
+                const typeMatch = activeFilter === "all" || record.type === activeFilter;
+                const text = [record.island, ...record.species.flatMap(s =>
+                    [s.name, s.scientific, s.habitat, s.detail, s.status]
+                )].join(" ").toLowerCase();
+                return typeMatch && (!term || text.includes(term));
+            });
+        }
+
+        function renderMarkers() {
+            markerLayer.clearLayers();
+            const matches = matchingRecords();
+
+            matches.forEach(record => {
+                const marker = L.marker([record.lat, record.lng]).addTo(markerLayer);
+                marker.bindPopup(`<div class="wv-map-popup"><strong>${escapeHTML(record.island)}</strong><br>${record.species.length} information record(s)</div>`);
+                marker.on("click", () => renderRecord(record));
+            });
+
+            if (matches.length === 0) {
+                panelTitle.textContent = "No matching results";
+                panelIntro.textContent = "Try another species name, island, or category.";
+                results.innerHTML = '<p class="wv-map-empty">No records match your search.</p>';
+            } else if (activeRecord && matches.includes(activeRecord)) {
+                renderRecord(activeRecord);
+            } else if (search.value.trim()) {
+                renderRecord(matches[0]);
+            } else {
+                panelTitle.textContent = "Explore the Visayas";
+                panelIntro.textContent = "Select a marker on the map to explore island-level wildlife and native plant information.";
+                results.innerHTML = '<p class="wv-map-empty">Choose one of the map markers to view its biodiversity records.</p>';
+            }
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                filterButtons.forEach(item => item.classList.remove("is-active"));
+                button.classList.add("is-active");
+                activeFilter = button.dataset.filter;
+                activeRecord = null;
+                renderMarkers();
+            });
+        });
+
+        search.addEventListener("input", () => {
+            activeRecord = null;
+            renderMarkers();
+        });
+
+        renderMarkers();
+        setTimeout(() => map.invalidateSize(), 250);
+        window.addEventListener("resize", () => map.invalidateSize());
+    })();
+    </script>
+
+</body>
+</html>
