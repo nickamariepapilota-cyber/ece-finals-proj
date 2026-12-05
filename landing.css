@@ -58,22 +58,11 @@ body {
     inset: 0;
     z-index: 0;
 
-    background-image: url("./images/forest-fog.gif");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: url("https://nickamariepapilota-cyber.github.io/ece-finals-proj/images/forest-fog.gif") center center / cover no-repeat;
 }
 
 .forest-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-
-    background: linear-gradient(
-        rgba(15, 35, 25, 0.45),
-        rgba(15, 35, 25, 0.75)
-    );
+    display: none;
 }
 
 .landing-content {
