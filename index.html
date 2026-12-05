@@ -73,8 +73,13 @@
 
     </main>
 <!-- FOREST AMBIENT AUDIO -->
-<audio id="forestAudio" loop>
+<audio id="forestAudio" loop preload="none">
     <source src="images/forest-bg.mp3" type="audio/mpeg">
+</audio>
+
+<!-- BIRDSONG -->
+<audio id="birdAudio" loop preload="none">
+    <source src="images/forest-river.mp3" type="audio/mpeg">
 </audio>
 
 <button id="soundToggle" class="sound-toggle"
@@ -85,39 +90,63 @@
 </button>
 
 <script>
-    const audio = document.getElementById("forestAudio");
+    const forest = document.getElementById("forestAudio");
+    const birds = document.getElementById("birdAudio");
+
     const toggle = document.getElementById("soundToggle");
     const icon = document.getElementById("soundIcon");
     const label = document.getElementById("soundLabel");
 
-    audio.volume = 0.15;
+    forest.volume = 0.15;
+    birds.volume = 0.10;
 
     toggle.addEventListener("click", async () => {
 
-        if (audio.paused) {
+        if (forest.paused && birds.paused) {
+
             try {
-                await audio.play();
+                await Promise.all([
+                    forest.play(),
+                    birds.play()
+                ]);
 
                 icon.textContent = "♫";
                 label.textContent = "SOUND ON";
-                toggle.setAttribute("aria-label", "Turn forest ambience off");
+
+                toggle.setAttribute(
+                    "aria-label",
+                    "Turn forest ambience off"
+                );
+
                 toggle.setAttribute("aria-pressed", "true");
 
             } catch (error) {
+
+                forest.pause();
+                birds.pause();
+
                 label.textContent = "UNAVAILABLE";
             }
 
         } else {
-            audio.pause();
+
+            forest.pause();
+            birds.pause();
 
             icon.textContent = "♪";
             label.textContent = "SOUND OFF";
-            toggle.setAttribute("aria-label", "Turn forest ambience on");
+
+            toggle.setAttribute(
+                "aria-label",
+                "Turn forest ambience on"
+            );
+
             toggle.setAttribute("aria-pressed", "false");
         }
 
     });
 </script>
+    
 </body>
 
 </html>
