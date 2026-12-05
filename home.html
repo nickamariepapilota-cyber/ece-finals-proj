@@ -56,6 +56,7 @@
                 <a href="#wildlife">Wildlife</a>
                 <a href="#biodiversity-map">Explore Map</a>
                 <a href="#plants">Plants</a>
+                <a href="#plant-lab">Plant Lab</a>
                 <a href="#mission">Our Mission</a>
                 <a href="#action">Take Action</a>
             </nav>
@@ -481,130 +482,157 @@
 
 
         <!-- =====================================
-             PLANT IDENTIFICATION
+             COMBINED PLANT LAB (IDENTIFY + GROW)
         ====================================== -->
-        <section class="simulator-section" id="plant-identification">
+        <section class="simulator-section" id="plant-lab">
 
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow">EXPLORE NATURE</span>
-                    <h2>Identify a <em>plant.</em></h2>
+                    <span class="eyebrow">EXPLORE &amp; GROW WITH NATURE</span>
+                    <h2>Identify &amp; watch plants <em>grow.</em></h2>
                     <p>
-                        Select the plant characteristics to find a
-                        possible match in the educational database.
+                        Match plant characteristics to explore species in the
+                        educational database, then simulate how sunlight, water,
+                        and soil quality shape their growth over time.
                     </p>
+                </div>
+
+                <div class="lab-mode-switch" role="tablist" aria-label="Plant lab mode">
+                    <button
+                        type="button"
+                        class="lab-tab is-active"
+                        id="tabIdentify"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panelIdentify">
+                        Identify a Plant
+                    </button>
+                    <button
+                        type="button"
+                        class="lab-tab"
+                        id="tabGrow"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panelGrow">
+                        Growth Simulator
+                    </button>
                 </div>
             </div>
 
             <div class="simulator-container">
 
                 <div class="simulator-controls">
-                    <h3>Plant Identification Tool</h3>
+                    <!-- IDENTIFY CONTROLS -->
+                    <div class="lab-panel is-active" id="panelIdentify" role="tabpanel" aria-labelledby="tabIdentify">
+                        <h3>Plant Identification Tool</h3>
 
-                    <label for="leafType">Leaf Characteristics</label>
-                    <select id="leafType">
-                        <option value="1">Large leaves</option>
-                        <option value="2">Small leaves</option>
-                    </select>
+                        <label for="leafType">Leaf Characteristics</label>
+                        <select id="leafType">
+                            <option value="1">Large leaves</option>
+                            <option value="2">Small leaves</option>
+                        </select>
 
-                    <label for="plantType">Plant Characteristics</label>
-                    <select id="plantType">
-                        <option value="5">Tree</option>
-                        <option value="3">Flowering plant</option>
-                        <option value="4">Orchid</option>
-                    </select>
+                        <label for="plantType">Plant Characteristics</label>
+                        <select id="plantType">
+                            <option value="5">Tree</option>
+                            <option value="3">Flowering plant</option>
+                            <option value="4">Orchid</option>
+                        </select>
 
-                    <button type="button" id="identifyBtn" disabled>
-                        Identify Plant ↗
-                    </button>
+                        <button type="button" id="identifyBtn" disabled>
+                            Identify Plant ↗
+                        </button>
+                    </div>
+
+                    <!-- GROWTH SIMULATOR CONTROLS -->
+                    <div class="lab-panel" id="panelGrow" role="tabpanel" aria-labelledby="tabGrow" hidden>
+                        <h3>Plant Growth Simulator</h3>
+
+                        <div class="lab-presets" aria-label="Growth condition presets">
+                            <button type="button" class="lab-preset" data-sun="85" data-water="85" data-soil="85">
+                                Ideal
+                            </button>
+                            <button type="button" class="lab-preset" data-sun="80" data-water="25" data-soil="50">
+                                Dry Spell
+                            </button>
+                            <button type="button" class="lab-preset" data-sun="35" data-water="80" data-soil="75">
+                                Forest Shade
+                            </button>
+                        </div>
+
+                        <label for="sunlight">
+                            Sunlight:
+                            <span id="sunlightDisplay">70%</span>
+                        </label>
+                        <input type="range" id="sunlight" min="0" max="100" value="70">
+
+                        <label for="water">
+                            Water:
+                            <span id="waterDisplay">70%</span>
+                        </label>
+                        <input type="range" id="water" min="0" max="100" value="70">
+
+                        <label for="soil">
+                            Soil Quality:
+                            <span id="soilDisplay">70%</span>
+                        </label>
+                        <input type="range" id="soil" min="0" max="100" value="70">
+
+                        <label for="days">Simulation Period (Days):</label>
+                        <input type="number" id="days" min="0" max="365" value="30">
+
+                        <button type="button" id="growBtn" disabled>
+                            Simulate Growth ↗
+                        </button>
+                    </div>
                 </div>
 
                 <div class="simulator-results">
-                    <span class="eyebrow">IDENTIFICATION RESULT</span>
+                    <!-- IDENTIFY OUTPUT -->
+                    <div class="lab-panel is-active" id="resultIdentifyPanel">
+                        <span class="eyebrow">IDENTIFICATION RESULT</span>
 
-                    <div id="identifyResult" aria-live="polite">
-                        <h3>Ready to identify?</h3>
-                        <p>
-                            Select the characteristics on the left and click
-                            Identify Plant.
+                        <div id="identifyResult" aria-live="polite">
+                            <h3>Ready to identify?</h3>
+                            <p>
+                                Select the characteristics on the left and click
+                                Identify Plant.
+                            </p>
+                        </div>
+
+                        <button type="button" class="lab-bridge-btn" id="simulateMatchedPlantBtn">
+                            Test Conditions in Growth Simulator →
+                        </button>
+
+                        <p class="disclaimer">
+                            This is an educational characteristic-matching tool.
+                            It does not use image recognition or provide
+                            scientifically verified identification.
                         </p>
                     </div>
 
-                    <p class="disclaimer">
-                        This is an educational characteristic-matching tool.
-                        It does not use image recognition or provide
-                        scientifically verified identification.
-                    </p>
-                </div>
+                    <!-- GROWTH OUTPUT -->
+                    <div class="lab-panel" id="resultGrowPanel" hidden>
+                        <span class="eyebrow">GROWTH RESULTS</span>
 
-            </div>
+                        <div id="growthResult" aria-live="polite">
+                            <h3>Ready to grow?</h3>
+                            <p>
+                                Adjust the environmental conditions and
+                                simulate how your plant grows over time.
+                            </p>
+                        </div>
 
-        </section>
+                        <div class="lab-chart-box">
+                            <canvas id="plantGrowthChart" aria-label="Simulated plant growth over time"></canvas>
+                        </div>
 
-
-        <!-- =====================================
-             PLANT GROWTH SIMULATOR
-        ====================================== -->
-        <section class="simulator-section section-alt" id="plant-simulator">
-
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">GROW WITH NATURE</span>
-                    <h2>Watch plants <em>grow.</em></h2>
-                    <p>
-                        Explore how sunlight, water, and soil quality
-                        affect the simulated growth of a plant.
-                    </p>
-                </div>
-            </div>
-
-            <div class="simulator-container">
-
-                <div class="simulator-controls">
-                    <h3>Plant Growth Simulator</h3>
-
-                    <label for="sunlight">
-                        Sunlight:
-                        <span id="sunlightDisplay">70%</span>
-                    </label>
-                    <input type="range" id="sunlight" min="0" max="100" value="70">
-
-                    <label for="water">
-                        Water:
-                        <span id="waterDisplay">70%</span>
-                    </label>
-                    <input type="range" id="water" min="0" max="100" value="70">
-
-                    <label for="soil">
-                        Soil Quality:
-                        <span id="soilDisplay">70%</span>
-                    </label>
-                    <input type="range" id="soil" min="0" max="100" value="70">
-
-                    <label for="days">Simulation Period (Days):</label>
-                    <input type="number" id="days" min="0" max="365" value="30">
-
-                    <button type="button" id="growBtn" disabled>
-                        Simulate Growth ↗
-                    </button>
-                </div>
-
-                <div class="simulator-results">
-                    <span class="eyebrow">GROWTH RESULTS</span>
-
-                    <div id="growthResult" aria-live="polite">
-                        <h3>Ready to grow?</h3>
-                        <p>
-                            Adjust the environmental conditions and
-                            simulate how your plant grows over time.
+                        <p class="disclaimer">
+                            Educational model only. Results are expressed
+                            in Growth Points, not actual plant height
+                            or centimeters.
                         </p>
                     </div>
-
-                    <p class="disclaimer">
-                        Educational model only. Results are expressed
-                        in Growth Points, not actual plant height
-                        or centimeters.
-                    </p>
                 </div>
 
             </div>
@@ -615,7 +643,7 @@
         <!-- =====================================
              PLANT CONSERVATION
         ====================================== -->
-        <section class="mission-section" id="plant-conservation">
+        <section class="mission-section section-alt" id="plant-conservation">
 
             <div class="mission-label">
                 <span class="eyebrow">PROTECT OUR FLORA</span>
