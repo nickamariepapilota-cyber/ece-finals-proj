@@ -435,7 +435,7 @@ select:focus-visible {
 }
 
 /* =========================================
-   WILDLIFE FEATURE CARD
+   FEATURED CAROUSEL CARDS (WILDLIFE & FLORA)
 ========================================= */
 
 .carousel-controls {
@@ -772,140 +772,6 @@ select:focus-visible {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-
-#wildvisayasMap {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 520px;
-    min-height: 400px;
-    background: #e7eee6;
-    z-index: 1;
-}
-
-.wv-map-frame {
-    position: relative;
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-/* Leaflet map layers */
-#wildvisayasMap .leaflet-pane {
-    z-index: 400;
-}
-
-#wildvisayasMap .leaflet-top,
-#wildvisayasMap .leaflet-bottom {
-    z-index: 500;
-}
-
-/* Map marker images */
-#wildvisayasMap img {
-    max-width: none;
-}
-
-/* Map popup styling */
-.leaflet-popup-content-wrapper {
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.leaflet-popup-content {
-    line-height: 1.5;
-}
-
-
-/* =========================================
-   PLANT GALLERY (FEATURED ANIMAL CARD STYLE)
-========================================= */
-
-.plant-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.plant-card {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    min-height: 480px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 12px 35px rgba(37, 62, 48, 0.06);
-    transition: box-shadow 0.25s ease;
-}
-
-.plant-card:hover {
-    box-shadow: 0 16px 40px rgba(37, 62, 48, 0.1);
-}
-
-.plant-card-image {
-    position: relative;
-    min-height: 420px;
-    background: var(--sage);
-}
-
-.plant-card-image img {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-    object-fit: cover;
-}
-
-.plant-card-content {
-    padding: clamp(28px, 4.5vw, 56px);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-.plant-card-content h3 {
-    font-size: clamp(2rem, 3.5vw, 3.2rem);
-    margin-top: 16px;
-}
-
-.plant-card-content .scientific-name {
-    font-style: italic;
-    color: #778579;
-    margin: 6px 0 20px;
-}
-
-.plant-card-content .plant-description {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin-bottom: 24px;
-}
-
-.plant-details {
-    width: 100%;
-    margin-top: 22px;
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-}
-
-.plant-details[hidden] {
-    display: none;
-}
-
-.plant-details h4 {
-    font-size: 0.88rem;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--forest);
-    margin: 12px 0 4px;
-}
-
-.plant-details p {
-    font-size: 0.88rem;
-    color: var(--muted);
 }
 
 /* =========================================
@@ -1330,14 +1196,12 @@ footer {
     }
 
     .animal-card,
-    .plant-card,
     .mission-section,
     .wv-map-layout {
         grid-template-columns: 1fr;
     }
 
-    .animal-image-wrapper,
-    .plant-card-image {
+    .animal-image-wrapper {
         min-height: 360px;
     }
 
@@ -1366,8 +1230,7 @@ footer {
         height: 330px;
     }
 
-    .animal-image-wrapper,
-    .plant-card-image {
+    .animal-image-wrapper {
         min-height: 280px;
     }
 
