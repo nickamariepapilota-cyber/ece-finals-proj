@@ -585,9 +585,8 @@ if (plantGrid) {
   });
 }
 
-
 // ========================================
-// 5. PLANT IDENTIFICATION AND GROWTH
+// 5. PLANT IDENTIFICATION AND GROWTH (DROP-IN FIX)
 // ========================================
 
 const identifyBtn = document.getElementById("identifyBtn");
@@ -608,9 +607,47 @@ const waterDisplay = document.getElementById("waterDisplay");
 const soilDisplay = document.getElementById("soilDisplay");
 
 let plantModule = null;
+let useFallbackPlantLogic = false;
 
+// Fallback characteristic matcher keyed by "<leafValue>:<plantValue>"
+// Update the keys/values below to match the exact <option value="..."> attributes in home.html
+const fallbackPlantMatches = {
+  "1:1": {
+    name: "Narra",
+    note: "Compound/large canopy leaves paired with a tall native hardwood tree."
+  },
+  "2:2": {
+    name: "Rafflesia speciosa",
+    note: "Distinctive parasitic forest species without conventional green leaves or stems."
+  },
+  "3:3": {
+    name: "Waling-waling",
+    note: "Epiphytic orchid (Vanda sanderiana) associated with forest trees."
+  }
+};
 
-// LOAD PLANT WEBASSEMBLY MODULE ONCE
+function getPlantDetailsByName(name) {
+  if (!Array.isArray(plants)) return null;
+  return (
+    plants.find(
+      p => p.name.toLowerCase() === String(name).toLowerCase()
+    ) || null
+  );
+}
+
+function fallbackIdentifyPlant(leafVal, typeVal) {
+  const key = `${String(leafVal).trim()}:${String(typeVal).trim()}`;
+  return fallbackPlantMatches[key] || null;
+}
+
+function fallbackCalculateGrowth(sunlight, water, soil, days) {
+  // Normalized educational growth score (0-100 scale per factor)
+  const sunFactor = Math.max(0, Math.min(100, sunlight)) / 100;
+  const waterFactor = Math.max(0, Math.min(100, water)) / 100;
+  const soilFactor = Math.max(0, Math.min(100, soil)) / 100;
+  const balanceScore = (sunFactor * 0.35 + waterFactor * 0.35 + soilFactor * 0.30);
+  return balanceScore * days * 1.5;
+}
 
 async function initializePlantTools() {
   if (!identifyBtn && !growBtn) return;
@@ -619,44 +656,178 @@ async function initializePlantTools() {
   if (growBtn) growBtn.disabled = true;
 
   if (typeof createPlantTools !== "function") {
-    console.error("createPlantTools is unavailable. Check plant_tools.js.");
+    console.warn(
+      "createPlantTools not found; enabling built-in browser fallback for plant tools."
+    );
+    useFallbackPlantLogic = true;
 
-    if (identifyResult) {
-      identifyResult.textContent =
-        "Plant identification is unavailable. Check plant_tools.js.";
+    if (identifyBtn) identifyBtn.disabled = false;
+    if (growBtn) growBtn.disabled = false;
+
+    if (identifyResult && !identifyResult.innerHTML.trim()) {
+      identifyResult.innerHTML =
+        "<p>Select leaf and plant characteristics, then click Identify Plant.</p>";
     }
-
-    if (growthResult) {
-      growthResult.textContent =
-        "Growth simulator is unavailable. Check plant_tools.js.";
-    }
-
     return;
   }
 
   try {
     plantModule = await createPlantTools();
-
+    useFallbackPlantLogic = false;
     console.log("Plant WebAssembly module loaded successfully.");
 
     if (identifyBtn) identifyBtn.disabled = false;
     if (growBtn) growBtn.disabled = false;
-
   } catch (error) {
-    console.error("Plant tools initialization failed:", error);
+    console.warn(
+      "Plant WebAssembly failed to load; falling back to built-in logic:",
+      error
+    );
+    useFallbackPlantLogic = true;
 
-    if (identifyResult) {
-      identifyResult.textContent =
-        "Unable to load plant identification. Check plant_tools.wasm.";
-    }
-
-    if (growthResult) {
-      growthResult.textContent =
-        "Unable to load plant growth. Check plant_tools.wasm.";
-    }
+    if (identifyBtn) identifyBtn.disabled = false;
+    if (growBtn) growBtn.disabled = false;
   }
 }
 
+if (identifyBtn) {
+  identifyBtn.addEventListener("click", () => {
+    if (!leafType || !plantType || !identifyResult) return;
+
+    if (!plantModule && !useFallbackPlantLogic) {
+      identifyResult.innerHTML =
+        "<p>Plant module is still loading. Please wait a moment.</p>";
+      return;
+    }
+
+    const rawLeaf = leafType.value;
+    const rawType = plantType.value;
+
+    let matchedName = null;
+    let extraNote =
+      "This result is based on the selected plant characteristics in the educational model.";
+
+    if (plantModule && typeof plantModule._identify_plant === "function") {
+      const leaf = Number(rawLeaf);
+      const type = Number(rawType);
+
+      if (Number.isNaN(leaf) || Number.isNaN(type)) {
+        identifyResult.innerHTML = `
+          <h3>Invalid Selection</h3>
+          <p>Please choose valid options for both leaf and plant characteristics.</p>
+        `;
+        return;
+      }
+
+      const code = plantModule._identify_plant(leaf, type);
+      const wasmNames = {
+        1: "Narra",
+        2: "Rafflesia speciosa",
+        3: "Waling-waling"
+      };
+      matchedName = wasmNames[code] || null;
+    } else {
+      const match = fallbackIdentifyPlant(rawLeaf, rawType);
+      if (match) {
+        matchedName = match.name;
+        extraNote = match.note;
+      }
+    }
+
+    if (matchedName) {
+      const details = getPlantDetailsByName(matchedName);
+
+      identifyResult.innerHTML = `
+        <h3>Possible Match: ${matchedName}</h3>
+        ${details ? `<p><em>${details.scientific}</em> — ${details.habitat}</p>` : ""}
+        <p>${details ? details.description : extraNote}</p>
+        <small>
+          Educational characteristic-matching model only; not a scientific
+          identification or image-recognition system.
+        </small>
+      `;
+    } else {
+      identifyResult.innerHTML = `
+        <h3>No Exact Match Found</h3>
+        <p>
+          No single plant in the current educational dataset matched
+          <strong>${leafType.options[leafType.selectedIndex]?.text || rawLeaf}</strong>
+          with
+          <strong>${plantType.options[plantType.selectedIndex]?.text || rawType}</strong>.
+          Try another combination from the dropdowns.
+        </p>
+      `;
+    }
+  });
+}
+
+if (sunlightInput && sunlightDisplay) {
+  sunlightInput.addEventListener("input", () => {
+    sunlightDisplay.textContent = sunlightInput.value + "%";
+  });
+}
+
+if (waterInput && waterDisplay) {
+  waterInput.addEventListener("input", () => {
+    waterDisplay.textContent = waterInput.value + "%";
+  });
+}
+
+if (soilInput && soilDisplay) {
+  soilInput.addEventListener("input", () => {
+    soilDisplay.textContent = soilInput.value + "%";
+  });
+}
+
+if (growBtn) {
+  growBtn.addEventListener("click", () => {
+    if (!sunlightInput || !waterInput || !soilInput || !daysInput || !growthResult) {
+      return;
+    }
+
+    if (!plantModule && !useFallbackPlantLogic) {
+      growthResult.innerHTML =
+        "<p>Plant module is still loading. Please wait a moment.</p>";
+      return;
+    }
+
+    const sunlight = Number(sunlightInput.value);
+    const water = Number(waterInput.value);
+    const soil = Number(soilInput.value);
+    const days = Number(daysInput.value);
+
+    if (!Number.isInteger(days) || days < 0 || days > 365) {
+      growthResult.innerHTML = `
+        <h3>Invalid Simulation Period</h3>
+        <p>Please enter a whole number between 0 and 365 days.</p>
+      `;
+      return;
+    }
+
+    const growth =
+      plantModule && typeof plantModule._calculate_growth === "function"
+        ? plantModule._calculate_growth(sunlight, water, soil, days)
+        : fallbackCalculateGrowth(sunlight, water, soil, days);
+
+    growthResult.innerHTML = `
+      <h3>Plant Growth Result</h3>
+      <div class="growth-value">${Number(growth).toFixed(2)}</div>
+      <h4>Growth Points</h4>
+      <p>Simulation Period: ${days} days</p>
+      <p>
+        Sunlight: ${sunlight}%<br>
+        Water: ${water}%<br>
+        Soil Quality: ${soil}%
+      </p>
+      <small>
+        Growth Points are educational model results, not actual plant height
+        or growth in centimeters.
+      </small>
+    `;
+  });
+}
+
+initializePlantTools();
 
 // PLANT IDENTIFICATION
 
