@@ -197,6 +197,58 @@ body {
 }
 
 /* =========================================
+   FOREST AMBIENT SOUND BUTTON
+========================================= */
+
+.sound-toggle {
+    position: absolute;
+    bottom: 30px;
+    right: 35px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 17px;
+
+    background: rgba(23, 44, 34, 0.65);
+    color: var(--cream);
+
+    border: 1px solid rgba(167, 181, 155, 0.5);
+    border-radius: 30px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.sound-toggle:hover {
+    background: var(--forest);
+    border-color: var(--sage);
+}
+
+.sound-toggle span:first-child {
+    font-size: 17px;
+    color: var(--sage);
+}
+
+@media (max-width: 768px) {
+    .sound-toggle {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 14px;
+        font-size: 9px;
+    }
+}
+
+/* =========================================
    BOTTOM FOOTER
 ========================================= */
 
