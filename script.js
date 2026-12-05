@@ -510,7 +510,7 @@ if (
 
 
 // ========================================
-// 4. PLANT GALLERY (FEATURED ANIMAL CARD STYLE)
+// 4. PLANT CAROUSEL
 // ========================================
 
 const plants = [
@@ -548,63 +548,101 @@ const plants = [
   }
 ];
 
-const plantGrid = document.getElementById("plantGrid");
+const plantImage = document.getElementById("plantImage");
 
-if (plantGrid) {
-  plantGrid.innerHTML = plants.map((plant, index) => {
-    const numberLabel =
-      String(index + 1).padStart(2, "0") +
-      " / " +
-      String(plants.length).padStart(2, "0");
+if (plantImage) {
+  let currentPlantIndex = 0;
 
-    return `
-      <article class="plant-card">
-        <div class="plant-card-image">
-          <img src="${plant.image}" alt="${plant.name}">
-          <span class="image-tag">VISAYAS · PHILIPPINES</span>
-        </div>
-        <div class="plant-card-content">
-          <span class="animal-number">${numberLabel}</span>
-          <span class="status">${plant.type.toUpperCase()}</span>
-          <h3>${plant.name}</h3>
-          <p class="scientific-name"><em>${plant.scientific}</em></p>
-          <p class="plant-description">${plant.description}</p>
-          <button
-            type="button"
-            class="learn-btn"
-            data-plant="${index}"
-            aria-expanded="false">
-            Discover their story
-            <span class="expand-icon">＋</span>
-          </button>
-          <div class="plant-details" hidden>
-            <h4>Type</h4>
-            <p>${plant.type}</p>
+  const plantName = document.getElementById("plantName");
+  const plantScientificName = document.getElementById("plantScientificName");
+  const plantStatus = document.getElementById("plantStatus");
+  const plantNumber = document.getElementById("plantNumber");
+  const plantDescription = document.getElementById("plantDescription");
+  const plantTypeDetail = document.getElementById("plantTypeDetail");
+  const plantHabitatDetail = document.getElementById("plantHabitatDetail");
+  const plantDetails = document.getElementById("plantDetails");
+  const plantLearnMoreBtn = document.getElementById("plantLearnMoreBtn");
+  const plantExpandIcon = document.getElementById("plantExpandIcon");
+  const plantDotsContainer = document.getElementById("plantCarouselDots");
+  const plantNextBtn = document.getElementById("plantNextBtn");
+  const plantPrevBtn = document.getElementById("plantPrevBtn");
 
-            <h4>Habitat</h4>
-            <p>${plant.habitat}</p>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+  function showPlant(index) {
+    currentPlantIndex = (index + plants.length) % plants.length;
+    const plant = plants[currentPlantIndex];
 
-  plantGrid.addEventListener("click", event => {
-    const button = event.target.closest("[data-plant]");
-    if (!button) return;
+    plantImage.src = plant.image;
+    plantImage.alt = plant.name;
 
-    const details = button.nextElementSibling;
-    if (!details || !details.classList.contains("plant-details")) return;
+    if (plantName) plantName.textContent = plant.name;
+    if (plantScientificName) plantScientificName.textContent = plant.scientific;
+    if (plantStatus) plantStatus.textContent = plant.type.toUpperCase();
 
-    const willOpen = details.hidden;
-    details.hidden = !willOpen;
-    button.setAttribute("aria-expanded", String(willOpen));
-
-    const icon = button.querySelector(".expand-icon");
-    if (icon) {
-      icon.textContent = willOpen ? "−" : "＋";
+    if (plantNumber) {
+      plantNumber.textContent =
+        String(currentPlantIndex + 1).padStart(2, "0") +
+        " / " +
+        String(plants.length).padStart(2, "0");
     }
-  });
+
+    if (plantDescription) plantDescription.textContent = plant.description;
+    if (plantTypeDetail) plantTypeDetail.textContent = plant.type;
+    if (plantHabitatDetail) plantHabitatDetail.textContent = plant.habitat;
+
+    if (plantDetails) plantDetails.hidden = true;
+
+    if (plantLearnMoreBtn) {
+      plantLearnMoreBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (plantExpandIcon) plantExpandIcon.textContent = "＋";
+
+    updatePlantDots();
+  }
+
+  function updatePlantDots() {
+    if (!plantDotsContainer) return;
+
+    plantDotsContainer.innerHTML = "";
+
+    plants.forEach((plant, index) => {
+      const dot = document.createElement("button");
+
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show " + plant.name);
+
+      if (index === currentPlantIndex) {
+        dot.classList.add("active");
+        dot.setAttribute("aria-current", "true");
+      }
+
+      dot.addEventListener("click", () => showPlant(index));
+      plantDotsContainer.appendChild(dot);
+    });
+  }
+
+  if (plantNextBtn) {
+    plantNextBtn.addEventListener("click", () => showPlant(currentPlantIndex + 1));
+  }
+
+  if (plantPrevBtn) {
+    plantPrevBtn.addEventListener("click", () => showPlant(currentPlantIndex - 1));
+  }
+
+  if (plantLearnMoreBtn && plantDetails) {
+    plantLearnMoreBtn.addEventListener("click", () => {
+      const willOpen = plantDetails.hidden;
+      plantDetails.hidden = !willOpen;
+
+      plantLearnMoreBtn.setAttribute("aria-expanded", String(willOpen));
+
+      if (plantExpandIcon) {
+        plantExpandIcon.textContent = willOpen ? "−" : "＋";
+      }
+    });
+  }
+
+  showPlant(0);
 }
 
 
