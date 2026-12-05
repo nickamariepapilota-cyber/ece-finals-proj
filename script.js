@@ -510,7 +510,7 @@ if (
 
 
 // ========================================
-// 4. PLANT GALLERY CAROUSEL
+// 4. PLANT GALLERY (FEATURED ANIMAL CARD STYLE)
 // ========================================
 
 const plants = [
@@ -549,98 +549,62 @@ const plants = [
 ];
 
 const plantGrid = document.getElementById("plantGrid");
-const plantPrevBtn = document.getElementById("plantPrevBtn");
-const plantNextBtn = document.getElementById("plantNextBtn");
-const plantDotsContainer = document.getElementById("plantCarouselDots");
 
 if (plantGrid) {
-  plantGrid.innerHTML = plants.map((plant, index) => `
-    <article class="plant-card">
-      <img src="${plant.image}" alt="${plant.name}">
-      <div class="plant-card-content">
-        <span class="eyebrow">NATIVE FLORA</span>
-        <h3>${plant.name}</h3>
-        <p><em>${plant.scientific}</em></p>
-        <p>${plant.description}</p>
-        <button type="button" class="learn-btn" data-plant="${index}">
-          View Information ↗
-        </button>
-        <div class="plant-details" hidden>
-          <p><strong>Type:</strong> ${plant.type}</p>
-          <p><strong>Habitat:</strong> ${plant.habitat}</p>
+  plantGrid.innerHTML = plants.map((plant, index) => {
+    const numberLabel =
+      String(index + 1).padStart(2, "0") +
+      " / " +
+      String(plants.length).padStart(2, "0");
+
+    return `
+      <article class="plant-card">
+        <div class="plant-card-image">
+          <img src="${plant.image}" alt="${plant.name}">
+          <span class="image-tag">VISAYAS · PHILIPPINES</span>
         </div>
-      </div>
-    </article>
-  `).join("");
+        <div class="plant-card-content">
+          <span class="animal-number">${numberLabel}</span>
+          <span class="status">${plant.type.toUpperCase()}</span>
+          <h3>${plant.name}</h3>
+          <p class="scientific-name"><em>${plant.scientific}</em></p>
+          <p class="plant-description">${plant.description}</p>
+          <button
+            type="button"
+            class="learn-btn"
+            data-plant="${index}"
+            aria-expanded="false">
+            Discover their story
+            <span class="expand-icon">＋</span>
+          </button>
+          <div class="plant-details" hidden>
+            <h4>Type</h4>
+            <p>${plant.type}</p>
 
-  let plantIndex = 0;
-
-  function getCardsPerView() {
-    if (window.innerWidth <= 540) return 1;
-    if (window.innerWidth <= 850) return 2;
-    return 3;
-  }
-
-  function getMaxPlantIndex() {
-    return Math.max(0, plants.length - getCardsPerView());
-  }
-
-  function renderPlantDots() {
-    if (!plantDotsContainer) return;
-    const maxIndex = getMaxPlantIndex();
-    plantDotsContainer.innerHTML = "";
-
-    for (let i = 0; i <= maxIndex; i++) {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Show plant slide ${i + 1}`);
-      if (i === plantIndex) {
-        dot.classList.add("active");
-        dot.setAttribute("aria-current", "true");
-      }
-      dot.addEventListener("click", () => updatePlantCarousel(i));
-      plantDotsContainer.appendChild(dot);
-    }
-  }
-
-  function updatePlantCarousel(targetIndex) {
-    const maxIndex = getMaxPlantIndex();
-    if (targetIndex < 0) {
-      plantIndex = maxIndex;
-    } else if (targetIndex > maxIndex) {
-      plantIndex = 0;
-    } else {
-      plantIndex = targetIndex;
-    }
-
-    const firstCard = plantGrid.querySelector(".plant-card");
-    const gap = parseFloat(getComputedStyle(plantGrid).gap) || 26;
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
-    const offset = plantIndex * (cardWidth + gap);
-
-    plantGrid.style.transform = `translateX(-${offset}px)`;
-    renderPlantDots();
-  }
-
-  plantPrevBtn?.addEventListener("click", () => updatePlantCarousel(plantIndex - 1));
-  plantNextBtn?.addEventListener("click", () => updatePlantCarousel(plantIndex + 1));
-
-  window.addEventListener("resize", () => updatePlantCarousel(plantIndex));
+            <h4>Habitat</h4>
+            <p>${plant.habitat}</p>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
 
   plantGrid.addEventListener("click", event => {
     const button = event.target.closest("[data-plant]");
     if (!button) return;
 
-    const details = button.parentElement.querySelector(".plant-details");
-    if (!details) return;
+    const details = button.nextElementSibling;
+    if (!details || !details.classList.contains("plant-details")) return;
 
-    details.hidden = !details.hidden;
-    button.textContent = details.hidden
-      ? "View Information ↗"
-      : "Hide Information";
+    const willOpen = details.hidden;
+    details.hidden = !willOpen;
+    button.setAttribute("aria-expanded", String(willOpen));
+
+    const icon = button.querySelector(".expand-icon");
+    if (icon) {
+      icon.textContent = willOpen ? "−" : "＋";
+    }
   });
-
-  updatePlantCarousel(0);
 }
 
 
