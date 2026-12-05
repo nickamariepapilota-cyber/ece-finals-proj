@@ -653,6 +653,14 @@ if (plantImage) {
 const identifyBtn = document.getElementById("identifyBtn");
 const growBtn = document.getElementById("growBtn");
 
+const tabIdentify = document.getElementById("tabIdentify");
+const tabGrow = document.getElementById("tabGrow");
+const panelIdentify = document.getElementById("panelIdentify");
+const panelGrow = document.getElementById("panelGrow");
+const resultIdentifyPanel = document.getElementById("resultIdentifyPanel");
+const resultGrowPanel = document.getElementById("resultGrowPanel");
+const simulateMatchedPlantBtn = document.getElementById("simulateMatchedPlantBtn");
+
 const leafType = document.getElementById("leafType");
 const plantType = document.getElementById("plantType");
 const identifyResult = document.getElementById("identifyResult");
@@ -669,22 +677,28 @@ const soilDisplay = document.getElementById("soilDisplay");
 
 let plantModule = null;
 let useFallbackPlantLogic = false;
+let lastMatchedPlant = null;
+let plantGrowthChartInstance = null;
 
 const plantLookupByCombo = {
   "1:5": {
     name: "Narra",
+    ideal: { sun: 85, water: 70, soil: 80 },
     note: "Native Philippine hardwood tree associated with forest ecosystems."
   },
   "1:3": {
     name: "Rafflesia speciosa",
+    ideal: { sun: 55, water: 75, soil: 70 },
     note: "Distinctive flowering species found in Visayan tropical forests."
   },
   "2:3": {
     name: "Begonia",
+    ideal: { sun: 60, water: 75, soil: 70 },
     note: "Flowering plant with delicate blooms and forest habitat associations."
   },
   "2:5": {
     name: "Cebu Cinnamon",
+    ideal: { sun: 75, water: 70, soil: 75 },
     note: "Native tree associated with Philippine forests, including Cebu."
   },
   "1:4": {
@@ -693,9 +707,45 @@ const plantLookupByCombo = {
     habitat: "Philippine forest trees",
     description: "An iconic Philippine orchid species known for its large, vibrant blossoms.",
     image: "./images/rafflesia.jpg",
+    ideal: { sun: 65, water: 75, soil: 65 },
     note: "Orchid species associated with forest canopy habitats."
   }
 };
+
+function switchPlantLabTab(mode) {
+  if (!tabIdentify || !tabGrow || !panelIdentify || !panelGrow) return;
+
+  const isIdentify = mode === "identify";
+
+  tabIdentify.classList.toggle("is-active", isIdentify);
+  tabGrow.classList.toggle("is-active", !isIdentify);
+  tabIdentify.setAttribute("aria-selected", String(isIdentify));
+  tabGrow.setAttribute("aria-selected", String(!isIdentify));
+
+  panelIdentify.classList.toggle("is-active", isIdentify);
+  panelGrow.classList.toggle("is-active", !isIdentify);
+  panelIdentify.hidden = !isIdentify;
+  panelGrow.hidden = isIdentify;
+
+  if (resultIdentifyPanel && resultGrowPanel) {
+    resultIdentifyPanel.classList.toggle("is-active", isIdentify);
+    resultGrowPanel.classList.toggle("is-active", !isIdentify);
+    resultIdentifyPanel.hidden = !isIdentify;
+    resultGrowPanel.hidden = isIdentify;
+  }
+
+  if (!isIdentify && plantGrowthChartInstance) {
+    plantGrowthChartInstance.resize();
+  }
+}
+
+if (tabIdentify) {
+  tabIdentify.addEventListener("click", () => switchPlantLabTab("identify"));
+}
+
+if (tabGrow) {
+  tabGrow.addEventListener("click", () => switchPlantLabTab("grow"));
+}
 
 function findPlantRecord(name) {
   if (typeof plants !== "undefined" && Array.isArray(plants)) {
@@ -718,6 +768,62 @@ function fallbackCalculateGrowth(sunlight, water, soil, days) {
   const soilScore = Math.max(0, Math.min(100, soil)) / 100;
   const combinedFactor = sunScore * 0.35 + waterScore * 0.35 + soilScore * 0.30;
   return combinedFactor * days * 1.5;
+}
+
+function computeGrowthScore(sunlight, water, soil, days) {
+  if (plantModule && typeof plantModule._calculate_growth === "function") {
+    return Number(plantModule._calculate_growth(sunlight, water, soil, days));
+  }
+  return fallbackCalculateGrowth(sunlight, water, soil, days);
+}
+
+function renderPlantGrowthChart(sunlight, water, soil, days) {
+  const canvas = document.getElementById("plantGrowthChart");
+  if (!canvas || typeof Chart !== "function") return;
+
+  const totalDays = Math.max(1, Math.min(365, Number(days) || 30));
+  const steps = Math.min(totalDays, 10);
+  const labels = [];
+  const values = [];
+
+  for (let i = 0; i <= steps; i++) {
+    const dayStep = Math.round((totalDays * i) / steps);
+    labels.push(i === 0 ? "Day 0" : `Day ${dayStep}`);
+    values.push(Number(computeGrowthScore(sunlight, water, soil, dayStep).toFixed(2)));
+  }
+
+  if (plantGrowthChartInstance) {
+    plantGrowthChartInstance.destroy();
+  }
+
+  plantGrowthChartInstance = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Growth Points",
+          data: values,
+          borderColor: "#1f3a2c",
+          backgroundColor: "rgba(200, 109, 68, 0.14)",
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true }
+      }
+    }
+  });
 }
 
 async function initializePlantTools() {
@@ -789,9 +895,11 @@ if (identifyBtn) {
       const matchedName = wasmCodeToName[code];
       if (matchedName) {
         const record = findPlantRecord(matchedName);
-        matchInfo = record || {
-          name: matchedName,
-          note: "Match returned by the plant identification model."
+        const comboMeta = fallbackIdentifyPlant(leaf, type) || {};
+        matchInfo = {
+          ...comboMeta,
+          ...(record || {}),
+          name: matchedName
         };
       }
     } else {
@@ -804,6 +912,8 @@ if (identifyBtn) {
         };
       }
     }
+
+    lastMatchedPlant = matchInfo;
 
     if (matchInfo) {
       identifyResult.innerHTML = `
@@ -832,6 +942,66 @@ if (identifyBtn) {
     }
   });
 }
+
+if (simulateMatchedPlantBtn) {
+  simulateMatchedPlantBtn.addEventListener("click", () => {
+    if (!sunlightInput || !waterInput || !soilInput) return;
+
+    let targetIdeal = { sun: 75, water: 70, soil: 70 };
+    if (lastMatchedPlant?.ideal) {
+      targetIdeal = lastMatchedPlant.ideal;
+    } else if (plantType?.value === "4") {
+      targetIdeal = { sun: 65, water: 75, soil: 65 };
+    } else if (plantType?.value === "5") {
+      targetIdeal = { sun: 85, water: 70, soil: 80 };
+    }
+
+    sunlightInput.value = targetIdeal.sun;
+    waterInput.value = targetIdeal.water;
+    soilInput.value = targetIdeal.soil;
+
+    if (sunlightDisplay) sunlightDisplay.textContent = sunlightInput.value + "%";
+    if (waterDisplay) waterDisplay.textContent = waterInput.value + "%";
+    if (soilDisplay) soilDisplay.textContent = soilInput.value + "%";
+
+    switchPlantLabTab("grow");
+    if (growBtn && !growBtn.disabled) {
+      growBtn.click();
+    } else {
+      renderPlantGrowthChart(
+        Number(sunlightInput.value),
+        Number(waterInput.value),
+        Number(soilInput.value),
+        Number(daysInput?.value || 30)
+      );
+    }
+  });
+}
+
+document.querySelectorAll(".lab-preset").forEach(presetBtn => {
+  presetBtn.addEventListener("click", () => {
+    if (!sunlightInput || !waterInput || !soilInput) return;
+
+    sunlightInput.value = presetBtn.dataset.sun || "70";
+    waterInput.value = presetBtn.dataset.water || "70";
+    soilInput.value = presetBtn.dataset.soil || "70";
+
+    if (sunlightDisplay) sunlightDisplay.textContent = sunlightInput.value + "%";
+    if (waterDisplay) waterDisplay.textContent = waterInput.value + "%";
+    if (soilDisplay) soilDisplay.textContent = soilInput.value + "%";
+
+    if (growBtn && !growBtn.disabled) {
+      growBtn.click();
+    } else {
+      renderPlantGrowthChart(
+        Number(sunlightInput.value),
+        Number(waterInput.value),
+        Number(soilInput.value),
+        Number(daysInput?.value || 30)
+      );
+    }
+  });
+});
 
 if (sunlightInput && sunlightDisplay) {
   sunlightInput.addEventListener("input", () => {
@@ -880,19 +1050,19 @@ if (growBtn) {
       return;
     }
 
-    const growth =
-      plantModule && typeof plantModule._calculate_growth === "function"
-        ? plantModule._calculate_growth(sunlight, water, soil, days)
-        : fallbackCalculateGrowth(sunlight, water, soil, days);
+    const growth = computeGrowthScore(sunlight, water, soil, days);
+    const plantLabel = lastMatchedPlant?.name ? ` (${lastMatchedPlant.name})` : "";
 
     growthResult.innerHTML = `
-      <h3>Plant Growth Result</h3>
+      <h3>Plant Growth Result${plantLabel}</h3>
       <div class="growth-value">${Number(growth).toFixed(2)}</div>
       <p><strong>Growth Points</strong> · ${days} days</p>
       <p>
         Sunlight: ${sunlight}% · Water: ${water}% · Soil Quality: ${soil}%
       </p>
     `;
+
+    renderPlantGrowthChart(sunlight, water, soil, days);
   });
 }
 
