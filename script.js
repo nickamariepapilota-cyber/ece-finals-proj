@@ -1,4 +1,3 @@
-
 const animals = [
   {
     name: "Visayan Hornbill",
@@ -531,7 +530,7 @@ const plants = [
     description: "A native Philippine tree associated with the forests of Cebu.",
     image: "./images/cebu-cinnamon.jpg"
   },
-    {
+  {
     name: "Begonia",
     scientific: "Begonia jurgenneae",
     type: "Flowering plant",
@@ -585,6 +584,7 @@ if (plantGrid) {
   });
 }
 
+
 // ========================================
 // 5. PLANT IDENTIFICATION AND GROWTH
 // ========================================
@@ -609,9 +609,6 @@ const soilDisplay = document.getElementById("soilDisplay");
 let plantModule = null;
 let useFallbackPlantLogic = false;
 
-// Matches home.html <select> values:
-// leafType: "1" = Large leaves, "2" = Small leaves
-// plantType: "5" = Tree, "3" = Flowering plant, "4" = Orchid
 const plantLookupByCombo = {
   "1:5": {
     name: "Narra",
@@ -681,7 +678,6 @@ async function initializePlantTools() {
   try {
     plantModule = await createPlantTools();
     useFallbackPlantLogic = false;
-    console.log("Plant WebAssembly module loaded successfully.");
 
     if (identifyBtn) identifyBtn.disabled = false;
     if (growBtn) growBtn.disabled = false;
@@ -759,10 +755,6 @@ if (identifyBtn) {
             <p>${matchInfo.description || matchInfo.note}</p>
           </div>
         </div>
-        <small>
-          Educational characteristic-matching model only; not a scientific
-          identification or image-recognition system.
-        </small>
       `;
     } else {
       const selectedLeafText = leafType.options[leafType.selectedIndex]?.text || leaf;
@@ -835,26 +827,13 @@ if (growBtn) {
     growthResult.innerHTML = `
       <h3>Plant Growth Result</h3>
       <div class="growth-value">${Number(growth).toFixed(2)}</div>
-      <h4>Growth Points</h4>
-      <p>Simulation Period: ${days} days</p>
+      <p><strong>Growth Points</strong> · ${days} days</p>
       <p>
-        Sunlight: ${sunlight}%<br>
-        Water: ${water}%<br>
-        Soil Quality: ${soil}%
+        Sunlight: ${sunlight}% · Water: ${water}% · Soil Quality: ${soil}%
       </p>
-      <small>
-        Growth Points are educational model results, not actual plant height
-        or growth in centimeters.
-      </small>
     `;
   });
 }
-
-initializePlantTools();
-
-
-
-// INITIALIZE THE PLANT MODULE ONLY ONCE
 
 initializePlantTools();
 
