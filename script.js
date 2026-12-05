@@ -640,7 +640,7 @@ const plantLookupByCombo = {
 };
 
 function findPlantRecord(name) {
-  if (Array.isArray(plants)) {
+  if (typeof plants !== "undefined" && Array.isArray(plants)) {
     const found = plants.find(
       p => p.name.toLowerCase() === String(name).toLowerCase()
     );
