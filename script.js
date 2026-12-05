@@ -510,7 +510,7 @@ if (
 
 
 // ========================================
-// 4. PLANT GALLERY
+// 4. PLANT GALLERY CAROUSEL
 // ========================================
 
 const plants = [
@@ -549,6 +549,9 @@ const plants = [
 ];
 
 const plantGrid = document.getElementById("plantGrid");
+const plantPrevBtn = document.getElementById("plantPrevBtn");
+const plantNextBtn = document.getElementById("plantNextBtn");
+const plantDotsContainer = document.getElementById("plantCarouselDots");
 
 if (plantGrid) {
   plantGrid.innerHTML = plants.map((plant, index) => `
@@ -570,6 +573,60 @@ if (plantGrid) {
     </article>
   `).join("");
 
+  let plantIndex = 0;
+
+  function getCardsPerView() {
+    if (window.innerWidth <= 540) return 1;
+    if (window.innerWidth <= 850) return 2;
+    return 3;
+  }
+
+  function getMaxPlantIndex() {
+    return Math.max(0, plants.length - getCardsPerView());
+  }
+
+  function renderPlantDots() {
+    if (!plantDotsContainer) return;
+    const maxIndex = getMaxPlantIndex();
+    plantDotsContainer.innerHTML = "";
+
+    for (let i = 0; i <= maxIndex; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show plant slide ${i + 1}`);
+      if (i === plantIndex) {
+        dot.classList.add("active");
+        dot.setAttribute("aria-current", "true");
+      }
+      dot.addEventListener("click", () => updatePlantCarousel(i));
+      plantDotsContainer.appendChild(dot);
+    }
+  }
+
+  function updatePlantCarousel(targetIndex) {
+    const maxIndex = getMaxPlantIndex();
+    if (targetIndex < 0) {
+      plantIndex = maxIndex;
+    } else if (targetIndex > maxIndex) {
+      plantIndex = 0;
+    } else {
+      plantIndex = targetIndex;
+    }
+
+    const firstCard = plantGrid.querySelector(".plant-card");
+    const gap = parseFloat(getComputedStyle(plantGrid).gap) || 26;
+    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
+    const offset = plantIndex * (cardWidth + gap);
+
+    plantGrid.style.transform = `translateX(-${offset}px)`;
+    renderPlantDots();
+  }
+
+  plantPrevBtn?.addEventListener("click", () => updatePlantCarousel(plantIndex - 1));
+  plantNextBtn?.addEventListener("click", () => updatePlantCarousel(plantIndex + 1));
+
+  window.addEventListener("resize", () => updatePlantCarousel(plantIndex));
+
   plantGrid.addEventListener("click", event => {
     const button = event.target.closest("[data-plant]");
     if (!button) return;
@@ -582,6 +639,8 @@ if (plantGrid) {
       ? "View Information ↗"
       : "Hide Information";
   });
+
+  updatePlantCarousel(0);
 }
 
 
