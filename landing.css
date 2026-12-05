@@ -42,9 +42,15 @@ body {
     position: relative;
     min-height: 100vh;
     min-height: 100svh;
+    width: 100%;
     overflow: hidden;
     isolation: isolate;
-    background: var(--deep, #172c22);
+    background: var(--deep);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .forest-background {
@@ -73,6 +79,10 @@ body {
 .landing-content {
     position: relative;
     z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px 25px;
+    animation: fadeIn 1.2s ease both;
 }
 
 /* =========================================
@@ -187,7 +197,7 @@ body {
 ========================================= */
 
 .sound-toggle {
-    position: absolute;
+    position: fixed;
     bottom: 30px;
     right: 35px;
     z-index: 5;
