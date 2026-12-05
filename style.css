@@ -606,6 +606,190 @@ select:focus-visible {
 }
 
 /* =========================================
+   DONATION PAGE
+========================================= */
+
+.donation-section {
+    min-height: 750px;
+    padding: 100px 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    background: var(--cream);
+}
+
+.donation-heading {
+    max-width: 650px;
+    text-align: center;
+}
+
+.donation-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin: 14px 0 18px;
+    letter-spacing: -1px;
+}
+
+.donation-heading p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* BANK QR CARD */
+
+.bank-qr-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(37, 62, 48, 0.09);
+}
+
+.bank-qr-card h3 {
+    font-size: 1.9rem;
+    margin: 10px 0 5px;
+    color: var(--forest);
+}
+
+.bank-qr-card > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.bank-qr-image {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 28px auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* BANK DETAILS */
+
+.bank-details {
+    padding: 20px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.bank-details p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+}
+
+.bank-details p + p {
+    border-top: 1px solid var(--border);
+}
+
+.bank-details span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.bank-details strong {
+    color: var(--forest);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.bank-note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.78rem !important;
+    line-height: 1.6;
+}
+
+/* THANK YOU SECTION */
+
+.donation-message {
+    padding: 100px 6%;
+    background: var(--forest);
+    color: #fff;
+    text-align: center;
+}
+
+.donation-message h2 {
+    font-size: clamp(2.3rem, 4.5vw, 3.7rem);
+    margin: 16px 0;
+}
+
+.donation-message h2 em {
+    color: #dca87c;
+}
+
+.donation-message > p {
+    max-width: 540px;
+    margin: 0 auto 30px;
+    color: #d5dfd3;
+    font-size: 0.96rem;
+    line-height: 1.8;
+}
+
+.donation-message .eyebrow {
+    color: #dca87c;
+}
+
+.donation-message .light-btn {
+    margin-top: 8px;
+}
+
+/* DONATION PAGE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .donation-section {
+        min-height: auto;
+        padding: 75px 6%;
+        gap: 35px;
+    }
+
+    .donation-heading h2 {
+        font-size: 2.6rem;
+    }
+
+    .donation-heading p {
+        font-size: 0.9rem;
+    }
+
+    .bank-qr-card {
+        padding: 26px 20px;
+    }
+
+    .bank-qr-card h3 {
+        font-size: 1.65rem;
+    }
+
+    .bank-qr-image {
+        max-width: 230px;
+    }
+
+    .donation-message {
+        padding: 75px 7%;
+    }
+
+    .donation-message h2 {
+        font-size: 2.4rem;
+    }
+}
+
+/* =========================================
    BIODIVERSITY MAP SECTION
 ========================================= */
 
