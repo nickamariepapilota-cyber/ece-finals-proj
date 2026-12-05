@@ -984,6 +984,94 @@ select:focus-visible {
    UNIFIED SIMULATORS & TOOLS LAYOUT
 ========================================= */
 
+.lab-mode-switch {
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.lab-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.lab-tab:hover {
+    color: var(--forest);
+}
+
+.lab-tab.is-active {
+    background: var(--forest);
+    color: #ffffff;
+}
+
+.lab-panel[hidden] {
+    display: none;
+}
+
+.lab-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 6px;
+}
+
+.simulator-controls .lab-preset {
+    margin-top: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    color: var(--forest);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.simulator-controls .lab-preset:hover:not(:disabled) {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #ffffff;
+    transform: none;
+}
+
+.lab-bridge-btn {
+    margin-top: 16px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--forest);
+    background: var(--cream);
+    color: var(--forest);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lab-bridge-btn:hover {
+    background: var(--forest);
+    color: #ffffff;
+}
+
+.lab-chart-box {
+    position: relative;
+    height: 200px;
+    margin: 18px 0 6px;
+    padding: 12px 14px;
+    background: var(--cream);
+    border: 1px solid #dce1d6;
+    border-radius: 8px;
+}
+
 .simulator-container {
     display: grid;
     grid-template-columns: 360px 1fr;
@@ -1036,7 +1124,7 @@ select:focus-visible {
     cursor: pointer;
 }
 
-.simulator-controls button {
+.simulator-controls button:not(.lab-preset) {
     margin-top: 12px;
     background: var(--forest);
     color: #ffffff;
@@ -1048,7 +1136,7 @@ select:focus-visible {
     transition: background 0.25s ease, transform 0.2s ease;
 }
 
-.simulator-controls button:hover:not(:disabled) {
+.simulator-controls button:not(.lab-preset):hover:not(:disabled) {
     background: var(--orange);
     transform: translateY(-1px);
 }
