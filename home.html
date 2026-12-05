@@ -420,7 +420,7 @@
 
 
         <!-- =====================================
-             PLANT GALLERY CAROUSEL
+             PLANT GALLERY
         ====================================== -->
         <section class="wildlife-section section-alt" id="plants">
 
@@ -433,19 +433,10 @@
                         and discover their importance to nature.
                     </p>
                 </div>
-
-                <div class="carousel-controls">
-                    <button type="button" id="plantPrevBtn" aria-label="Previous plant">←</button>
-                    <button type="button" id="plantNextBtn" aria-label="Next plant">→</button>
-                </div>
             </div>
 
-            <div class="plant-carousel" aria-roledescription="carousel" aria-label="Native plants gallery">
-                <!-- Populated by script.js -->
-                <div class="plant-track" id="plantGrid"></div>
-            </div>
-
-            <div class="carousel-dots" id="plantCarouselDots" aria-label="Choose featured plant"></div>
+            <!-- Populated by script.js -->
+            <div class="plant-grid" id="plantGrid"></div>
 
         </section>
 
@@ -652,12 +643,13 @@
 
     </footer>
 
-<script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin="">
-</script>
-<script src="map.js" defer></script>
+
+    <!-- Interactive biodiversity map -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+    <script src="map.js" defer></script>
 
 </body>
 
