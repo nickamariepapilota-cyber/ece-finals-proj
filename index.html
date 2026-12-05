@@ -72,7 +72,52 @@
         </div>
 
     </main>
+<!-- FOREST AMBIENT AUDIO -->
+<audio id="forestAudio" loop>
+    <source src="audio/forest-ambience.mp3" type="audio/mpeg">
+</audio>
 
+<button id="soundToggle" class="sound-toggle"
+        aria-label="Turn forest ambience on"
+        aria-pressed="false">
+    <span id="soundIcon">♪</span>
+    <span id="soundLabel">SOUND OFF</span>
+</button>
+
+<script>
+    const audio = document.getElementById("forestAudio");
+    const toggle = document.getElementById("soundToggle");
+    const icon = document.getElementById("soundIcon");
+    const label = document.getElementById("soundLabel");
+
+    audio.volume = 0.15;
+
+    toggle.addEventListener("click", async () => {
+
+        if (audio.paused) {
+            try {
+                await audio.play();
+
+                icon.textContent = "♫";
+                label.textContent = "SOUND ON";
+                toggle.setAttribute("aria-label", "Turn forest ambience off");
+                toggle.setAttribute("aria-pressed", "true");
+
+            } catch (error) {
+                label.textContent = "UNAVAILABLE";
+            }
+
+        } else {
+            audio.pause();
+
+            icon.textContent = "♪";
+            label.textContent = "SOUND OFF";
+            toggle.setAttribute("aria-label", "Turn forest ambience on");
+            toggle.setAttribute("aria-pressed", "false");
+        }
+
+    });
+</script>
 </body>
 
 </html>
