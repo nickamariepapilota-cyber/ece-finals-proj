@@ -145,119 +145,164 @@ document.addEventListener('DOMContentLoaded', function () {
           }
     ];
 
-    /* =========================================
-       ISLAND / REGION DATABASE
-    ========================================= */
 
-    const areas = [
-        {
-            id: 'panay',
-            name: 'Panay Island',
-            lat: 11.12,
-            lng: 122.48,
-            icon: '🦌',
-            habitat: 'Forest & mountain',
-            category: ['forest', 'endemic'],
-            animalNames: [
-                'Visayan Hornbill',
-                'Visayan Spotted Deer',
-                'Visayan Warty Pig',
-                'Dulungan (Rufous-headed Hornbill)',
-                'Panay Monitor Lizard / Mabitang'
-            ],
-            plantNames: [
-                'Rafflesia speciosa',
-                'Begonia'
-            ],
-            description: "Panay’s remaining forests are important habitat for distinctive Visayan wildlife and native plants. Protecting connected forest areas helps species survive."
-        },
-        {
-            id: 'negros',
-            name: 'Negros Island',
-            lat: 10.45,
-            lng: 123.05,
-            icon: '🕊️',
-            habitat: 'Forest & mountain',
-            category: ['forest', 'endemic'],
-            animalNames: [
-                'Visayan Hornbill',
-                'Visayan Spotted Deer',
-                'Visayan Warty Pig',
-                'Dulungan (Rufous-headed Hornbill)',
-                'Negros Bleeding-heart Dove'
-            ],
-            plantNames: [],
-            description: "Negros has important remaining mountain forests. These habitats support unique birds and other wildlife, making forest protection especially valuable."
-        },
-        {
-            id: 'cebu',
-            name: 'Cebu Island',
-            lat: 10.38,
-            lng: 123.78,
-            icon: '🌿',
-            habitat: 'Forest & mountain',
-            category: ['forest', 'endemic'],
-            animalNames: [],
-            plantNames: [
-                'Cebu Cinnamon'
-            ],
-            description: "Cebu’s remaining natural habitats are fragmented, so restoring native vegetation and protecting forest patches are important conservation priorities."
-        },
-        {
-            id: 'bohol',
-            name: 'Bohol Island',
-            lat: 9.88,
-            lng: 124.18,
-            icon: '🐒',
-            habitat: 'Forest & mountain',
-            category: ['forest'],
-            animalNames: [
-                'Philippine Tarsier'
-            ],
-            plantNames: [],
-            description: "Bohol’s forest landscapes and protected natural areas support wildlife, including the Philippine tarsier. Responsible tourism can help reduce pressure on habitats."
-        },
-        {
-            id: 'samar',
-            name: 'Samar Island',
-            lat: 11.55,
-            lng: 125.05,
-            icon: '🌳',
-            habitat: 'Forest & mountain',
-            category: ['forest'],
-            animalNames: [
-                'Philippine Tarsier'
-            ],
-            plantNames: [],
-            description: "Samar contains extensive forest landscapes and limestone habitats. Protecting these ecosystems helps conserve native plants, birds, and other wildlife."
-        },
-        {
-            id: 'leyte',
-            name: 'Leyte Island',
-            lat: 10.82,
-            lng: 124.85,
-            icon: '🦋',
-            habitat: 'Forest & coastal',
-            category: ['forest', 'coastal'],
-            animalNames: [
-                'Philippine Tarsier'
-            ],
-            plantNames: [],
-            description: "Leyte includes upland forests, rivers, and coastal ecosystems. Conservation across these connected habitats benefits both terrestrial and marine life."
-        },
-        {
-            id: 'guimaras',
-            name: 'Guimaras Island',
-            lat: 10.58,
-            lng: 122.59,
-            icon: '🐢',
-            habitat: 'Coastal & marine',
-            category: ['coastal'],
-            animalNames: [],
-            plantNames: [],
-            description: "Guimaras’ coastal environments include mangroves, seagrass, and coral reef ecosystems. These habitats support marine biodiversity and help protect shorelines."
-        }
-    ];
+/* =========================================
+   ISLAND / REGION DATABASE
+   VERIFIED SPECIES DISTRIBUTION
+========================================= */
+
+const areas = [
+    {
+        id: 'panay',
+        name: 'Panay Island',
+        lat: 11.12,
+        lng: 122.48,
+        icon: '🦌',
+        habitat: 'Forest & mountain',
+        category: ['forest', 'endemic'],
+
+        animalNames: [
+            'Visayan Hornbill',
+            'Visayan Spotted Deer',
+            'Visayan Warty Pig',
+            'Dulungan (Rufous-headed Hornbill)',
+            'Panay Monitor Lizard / Mabitang'
+        ],
+
+        plantNames: [
+            'Rafflesia speciosa',
+            'Begonia',
+            'Narra',
+            'Philippine Dillenia',
+            'Philippine Ground Orchid'
+        ],
+
+        description: "Panay Island contains important remaining forest habitats that support highly threatened Visayan wildlife and endemic plants, including the Panay Monitor Lizard, Rafflesia speciosa, and Begonia jurgenneae."
+    },
+
+    {
+        id: 'negros',
+        name: 'Negros Island',
+        lat: 10.45,
+        lng: 123.05,
+        icon: '🕊️',
+        habitat: 'Forest & mountain',
+        category: ['forest', 'endemic'],
+
+        animalNames: [
+            'Visayan Hornbill',
+            'Visayan Spotted Deer',
+            'Visayan Warty Pig',
+            'Negros Bleeding-heart Dove'
+        ],
+
+        plantNames: [
+            'Rafflesia speciosa',
+            'Philippine Ground Orchid'
+        ],
+
+        description: "Negros Island contains important remaining mountain forests that support endangered endemic wildlife, including the Negros Bleeding-heart Dove, Visayan Spotted Deer, and Visayan Warty Pig."
+    },
+
+    {
+        id: 'cebu',
+        name: 'Cebu Island',
+        lat: 10.38,
+        lng: 123.78,
+        icon: '🌿',
+        habitat: 'Forest & mountain',
+        category: ['forest', 'endemic'],
+
+        animalNames: [],
+
+        plantNames: [
+            'Cebu Cinnamon',
+            'Philippine Dillenia'
+        ],
+
+        description: "Cebu's remaining forest and limestone habitats support distinctive native flora, including the endangered Cebu Cinnamon, an endemic tree found naturally on Cebu Island."
+    },
+
+    {
+        id: 'bohol',
+        name: 'Bohol Island',
+        lat: 9.88,
+        lng: 124.18,
+        icon: '🐒',
+        habitat: 'Forest & mountain',
+        category: ['forest'],
+
+        animalNames: [
+            'Philippine Tarsier'
+        ],
+
+        plantNames: [
+            'Philippine Ground Orchid'
+        ],
+
+        description: "Bohol's forest landscapes support the Philippine Tarsier and native terrestrial orchids. Protecting natural vegetation helps maintain suitable habitats for its wildlife."
+    },
+
+    {
+        id: 'samar',
+        name: 'Samar Island',
+        lat: 11.55,
+        lng: 125.05,
+        icon: '🌳',
+        habitat: 'Forest & mountain',
+        category: ['forest'],
+
+        animalNames: [
+            'Philippine Tarsier'
+        ],
+
+        plantNames: [
+            'Philippine Ground Orchid'
+        ],
+
+        description: "Samar's extensive forest landscapes and limestone habitats provide important environments for native wildlife, including the Philippine Tarsier, and native ground orchids."
+    },
+
+    {
+        id: 'leyte',
+        name: 'Leyte Island',
+        lat: 10.82,
+        lng: 124.85,
+        icon: '🦋',
+        habitat: 'Forest & coastal',
+        category: ['forest', 'coastal'],
+
+        animalNames: [
+            'Philippine Tarsier'
+        ],
+
+        plantNames: [
+            'Philippine Dillenia',
+            'Philippine Ground Orchid'
+        ],
+
+        description: "Leyte's tropical forests and natural landscapes support the Philippine Tarsier and native flowering plants, including Katmon and terrestrial orchids."
+    },
+
+    {
+        id: 'guimaras',
+        name: 'Guimaras Island',
+        lat: 10.58,
+        lng: 122.59,
+        icon: '🌱',
+        habitat: 'Forest & coastal',
+        category: ['forest', 'coastal'],
+
+        animalNames: [],
+
+        plantNames: [
+            'Philippine Dillenia'
+        ],
+
+        description: "Historical botanical collection records document Katmon on Guimaras Island. This record indicates a historical occurrence, not necessarily a confirmed surviving population today."
+    }
+];
+
 
     /* =========================================
        CREATE SPECIES DETAILS MODAL
