@@ -138,30 +138,30 @@ document.addEventListener('DOMContentLoaded', function () {
             image: "./images/narra.jpg"
         },
         
-{
-    name: "Banana Bush",
-    scientific: "Tabernaemontana pandacaqui",
-    type: "Native flowering shrub",
-    habitat: "Forest margins, thickets, limestone areas, and open habitats across the Philippines, including documented localities throughout the Visayas",
-    description: "A widespread Philippine-native shrub with glossy green leaves, milky sap, and distinctive paired fruits. Also known as Pandakaki, it occurs across many Philippine islands.",
-    image: "./images/banana-bush.jpeg"
-},
-{
-    name: "Katmon",
-    scientific: "Dillenia philippinensis",
-    type: "Evergreen flowering tree",
-    habitat: "Lowland and medium-elevation forests in the Philippines, with documented Visayan records from Panay, Cebu, Guimaras, Leyte, and Samar",
-    description: "A Philippine-endemic tree recognized by its large glossy leaves and attractive white flowers with prominent yellow stamens. Its sour, fleshy fruits are traditionally used in Filipino food preparations.",
-    image: "./images/katmon.jpeg"
-},
-{
-    name: "Philippine Ground Orchid",
-    scientific: "Spathoglottis plicata",
-    type: "Terrestrial flowering orchid",
-    habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
-    description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
-    image: "./images/ground-orchid.jpeg"
-}
+        {
+            name: "Banana Bush",
+            scientific: "Tabernaemontana pandacaqui",
+            type: "Native flowering shrub",
+            habitat: "Forest margins, thickets, limestone areas, and open habitats across the Philippines, including documented localities throughout the Visayas",
+            description: "A widespread Philippine-native shrub with glossy green leaves, milky sap, and distinctive paired fruits. Also known as Pandakaki, it occurs across many Philippine islands.",
+            image: "./images/banana-bush.jpeg"
+        },
+        {
+            name: "Katmon",
+            scientific: "Dillenia philippinensis",
+            type: "Evergreen flowering tree",
+            habitat: "Lowland and medium-elevation forests in the Philippines, with documented Visayan records from Panay, Cebu, Guimaras, Leyte, and Samar",
+            description: "A Philippine-endemic tree recognized by its large glossy leaves and attractive white flowers with prominent yellow stamens. Its sour, fleshy fruits are traditionally used in Filipino food preparations.",
+            image: "./images/katmon.jpeg"
+        },
+        {
+            name: "Philippine Ground Orchid",
+            scientific: "Spathoglottis plicata",
+            type: "Terrestrial flowering orchid",
+            habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
+            description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
+            image: "./images/ground-orchid.jpeg"
+        }
     ];
 
 
@@ -308,24 +308,28 @@ const areas = [
         description: "Leyte's tropical forests and natural landscapes support the Philippine Tarsier and native flowering plants, including Katmon and terrestrial orchids."
     },
 
+    
     {
         id: 'guimaras',
         name: 'Guimaras Island',
         lat: 10.58,
         lng: 122.59,
-        icon: '🌱',
-        habitat: 'Forest & coastal',
-        category: ['forest', 'coastal'],
+        icon: '🐬',
+        habitat: 'Marine & coastal',
+        category: ['coastal', 'marine', 'endemic'],
 
-        animalNames: [],
+        animalNames: [
+            'Irrawaddy Dolphin',
+            'Hawksbill Sea Turtle'
+        ],
 
         plantNames: [
             'Philippine Dillenia'
-            'Banana Bush'
         ],
 
-        description: "Historical botanical collection records document Katmon on Guimaras Island. This record indicates a historical occurrence, not necessarily a confirmed surviving population today."
+        description: "Guimaras Island supports important coastal and marine ecosystems. The Iloilo–Guimaras Strait provides habitat for the critically threatened local population of Irrawaddy Dolphins, while its coastal nesting beaches support Hawksbill Sea Turtles. Its mangroves, seagrass beds, and coral reefs are essential to maintaining marine biodiversity."
     }
+
 ];
 
 
