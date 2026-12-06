@@ -236,6 +236,192 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
 
     /* =========================================
+       CREATE SPECIES DETAILS MODAL
+    ========================================= */
+
+    function createModal() {
+
+        const modal = document.createElement('div');
+        modal.className = 'wv-modal';
+        modal.id = 'wvSpeciesModal';
+        modal.setAttribute('aria-hidden', 'true');
+
+        modal.innerHTML = `
+            <div class="wv-modal-overlay"></div>
+
+            <div class="wv-modal-content"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="wvModalTitle">
+
+                <button class="wv-modal-close"
+                        type="button"
+                        aria-label="Close details">
+                    &times;
+                </button>
+
+                <div class="wv-modal-image-wrap">
+                    <img class="wv-modal-image"
+                         alt="Species photograph">
+                </div>
+
+                <div class="wv-modal-body">
+
+                    <span class="wv-modal-status"></span>
+
+                    <h2 class="wv-modal-title"
+                        id="wvModalTitle"></h2>
+
+                    <p class="wv-modal-scientific"></p>
+
+                    <div class="wv-modal-section">
+                        <h3>Description</h3>
+                        <p data-field="description"></p>
+                    </div>
+
+                    <div class="wv-modal-section">
+                        <h3>Habitat</h3>
+                        <p data-field="habitat"></p>
+                    </div>
+
+                    <div class="wv-modal-section">
+                        <h3>Threats</h3>
+                        <p data-field="threats"></p>
+                    </div>
+
+                    <div class="wv-modal-section">
+                        <h3>Ecological Importance</h3>
+                        <p data-field="importance"></p>
+                    </div>
+
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        return {
+            element: modal,
+            overlay: modal.querySelector('.wv-modal-overlay'),
+            content: modal.querySelector('.wv-modal-content'),
+            close: modal.querySelector('.wv-modal-close'),
+            image: modal.querySelector('.wv-modal-image'),
+            status: modal.querySelector('.wv-modal-status'),
+            title: modal.querySelector('.wv-modal-title'),
+            scientific: modal.querySelector('.wv-modal-scientific'),
+            description: modal.querySelector('[data-field="description"]'),
+            habitat: modal.querySelector('[data-field="habitat"]'),
+            threats: modal.querySelector('[data-field="threats"]'),
+            importance: modal.querySelector('[data-field="importance"]')
+        };
+    }
+
+    const modal = createModal();
+
+    let previousFocus = null;
+
+    function openSpeciesModal(species, type) {
+
+        previousFocus = document.activeElement;
+
+        modal.title.textContent = species.name || 'Species Details';
+        modal.scientific.textContent = species.scientific || '';
+
+        modal.status.textContent =
+            type === 'animal'
+                ? species.status || 'WILDLIFE'
+                : species.type || 'NATIVE PLANT';
+
+        modal.description.textContent =
+            species.description || 'Information coming soon.';
+
+        modal.habitat.textContent =
+            species.habitat || 'Information coming soon.';
+
+        modal.threats.textContent =
+            type === 'animal'
+                ? species.threats || 'Information coming soon.'
+                : species.threats || 'Specific threats are not yet documented in this database.';
+
+        modal.importance.textContent =
+            type === 'animal'
+                ? species.importance || 'Information coming soon.'
+                : species.importance || 'Native plants contribute to biodiversity and support healthy ecosystems.';
+
+        modal.image.onerror = function () {
+            this.style.display = 'none';
+        };
+
+        modal.image.onload = function () {
+            this.style.display = 'block';
+        };
+
+        modal.image.alt = 'Photograph of ' + species.name;
+        modal.image.src = species.image || '';
+
+        if (!species.image) {
+            modal.image.style.display = 'none';
+        }
+
+        modal.element.classList.add('is-open');
+        modal.element.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+
+        modal.close.focus();
+    }
+
+    function closeSpeciesModal() {
+
+        modal.element.classList.remove('is-open');
+        modal.element.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+            previousFocus.focus();
+        }
+
+    }
+
+    modal.close.addEventListener('click', closeSpeciesModal);
+
+    modal.overlay.addEventListener('click', closeSpeciesModal);
+
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape' &&
+            modal.element.classList.contains('is-open')) {
+
+            closeSpeciesModal();
+
+        }
+
+        if (event.key === 'Tab' &&
+            modal.element.classList.contains('is-open')) {
+
+            const focusable = modal.content.querySelectorAll(
+                'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+
+        }
+
+    });
+
+    /* =========================================
        MAP INITIALIZATION
     ========================================= */
 
@@ -267,6 +453,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterButtons = Array.from(
         document.querySelectorAll('.wv-filter-btn')
     );
+
+    if (!nameEl || !descEl || !listEl || !searchEl) {
+        console.error('WildVisayas map panel elements are missing.');
+        return;
+    }
 
     let activeFilter = 'all';
     let selectedId = null;
@@ -363,16 +554,19 @@ document.addEventListener('DOMContentLoaded', function () {
        DISPLAY SPECIES CARD
     ========================================= */
 
-    function createSpeciesCard(emoji, name, subtitle, details) {
+    function createSpeciesCard(emoji, name, subtitle, species, type) {
 
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'wv-species-item';
+        card.setAttribute('aria-label', 'View details for ' + name);
 
         const icon = document.createElement('span');
         icon.className = 'wv-species-emoji';
         icon.textContent = emoji;
 
-        const copy = document.createElement('div');
+        const copy = document.createElement('span');
+        copy.className = 'wv-species-copy';
 
         const title = document.createElement('strong');
         title.textContent = name;
@@ -380,20 +574,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const note = document.createElement('small');
         note.textContent = subtitle;
 
-        copy.append(title, note);
+        const action = document.createElement('span');
+        action.className = 'wv-species-action';
+        action.textContent = 'View details →';
 
-        if (details) {
-
-            const extra = document.createElement('small');
-            extra.textContent = details;
-            extra.style.display = 'block';
-            extra.style.marginTop = '.35rem';
-
-            copy.appendChild(extra);
-
-        }
-
+        copy.append(title, note, action);
         card.append(icon, copy);
+
+        card.addEventListener('click', function () {
+            openSpeciesModal(species, type);
+        });
 
         return card;
 
@@ -418,12 +608,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (areaAnimals.length) {
 
             const heading = document.createElement('strong');
+            heading.className = 'wv-list-heading';
             heading.textContent = 'WILDLIFE';
-            heading.style.display = 'block';
-            heading.style.margin = '0 0 .5rem';
-            heading.style.color = '#54734f';
-            heading.style.fontSize = '.7rem';
-            heading.style.letterSpacing = '.12em';
 
             listEl.appendChild(heading);
 
@@ -433,7 +619,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     '🦋',
                     animal.name,
                     animal.scientific + ' • ' + animal.status,
-                    animal.description
+                    animal,
+                    'animal'
                 );
 
                 listEl.appendChild(card);
@@ -445,12 +632,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (areaPlants.length) {
 
             const heading = document.createElement('strong');
+            heading.className = 'wv-list-heading';
             heading.textContent = 'NATIVE PLANTS';
-            heading.style.display = 'block';
-            heading.style.margin = '1rem 0 .5rem';
-            heading.style.color = '#54734f';
-            heading.style.fontSize = '.7rem';
-            heading.style.letterSpacing = '.12em';
 
             listEl.appendChild(heading);
 
@@ -460,7 +643,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     '🌱',
                     plant.name,
                     plant.scientific + ' • ' + plant.type,
-                    plant.description
+                    plant,
+                    'plant'
                 );
 
                 listEl.appendChild(card);
@@ -651,3 +835,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+
