@@ -278,130 +278,296 @@
 
         </section>
 
-        <!-- =====================================
-             INTERACTIVE BIODIVERSITY MAP
-        ====================================== -->
-        <section class="wv-map-section" id="biodiversity-map" aria-labelledby="wv-map-title">
-            <div class="wv-map-heading">
-                <span class="eyebrow">VISAYAS BIODIVERSITY MAP</span>
-                <h2 id="wv-map-title">Explore Key Conservation Areas</h2>
-                <p>
-                    Click a pin on the Visayas map or filter by island, habitat,
-                    or species to see general conservation information for each area.
-                </p>
+        
+<!-- =====================================
+     INTERACTIVE BIODIVERSITY MAP
+====================================== -->
+
+<section
+    class="wv-map-section"
+    id="biodiversity-map"
+    aria-labelledby="wv-map-title">
+
+    <!-- MAP HEADING -->
+    <div class="wv-map-heading">
+
+        <span class="eyebrow">VISAYAS BIODIVERSITY MAP</span>
+
+        <h2 id="wv-map-title">
+            Explore Key Conservation Areas
+        </h2>
+
+        <p>
+            Click a pin on the Visayas map or filter by island, habitat,
+            or species to see general conservation information for each area.
+        </p>
+
+    </div>
+
+
+    <!-- MAP HIGHLIGHTS -->
+    <div class="wv-map-highlights" aria-label="Map highlights">
+
+        <div class="wv-map-highlight">
+            <div class="wv-map-highlight-icon" aria-hidden="true">🗺️</div>
+            <div>
+                <strong>Explore 7 areas</strong>
+                <span>Across the Visayan islands</span>
+            </div>
+        </div>
+
+        <div class="wv-map-highlight">
+            <div class="wv-map-highlight-icon" aria-hidden="true">🌳</div>
+            <div>
+                <strong>Forest &amp; coast</strong>
+                <span>Habitats worth protecting</span>
+            </div>
+        </div>
+
+        <div class="wv-map-highlight">
+            <div class="wv-map-highlight-icon" aria-hidden="true">🦜</div>
+            <div>
+                <strong>Local biodiversity</strong>
+                <span>Learn about native species</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="wv-map-tools">
+
+        <div class="wv-map-search">
+
+            <label for="wvMapSearchInput" class="wv-sr-only">
+                Search island, habitat, or species
+            </label>
+
+            <input
+                type="search"
+                id="wvMapSearchInput"
+                placeholder="Search island, habitat, or species..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div
+            class="wv-map-filters"
+            role="group"
+            aria-label="Filter conservation areas">
+
+            <button
+                type="button"
+                class="wv-filter-btn is-active"
+                data-filter="all">
+                All Areas
+            </button>
+
+            <button
+                type="button"
+                class="wv-filter-btn"
+                data-filter="wildlife">
+                Wildlife
+            </button>
+
+            <button
+                type="button"
+                class="wv-filter-btn"
+                data-filter="plants">
+                Flora
+            </button>
+
+            <button
+                type="button"
+                class="wv-filter-btn"
+                data-filter="forest">
+                Forest &amp; Mountain
+            </button>
+
+            <button
+                type="button"
+                class="wv-filter-btn"
+                data-filter="coastal">
+                Coastal &amp; Marine
+            </button>
+
+            <button
+                type="button"
+                class="wv-filter-btn"
+                data-filter="endemic">
+                Endemic Focus
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAP AND INFORMATION PANEL -->
+    <div class="wv-map-layout">
+
+        <!-- LEAFLET MAP -->
+        <div class="wv-map-frame">
+
+            <div
+                id="wildvisayasMap"
+                role="region"
+                aria-label="Interactive map of Visayas conservation areas">
             </div>
 
-            <div class="wv-map-highlights" aria-label="Map highlights">
-                <div class="wv-map-highlight"><div class="wv-map-highlight-icon" aria-hidden="true">🗺️</div><div><strong>Explore 7 areas</strong><span>Across the Visayan islands</span></div></div>
-                <div class="wv-map-highlight"><div class="wv-map-highlight-icon" aria-hidden="true">🌳</div><div><strong>Forest &amp; coast</strong><span>Habitats worth protecting</span></div></div>
-                <div class="wv-map-highlight"><div class="wv-map-highlight-icon" aria-hidden="true">🦜</div><div><strong>Local biodiversity</strong><span>Learn about native species</span></div></div>
+            <p class="wv-map-note">
+                Map tiles © OpenStreetMap contributors. Pins indicate
+                general Visayas conservation regions for educational
+                overview, not exact sensitive species locations.
+            </p>
+
+        </div>
+
+
+        <!-- SELECTED AREA INFORMATION -->
+        <aside
+            class="wv-map-panel"
+            id="wvMapInfoPanel"
+            aria-live="polite">
+
+            <span class="eyebrow">SELECTED AREA</span>
+
+            <h3 id="wvAreaName">
+                Select a map pin
+            </h3>
+
+            <p id="wvAreaDescription">
+                Click any marker on the map or type in the search bar
+                to view general wildlife and habitat notes for the Visayas.
+            </p>
+
+            <!-- JAVASCRIPT GENERATES SPECIES CARDS HERE -->
+            <div
+                id="wvAreaSpeciesList"
+                class="wv-map-results">
             </div>
 
-            <div class="wv-map-tools">
-                <div class="wv-map-search">
-                    <label for="wvMapSearchInput" class="wv-sr-only">
-                        Search island, habitat, or species
-                    </label>
-                    <input
-                        type="search"
-                        id="wvMapSearchInput"
-                        placeholder="Search island, habitat, or species (e.g., Panay, Negros, Bohol, Hornbill)..."
-                        autocomplete="off"
-                    >
-                </div>
+            <p class="wv-map-source-note">
+                <strong>Educational note:</strong>
+                General species and habitat summaries are compiled
+                for awareness and may not reflect real-time survey
+                counts or exact boundaries.
+            </p>
 
-                <div class="wv-map-filters" role="group" aria-label="Filter conservation areas">
-                    <button type="button" class="wv-filter-btn is-active" data-filter="all">All Areas</button>
-                    <button type="button" class="wv-filter-btn" data-filter="forest">Forest &amp; Mountain</button>
-                    <button type="button" class="wv-filter-btn" data-filter="coastal">Coastal &amp; Marine</button>
-                    <button type="button" class="wv-filter-btn" data-filter="endemic">Endemic Focus</button>
-                </div>
-            </div>
+        </aside>
 
-            <div class="wv-map-layout">
-                <div class="wv-map-frame">
-                    <div id="wildvisayasMap" role="region" aria-label="Interactive map of Visayas conservation areas"></div>
-                    <p class="wv-map-note">
-                        Map tiles © OpenStreetMap contributors. Pins indicate general
-                        Visayas conservation regions for educational overview, not exact
-                        sensitive species locations.
-                    </p>
-                </div>
+    </div>
 
-                <aside class="wv-map-panel" id="wvMapInfoPanel" aria-live="polite">
-                    <span class="eyebrow">SELECTED AREA</span>
-                    <h3 id="wvAreaName">Select a map pin</h3>
-                    <p id="wvAreaDescription">
-                        Click any marker on the map or type in the search bar to
-                        view general wildlife and habitat notes for the Visayas.
-                    </p>
+</section>
 
-                    <div id="wvAreaSpeciesList" class="wv-map-results"></div>
+<!-- =====================================
+     SPECIES DETAILS MODAL
+     CONTROLLED BY map.js
+====================================== -->
 
-                    <p class="wv-map-source-note">
-                        <strong>Educational note:</strong> General species and habitat
-                        summaries are compiled for awareness and may not reflect
-                        real-time survey counts or exact boundaries.
-                    </p>
-                </aside>
-            </div>
-        </section>
+<div
+    class="wv-modal"
+    id="wvSpeciesModal"
+    aria-hidden="true">
 
-<!-- SPECIES DETAILS MODAL -->
-<div class="wv-modal" id="wvSpeciesModal"
-     aria-hidden="true">
+    <!-- BACKGROUND OVERLAY -->
+    <div
+        class="wv-modal-overlay"
+        id="wvModalOverlay">
+    </div>
 
-    <div class="wv-modal-overlay" id="wvModalOverlay"></div>
 
-    <div class="wv-modal-content"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="wvModalTitle">
+    <!-- MODAL CONTENT -->
+    <div
+        class="wv-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wvModalTitle"
+        tabindex="-1">
 
-        <button class="wv-modal-close"
-                id="wvModalClose"
-                aria-label="Close details">
+        <!-- CLOSE BUTTON -->
+        <button
+            type="button"
+            class="wv-modal-close"
+            id="wvModalClose"
+            aria-label="Close details">
             &times;
         </button>
 
+
+        <!-- SPECIES IMAGE -->
         <div class="wv-modal-image-wrap">
-            <img id="wvModalImage"
-                 src=""
-                 alt="Species photograph">
+
+            <img
+                id="wvModalImage"
+                src=""
+                alt="Species photograph">
+
         </div>
 
+
+        <!-- SPECIES INFORMATION -->
         <div class="wv-modal-body">
 
-            <span class="wv-modal-status"
-                  id="wvModalStatus"></span>
+            <span
+                class="wv-modal-status"
+                id="wvModalStatus">
+            </span>
 
             <h2 id="wvModalTitle"></h2>
 
-            <p class="wv-modal-scientific"
-               id="wvModalScientific"></p>
+            <p
+                class="wv-modal-scientific"
+                id="wvModalScientific">
+            </p>
 
+
+            <!-- DESCRIPTION -->
             <div class="wv-modal-section">
+
                 <h3>Description</h3>
+
                 <p id="wvModalDescription"></p>
+
             </div>
 
+
+            <!-- HABITAT -->
             <div class="wv-modal-section">
+
                 <h3>Habitat</h3>
+
                 <p id="wvModalHabitat"></p>
+
             </div>
 
+
+            <!-- THREATS -->
             <div class="wv-modal-section">
+
                 <h3>Threats</h3>
+
                 <p id="wvModalThreats"></p>
+
             </div>
 
+
+            <!-- ECOLOGICAL IMPORTANCE -->
             <div class="wv-modal-section">
+
                 <h3>Ecological Importance</h3>
+
                 <p id="wvModalImportance"></p>
+
             </div>
 
         </div>
+
     </div>
+
 </div>
 
         <!-- =====================================
