@@ -175,7 +175,8 @@ const areas = [
             'Begonia',
             'Narra',
             'Philippine Dillenia',
-            'Philippine Ground Orchid'
+            'Philippine Ground Orchid',
+            'Banana Bush'
         ],
 
         description: "Panay Island contains important remaining forest habitats that support highly threatened Visayan wildlife and endemic plants, including the Panay Monitor Lizard, Rafflesia speciosa, and Begonia jurgenneae."
@@ -200,6 +201,7 @@ const areas = [
         plantNames: [
             'Rafflesia speciosa',
             'Philippine Ground Orchid'
+            'Banana Bush'
         ],
 
         description: "Negros Island contains important remaining mountain forests that support endangered endemic wildlife, including the Negros Bleeding-heart Dove, Visayan Spotted Deer, and Visayan Warty Pig."
@@ -219,6 +221,7 @@ const areas = [
         plantNames: [
             'Cebu Cinnamon',
             'Philippine Dillenia'
+            'Banana Bush'
         ],
 
         description: "Cebu's remaining forest and limestone habitats support distinctive native flora, including the endangered Cebu Cinnamon, an endemic tree found naturally on Cebu Island."
@@ -239,6 +242,7 @@ const areas = [
 
         plantNames: [
             'Philippine Ground Orchid'
+            'Banana Bush'
         ],
 
         description: "Bohol's forest landscapes support the Philippine Tarsier and native terrestrial orchids. Protecting natural vegetation helps maintain suitable habitats for its wildlife."
@@ -280,6 +284,7 @@ const areas = [
         plantNames: [
             'Philippine Dillenia',
             'Philippine Ground Orchid'
+            'Banana Bush'
         ],
 
         description: "Leyte's tropical forests and natural landscapes support the Philippine Tarsier and native flowering plants, including Katmon and terrestrial orchids."
@@ -298,6 +303,7 @@ const areas = [
 
         plantNames: [
             'Philippine Dillenia'
+            'Banana Bush'
         ],
 
         description: "Historical botanical collection records document Katmon on Guimaras Island. This record indicates a historical occurrence, not necessarily a confirmed surviving population today."
