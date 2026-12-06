@@ -1,126 +1,148 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    /* =========================================
+       CHECK MAP AND LEAFLET
+    ========================================= */
+
     const mapElement = document.getElementById('wildvisayasMap');
 
-    if (!mapElement || typeof L === 'undefined') return;
+    if (!mapElement) {
+        console.error('WildVisayas: Map container not found.');
+        return;
+    }
+
+    if (typeof L === 'undefined') {
+        console.error('WildVisayas: Leaflet is not loaded.');
+        return;
+    }
+
 
     /* =========================================
        ANIMAL DATABASE
     ========================================= */
 
     const animals = [
+
         {
             name: "Visayan Hornbill",
             scientific: "Penelopides panini",
             status: "ENDANGERED",
             image: "images/visayan-hornbill.jpeg",
-            description: "The Visayan Hornbill is a rare forest bird native to Panay and Negros. Known for its distinctive bill and colorful appearance, this bird plays an essential role in maintaining healthy forests.",
+            description: "The Visayan Hornbill is a rare forest bird native to the Visayas, particularly Panay and Negros. Known for its distinctive bill and colorful appearance, this bird plays an essential role in maintaining healthy forests.",
             habitat: "Tropical forests of Panay and Negros, particularly areas with mature trees.",
             threats: "Deforestation, habitat fragmentation, and hunting threaten its survival.",
             importance: "The Visayan Hornbill disperses seeds from the fruits it eats, helping forests regenerate and supporting biodiversity."
         },
+
         {
             name: "Visayan Spotted Deer",
             scientific: "Rusa alfredi",
             status: "ENDANGERED",
             image: "images/visayan-deer.jpeg",
-            description: "The Visayan Spotted Deer is one of the rarest deer species in the world. Recognized by its beautiful spotted coat, it is native to the islands of Panay and Negros.",
+            description: "The Visayan Spotted Deer is one of the rarest deer species in the world. Recognized by its spotted coat, it is native to the islands of Panay and Negros.",
             habitat: "Remaining tropical forest habitats of Panay and Negros.",
             threats: "Illegal hunting, deforestation, and habitat fragmentation have severely reduced its population.",
             importance: "As a native herbivore, the Visayan Spotted Deer contributes to ecological balance and vegetation dynamics in its forest habitat."
         },
+
         {
             name: "Visayan Warty Pig",
             scientific: "Sus cebifrons",
             status: "CRITICALLY ENDANGERED",
             image: "images/warty-pig.jpeg",
-            description: "The Visayan Warty Pig is a rare wild pig found in the Philippines. It is recognized for its distinctive facial features and the long mane developed by adult males.",
+            description: "The Visayan Warty Pig is a rare wild pig endemic to the Philippines. It is recognized for its distinctive facial features and the long mane developed by adult males.",
             habitat: "Remaining forests and forest-edge habitats on Panay and Negros.",
             threats: "Habitat destruction, hunting, and hybridization with domestic pigs threaten its survival.",
             importance: "Its natural foraging behavior helps disturb and mix forest soil, influencing nutrient cycling and plant regeneration."
         },
+
         {
             name: "Dulungan (Rufous-headed Hornbill)",
             scientific: "Rhabdotorrhinus waldeni",
             status: "CRITICALLY ENDANGERED",
             image: "images/dulungan.jpeg",
-            description: "The Dulungan, also known as the Rufous-headed Hornbill, is one of the most remarkable birds in the Visayas. Its striking reddish head and large curved bill make it easily recognizable. It is a symbol of wildlife conservation in Panay.",
-            habitat: "Remaining tropical forests of Panay and Negros, especially forests with large nesting trees.",
+            description: "The Dulungan, also known as the Rufous-headed Hornbill, is a remarkable bird endemic to the West Visayan region. It is an important symbol of wildlife conservation in Panay.",
+            habitat: "Remaining tropical forests of Panay, especially forests with large nesting trees.",
             threats: "Deforestation, habitat fragmentation, and hunting have contributed to its population decline.",
             importance: "The Dulungan is an important seed disperser. By spreading seeds throughout the forest, it supports forest regeneration and biodiversity."
         },
+
         {
             name: "Negros Bleeding-heart Dove",
             scientific: "Gallicolumba keayi",
             status: "CRITICALLY ENDANGERED",
             image: "images/bleeding-heart.jpeg",
-            description: "The Negros Bleeding-heart Dove is a rare ground-dwelling bird native to the Visayas. It is recognized by the vivid red patch on its chest, which resembles a bleeding heart.",
-            habitat: "Remaining lowland tropical forests of Negros and Panay, particularly areas with dense forest vegetation.",
+            description: "The Negros Bleeding-heart Dove is a rare ground-dwelling bird endemic to Negros. It is recognized by the vivid red patch on its chest, which resembles a bleeding heart.",
+            habitat: "Remaining lowland tropical forests of Negros.",
             threats: "Habitat loss, forest fragmentation, and hunting threaten this rare bird.",
-            importance: "The Negros Bleeding-heart Dove contributes to the forest ecosystem through its feeding behavior and potential role in seed dispersal."
+            importance: "The Negros Bleeding-heart Dove contributes to its forest ecosystem through its feeding behavior."
         },
+
         {
             name: "Panay Monitor Lizard / Mabitang",
             scientific: "Varanus mabitang",
             status: "ENDANGERED",
             image: "images/monitor-lizard.jpeg",
             description: "The Panay Monitor Lizard, or Mabitang, is a rare, largely fruit-eating, tree-dwelling monitor lizard endemic to Panay's forests. Unlike many monitor lizards that are strictly carnivorous, Varanus mabitang feeds heavily on forest fruits.",
-            habitat: "Tropical forests of Panay Island, particularly arboreal and forest habitats where native fruiting trees occur.",
+            habitat: "Tropical forests of Panay Island, particularly arboreal habitats where native fruiting trees occur.",
             threats: "Habitat loss, forest fragmentation, and hunting threaten its limited population.",
             importance: "As a fruit-eating arboreal species, it helps disperse seeds from forest fruits and supports ecological balance in Panay's forests."
         },
+
         {
             name: "Philippine Tarsier",
             scientific: "Carlito syrichta",
             status: "NEAR THREATENED",
             image: "images/ph-tarsiers.jpeg",
-            description: "The Philippine Tarsier is a small primate found in parts of the Visayas such as Bohol, Samar, and Leyte, as well as Mindanao. While famous in eco-tourism, it is highly sensitive to environmental changes.",
-            habitat: "Dense secondary growth, bamboo thickets, bushes, and forest edges in parts of the Visayas (including Bohol, Samar, and Leyte) and Mindanao.",
+            description: "The Philippine Tarsier is a small primate found in parts of the Visayas, including Bohol, Samar, and Leyte, as well as Mindanao.",
+            habitat: "Dense secondary growth, bamboo thickets, bushes, and forest edges in parts of the Visayas and Mindanao.",
             threats: "Habitat fragmentation, human disturbance, and improper captivity threaten wild populations.",
             importance: "As an insectivorous primate, it helps keep insect populations in check within local forest and shrubland ecosystems."
         },
-        
-        
+
         {
             name: "Irrawaddy Dolphin",
             scientific: "Orcaella brevirostris",
             status: "ENDANGERED",
             type: "Marine mammal",
-            habitat: "Shallow coastal waters and estuaries of the Iloilo–Guimaras Strait",
-            description: "A rare coastal dolphin recognized by its rounded forehead and lack of a distinct beak. The small population in the Iloilo–Guimaras Strait faces serious conservation challenges, including fishing interactions and habitat disturbance.",
+            habitat: "Shallow coastal waters and estuaries of the Iloilo–Guimaras Strait.",
+            description: "A rare coastal dolphin recognized by its rounded forehead and lack of a distinct beak. The small population in the Iloilo–Guimaras Strait faces serious conservation challenges.",
             threats: "Fishing interactions, accidental entanglement, vessel activity, and habitat disturbance.",
             importance: "As a marine predator, it contributes to the ecological balance of coastal waters.",
             image: "images/irrawaddy-dolphin.jpeg"
         },
-{
-    name: "Hawksbill Sea Turtle",
-    scientific: "Eretmochelys imbricata",
-    status: "CRITICALLY ENDANGERED",
-    type: "Marine reptile",
-    habitat: "Coral reefs, shallow coastal waters, and nesting beaches around Guimaras",
-    description: "A critically endangered marine turtle recognized by its pointed, bird-like beak and patterned shell. Documented nesting records in Lawi, Guimaras highlight the importance of protecting coastal nesting habitats.",
-    threats: "Illegal collection, accidental capture in fishing gear, marine pollution, and destruction of nesting habitats.",
-    importance: "It helps maintain healthy coral reef ecosystems by feeding on certain reef organisms, including sponges.",
-    image: "images/hawksbill-turtle.jpeg"
-}
-    
+
+        {
+            name: "Hawksbill Sea Turtle",
+            scientific: "Eretmochelys imbricata",
+            status: "CRITICALLY ENDANGERED",
+            type: "Marine reptile",
+            habitat: "Coral reefs, shallow coastal waters, and nesting beaches around Guimaras.",
+            description: "A critically endangered marine turtle recognized by its pointed, bird-like beak and patterned shell. Nesting records in Guimaras highlight the importance of protecting coastal nesting habitats.",
+            threats: "Illegal collection, accidental capture in fishing gear, marine pollution, and destruction of nesting habitats.",
+            importance: "It helps maintain healthy coral reef ecosystems by feeding on certain reef organisms, including sponges.",
+            image: "images/hawksbill-turtle.jpeg"
+        }
 
     ];
+
 
     /* =========================================
        PLANT DATABASE
     ========================================= */
 
     const plants = [
+
         {
             name: "Rafflesia speciosa",
             scientific: "Rafflesia speciosa",
             type: "Flowering parasitic plant",
             habitat: "Tropical forests of Panay",
-            description: "A remarkable parasitic plant known for its enormous flower.",
+            description: "A remarkable parasitic plant endemic to Panay, known for its enormous flower.",
             image: "./images/rafflesia.jpg"
         },
+
         {
             name: "Cebu Cinnamon",
             scientific: "Cinnamomum cebuense",
@@ -129,14 +151,16 @@ document.addEventListener('DOMContentLoaded', function () {
             description: "A native Philippine tree associated with the forests of Cebu.",
             image: "./images/cebu-cinnamon.jpg"
         },
+
         {
             name: "Begonia",
             scientific: "Begonia jurgenneae",
             type: "Flowering plant",
             habitat: "Iloilo and Capiz",
-            description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell shape seed capsules.",
+            description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell-shaped seed capsules.",
             image: "./images/begonia.jpeg"
         },
+
         {
             name: "Narra",
             scientific: "Pterocarpus indicus",
@@ -145,37 +169,40 @@ document.addEventListener('DOMContentLoaded', function () {
             description: "A valuable native tree known for its beautiful wood and ecological importance.",
             image: "./images/narra.jpg"
         },
-        
+
         {
             name: "Banana Bush",
             scientific: "Tabernaemontana pandacaqui",
             type: "Native flowering shrub",
-            habitat: "Forest margins, thickets, limestone areas, and open habitats across the Philippines, including documented localities throughout the Visayas",
-            description: "A widespread Philippine-native shrub with glossy green leaves, milky sap, and distinctive paired fruits. Also known as Pandakaki, it occurs across many Philippine islands.",
+            habitat: "Forest margins, thickets, limestone areas, and open habitats across the Philippines.",
+            description: "A Philippine-native shrub with glossy green leaves, milky sap, and distinctive paired fruits. Also known as Pandakaki.",
             image: "./images/banana-bush.jpeg"
         },
+
         {
             name: "Katmon",
             scientific: "Dillenia philippinensis",
             type: "Evergreen flowering tree",
-            habitat: "Lowland and medium-elevation forests in the Philippines, with documented Visayan records from Panay, Cebu, Guimaras, Leyte, and Samar",
+            habitat: "Lowland and medium-elevation forests in the Philippines.",
             description: "A Philippine-endemic tree recognized by its large glossy leaves and attractive white flowers with prominent yellow stamens. Its sour, fleshy fruits are traditionally used in Filipino food preparations.",
             image: "./images/katmon.jpeg"
         },
+
         {
             name: "Philippine Ground Orchid",
             scientific: "Spathoglottis plicata",
             type: "Terrestrial flowering orchid",
-            habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
-            description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
+            habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines.",
+            description: "A terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. It grows directly in the soil.",
             image: "./images/ground-orchid.jpeg"
         },
+
         {
             name: "Wallis Giant Orchid",
             scientific: "Grammatophyllum wallisii",
             type: "Critically endangered epiphytic orchid",
-            habitat: "Humid lowland forests of Samar and Leyte, growing on large trees",
-            description: "A spectacular Philippine-native orchid known for its enormous clusters of yellow flowers marked with brown spots and its long, cane-like pseudobulbs. It is listed as Critically Endangered under the Philippine national threatened-species list.",
+            habitat: "Humid lowland forests, including reported localities in Samar and Leyte.",
+            description: "A spectacular Philippine-native orchid known for its large clusters of yellow flowers marked with brown spots and its long, cane-like pseudobulbs.",
             image: "./images/wallis-giant-orchid.jpeg"
         },
 
@@ -183,182 +210,181 @@ document.addEventListener('DOMContentLoaded', function () {
             name: "Gapas-gapas",
             scientific: "Camptostemon philippinensis",
             type: "Endangered mangrove tree",
-            habitat: "Mangrove forests and tidal wetlands, including documented localities in Tacloban City, Leyte",
-            description: "A rare Philippine-native mangrove tree that grows in coastal wetlands and tidal channels. It is classified as Endangered under DENR Administrative Order No. 2017-11. Protecting its mangrove habitat is important for coastal biodiversity.",
+            habitat: "Mangrove forests and tidal wetlands, including reported localities in Leyte.",
+            description: "A rare Philippine-native mangrove tree that grows in coastal wetlands and tidal channels. Protecting its mangrove habitat is important for coastal biodiversity.",
             image: "./images/gapas-gapas.jpeg"
         }
+
     ];
 
 
-/* =========================================
-   ISLAND / REGION DATABASE
-   VERIFIED SPECIES DISTRIBUTION
-========================================= */
+    /* =========================================
+       ISLAND / REGION DATABASE
+    ========================================= */
 
-const areas = [
-    {
-        id: 'panay',
-        name: 'Panay Island',
-        lat: 11.12,
-        lng: 122.48,
-        icon: '🦌',
-        habitat: 'Forest & mountain',
-        category: ['forest', 'endemic'],
+    const areas = [
 
-        animalNames: [
-            'Visayan Hornbill',
-            'Visayan Spotted Deer',
-            'Visayan Warty Pig',
-            'Dulungan (Rufous-headed Hornbill)',
-            'Panay Monitor Lizard / Mabitang'
-        ],
+        {
+            id: 'panay',
+            name: 'Panay Island',
+            lat: 11.12,
+            lng: 122.48,
+            icon: '🦌',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
 
-        plantNames: [
-            'Rafflesia speciosa',
-            'Begonia',
-            'Narra',
-            'Philippine Dillenia',
-            'Philippine Ground Orchid',
-            'Banana Bush'
-        ],
+            animalNames: [
+                'Visayan Hornbill',
+                'Visayan Spotted Deer',
+                'Visayan Warty Pig',
+                'Dulungan (Rufous-headed Hornbill)',
+                'Panay Monitor Lizard / Mabitang'
+            ],
 
-        description: "Panay Island contains important remaining forest habitats that support highly threatened Visayan wildlife and endemic plants, including the Panay Monitor Lizard, Rafflesia speciosa, and Begonia jurgenneae."
-    },
+            plantNames: [
+                'Rafflesia speciosa',
+                'Begonia',
+                'Narra',
+                'Katmon',
+                'Philippine Ground Orchid',
+                'Banana Bush'
+            ],
 
-    {
-        id: 'negros',
-        name: 'Negros Island',
-        lat: 10.45,
-        lng: 123.05,
-        icon: '🕊️',
-        habitat: 'Forest & mountain',
-        category: ['forest', 'endemic'],
+            description: "Panay Island contains important remaining forest habitats that support threatened Visayan wildlife and endemic plants, including the Panay Monitor Lizard, Rafflesia speciosa, and Begonia jurgenneae."
+        },
 
-        animalNames: [
-            'Visayan Hornbill',
-            'Visayan Spotted Deer',
-            'Visayan Warty Pig',
-            'Negros Bleeding-heart Dove'
-        ],
+        {
+            id: 'negros',
+            name: 'Negros Island',
+            lat: 10.45,
+            lng: 123.05,
+            icon: '🕊️',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
 
-        plantNames: [
-            'Rafflesia speciosa',
-            'Philippine Ground Orchid'
-            'Banana Bush'
-        ],
+            animalNames: [
+                'Visayan Hornbill',
+                'Visayan Spotted Deer',
+                'Visayan Warty Pig',
+                'Negros Bleeding-heart Dove'
+            ],
 
-        description: "Negros Island contains important remaining mountain forests that support endangered endemic wildlife, including the Negros Bleeding-heart Dove, Visayan Spotted Deer, and Visayan Warty Pig."
-    },
+            plantNames: [
+                'Philippine Ground Orchid',
+                'Banana Bush'
+            ],
 
-    {
-        id: 'cebu',
-        name: 'Cebu Island',
-        lat: 10.38,
-        lng: 123.78,
-        icon: '🌿',
-        habitat: 'Forest & mountain',
-        category: ['forest', 'endemic'],
+            description: "Negros Island contains important remaining forests that support threatened wildlife, including the Negros Bleeding-heart Dove, Visayan Spotted Deer, and Visayan Warty Pig."
+        },
 
-        animalNames: [],
+        {
+            id: 'cebu',
+            name: 'Cebu Island',
+            lat: 10.38,
+            lng: 123.78,
+            icon: '🌿',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
 
-        plantNames: [
-            'Cebu Cinnamon',
-            'Philippine Dillenia'
-            'Banana Bush'
-        ],
+            animalNames: [],
 
-        description: "Cebu's remaining forest and limestone habitats support distinctive native flora, including the endangered Cebu Cinnamon, an endemic tree found naturally on Cebu Island."
-    },
+            plantNames: [
+                'Cebu Cinnamon',
+                'Katmon',
+                'Banana Bush'
+            ],
 
-    {
-        id: 'bohol',
-        name: 'Bohol Island',
-        lat: 9.88,
-        lng: 124.18,
-        icon: '🐒',
-        habitat: 'Forest & mountain',
-        category: ['forest'],
+            description: "Cebu's remaining forest and limestone habitats support distinctive native flora, including Cebu Cinnamon, a tree endemic to Cebu Island."
+        },
 
-        animalNames: [
-            'Philippine Tarsier'
-        ],
+        {
+            id: 'bohol',
+            name: 'Bohol Island',
+            lat: 9.88,
+            lng: 124.18,
+            icon: '🐒',
+            habitat: 'Forest & mountain',
+            category: ['forest'],
 
-        plantNames: [
-            'Philippine Ground Orchid'
-            'Banana Bush'
-        ],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
 
-        description: "Bohol's forest landscapes support the Philippine Tarsier and native terrestrial orchids. Protecting natural vegetation helps maintain suitable habitats for its wildlife."
-    },
+            plantNames: [
+                'Philippine Ground Orchid',
+                'Banana Bush'
+            ],
 
-    {
-        id: 'samar',
-        name: 'Samar Island',
-        lat: 11.55,
-        lng: 125.05,
-        icon: '🌳',
-        habitat: 'Forest & mountain',
-        category: ['forest'],
+            description: "Bohol's forest landscapes support the Philippine Tarsier and native terrestrial orchids. Protecting natural vegetation helps maintain suitable habitats for wildlife."
+        },
 
-        animalNames: [
-            'Philippine Tarsier'
-        ],
+        {
+            id: 'samar',
+            name: 'Samar Island',
+            lat: 11.55,
+            lng: 125.05,
+            icon: '🌳',
+            habitat: 'Forest & mountain',
+            category: ['forest'],
 
-        plantNames: [
-            'Philippine Ground Orchid',
-            'Wallis Giant Orchid'
-        ],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
 
-        description: "Samar's extensive forest landscapes and limestone habitats provide important environments for native wildlife, including the Philippine Tarsier, and native ground orchids."
-    },
+            plantNames: [
+                'Philippine Ground Orchid',
+                'Wallis Giant Orchid'
+            ],
 
-    {
-        id: 'leyte',
-        name: 'Leyte Island',
-        lat: 10.82,
-        lng: 124.85,
-        icon: '🦋',
-        habitat: 'Forest & coastal',
-        category: ['forest', 'coastal'],
+            description: "Samar's extensive forest landscapes and limestone habitats provide important environments for native wildlife and forest plants."
+        },
 
-        animalNames: [
-            'Philippine Tarsier'
-        ],
+        {
+            id: 'leyte',
+            name: 'Leyte Island',
+            lat: 10.82,
+            lng: 124.85,
+            icon: '🦋',
+            habitat: 'Forest & coastal',
+            category: ['forest', 'coastal'],
 
-        plantNames: [
-            'Philippine Dillenia',
-            'Philippine Ground Orchid'
-            'Banana Bush'
-            'Wallis Giant Orchid',
-            'Gapas-gapas'
-        ],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
 
-        description: "Leyte's tropical forests and natural landscapes support the Philippine Tarsier and native flowering plants, including Katmon and terrestrial orchids."
-    },
+            plantNames: [
+                'Katmon',
+                'Philippine Ground Orchid',
+                'Banana Bush',
+                'Wallis Giant Orchid',
+                'Gapas-gapas'
+            ],
 
-    
-    {
-        id: 'guimaras',
-        name: 'Guimaras Island',
-        lat: 10.58,
-        lng: 122.59,
-        icon: '🐬',
-        habitat: 'Marine & coastal',
-        category: ['coastal', 'marine', 'endemic'],
+            description: "Leyte's tropical forests and coastal landscapes support native wildlife and plants, including the Philippine Tarsier, Katmon, and Gapas-gapas."
+        },
 
-        animalNames: [
-            'Irrawaddy Dolphin',
-            'Hawksbill Sea Turtle'
-        ],
+        {
+            id: 'guimaras',
+            name: 'Guimaras Island',
+            lat: 10.58,
+            lng: 122.59,
+            icon: '🐬',
+            habitat: 'Marine & coastal',
+            category: ['coastal', 'marine'],
 
-        plantNames: [
-            'Philippine Dillenia'
-        ],
+            animalNames: [
+                'Irrawaddy Dolphin',
+                'Hawksbill Sea Turtle'
+            ],
 
-        description: "Guimaras Island supports important coastal and marine ecosystems. The Iloilo–Guimaras Strait provides habitat for the critically threatened local population of Irrawaddy Dolphins, while its coastal nesting beaches support Hawksbill Sea Turtles. Its mangroves, seagrass beds, and coral reefs are essential to maintaining marine biodiversity."
-    }
+            plantNames: [
+                'Katmon'
+            ],
 
-];
+            description: "Guimaras supports important coastal and marine ecosystems. The Iloilo–Guimaras Strait provides habitat for Irrawaddy Dolphins, while coastal nesting areas such as Lawi are important for Hawksbill Sea Turtles."
+        }
+
+    ];
 
 
     /* =========================================
@@ -368,8 +394,10 @@ const areas = [
     function createModal() {
 
         const modal = document.createElement('div');
+
         modal.className = 'wv-modal';
         modal.id = 'wvSpeciesModal';
+
         modal.setAttribute('aria-hidden', 'true');
 
         modal.innerHTML = `
@@ -440,17 +468,24 @@ const areas = [
             threats: modal.querySelector('[data-field="threats"]'),
             importance: modal.querySelector('[data-field="importance"]')
         };
+
     }
 
     const modal = createModal();
 
     let previousFocus = null;
 
+
+    /* =========================================
+       OPEN SPECIES MODAL
+    ========================================= */
+
     function openSpeciesModal(species, type) {
 
         previousFocus = document.activeElement;
 
         modal.title.textContent = species.name || 'Species Details';
+
         modal.scientific.textContent = species.scientific || '';
 
         modal.status.textContent =
@@ -465,14 +500,12 @@ const areas = [
             species.habitat || 'Information coming soon.';
 
         modal.threats.textContent =
-            type === 'animal'
-                ? species.threats || 'Information coming soon.'
-                : species.threats || 'Specific threats are not yet documented in this database.';
+            species.threats ||
+            'Specific threats are not yet documented in this database.';
 
         modal.importance.textContent =
-            type === 'animal'
-                ? species.importance || 'Information coming soon.'
-                : species.importance || 'Native plants contribute to biodiversity and support healthy ecosystems.';
+            species.importance ||
+            'Native species contribute to biodiversity and support healthy ecosystems.';
 
         modal.image.onerror = function () {
             this.style.display = 'none';
@@ -483,23 +516,32 @@ const areas = [
         };
 
         modal.image.alt = 'Photograph of ' + species.name;
-        modal.image.src = species.image || '';
 
-        if (!species.image) {
+        if (species.image) {
+            modal.image.src = species.image;
+        } else {
             modal.image.style.display = 'none';
         }
 
         modal.element.classList.add('is-open');
+
         modal.element.setAttribute('aria-hidden', 'false');
 
         document.body.style.overflow = 'hidden';
 
         modal.close.focus();
+
     }
+
+
+    /* =========================================
+       CLOSE SPECIES MODAL
+    ========================================= */
 
     function closeSpeciesModal() {
 
         modal.element.classList.remove('is-open');
+
         modal.element.setAttribute('aria-hidden', 'true');
 
         document.body.style.overflow = '';
@@ -514,17 +556,24 @@ const areas = [
 
     modal.overlay.addEventListener('click', closeSpeciesModal);
 
+
+    /* =========================================
+       KEYBOARD ACCESSIBILITY
+    ========================================= */
+
     document.addEventListener('keydown', function (event) {
 
-        if (event.key === 'Escape' &&
-            modal.element.classList.contains('is-open')) {
-
+        if (
+            event.key === 'Escape' &&
+            modal.element.classList.contains('is-open')
+        ) {
             closeSpeciesModal();
-
         }
 
-        if (event.key === 'Tab' &&
-            modal.element.classList.contains('is-open')) {
+        if (
+            event.key === 'Tab' &&
+            modal.element.classList.contains('is-open')
+        ) {
 
             const focusable = modal.content.querySelectorAll(
                 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -536,16 +585,24 @@ const areas = [
             const last = focusable[focusable.length - 1];
 
             if (event.shiftKey && document.activeElement === first) {
+
                 event.preventDefault();
                 last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
+
+            } else if (
+                !event.shiftKey &&
+                document.activeElement === last
+            ) {
+
                 event.preventDefault();
                 first.focus();
+
             }
 
         }
 
     });
+
 
     /* =========================================
        MAP INITIALIZATION
@@ -556,6 +613,11 @@ const areas = [
         zoomControl: true
     }).setView([10.72, 123.55], 7);
 
+
+    /* =========================================
+       OPENSTREETMAP TILE LAYER
+    ========================================= */
+
     L.tileLayer(
         'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
         {
@@ -564,84 +626,136 @@ const areas = [
         }
     ).addTo(map);
 
+
+    /* =========================================
+       MARKER LAYER
+    ========================================= */
+
     const markers = new Map();
+
     const markerLayer = L.featureGroup().addTo(map);
+
 
     /* =========================================
        HTML ELEMENT REFERENCES
     ========================================= */
 
     const nameEl = document.getElementById('wvAreaName');
+
     const descEl = document.getElementById('wvAreaDescription');
+
     const listEl = document.getElementById('wvAreaSpeciesList');
+
     const searchEl = document.getElementById('wvMapSearchInput');
 
     const filterButtons = Array.from(
         document.querySelectorAll('.wv-filter-btn')
     );
 
+
     if (!nameEl || !descEl || !listEl || !searchEl) {
-        console.error('WildVisayas map panel elements are missing.');
+
+        console.error(
+            'WildVisayas: One or more map panel elements are missing.'
+        );
+
         return;
+
     }
 
+
     let activeFilter = 'all';
+
     let selectedId = null;
 
+
     /* =========================================
-       HELPER FUNCTIONS
+       CREATE CUSTOM MAP ICON
     ========================================= */
 
     function makeIcon(emoji) {
 
         return L.divIcon({
+
             className: '',
-            html: '<div class="wv-leaflet-pin"><span>' + emoji + '</span></div>',
+
+            html:
+                '<div class="wv-leaflet-pin">' +
+                '<span>' + emoji + '</span>' +
+                '</div>',
+
             iconSize: [42, 48],
+
             iconAnchor: [21, 43],
+
             popupAnchor: [0, -40]
+
         });
 
     }
 
+
+    /* =========================================
+       GET ISLAND SPECIES
+    ========================================= */
+
     function getAreaAnimals(area) {
 
-        return animals.filter(animal =>
-            area.animalNames.includes(animal.name)
-        );
+        return animals.filter(function (animal) {
+
+            return area.animalNames.includes(animal.name);
+
+        });
 
     }
+
 
     function getAreaPlants(area) {
 
-        return plants.filter(plant =>
-            area.plantNames.includes(plant.name)
-        );
+        return plants.filter(function (plant) {
+
+            return area.plantNames.includes(plant.name);
+
+        });
 
     }
+
+
+    /* =========================================
+       SEARCH AND FILTER MATCHING
+    ========================================= */
 
     function matches(area, query) {
 
         const areaAnimals = getAreaAnimals(area);
+
         const areaPlants = getAreaPlants(area);
 
-        const animalText = areaAnimals.map(animal => [
-            animal.name,
-            animal.scientific,
-            animal.status,
-            animal.description,
-            animal.habitat,
-            animal.threats,
-            animal.importance
-        ].join(' '));
+        const animalText = areaAnimals.map(function (animal) {
 
-        const plantText = areaPlants.map(plant => [
-            plant.name,
-            plant.scientific,
-            plant.type,
-            plant.habitat,
-            plant.description
-        ].join(' '));
+            return [
+                animal.name,
+                animal.scientific,
+                animal.status,
+                animal.description,
+                animal.habitat,
+                animal.threats,
+                animal.importance
+            ].join(' ');
+
+        });
+
+        const plantText = areaPlants.map(function (plant) {
+
+            return [
+                plant.name,
+                plant.scientific,
+                plant.type,
+                plant.habitat,
+                plant.description
+            ].join(' ');
+
+        });
 
         const searchableText = [
             area.name,
@@ -656,64 +770,99 @@ const areas = [
 
         let filterMatch = true;
 
-        if (activeFilter === 'forest' || activeFilter === 'coastal') {
+        if (
+            activeFilter === 'forest' ||
+            activeFilter === 'coastal'
+        ) {
+
             filterMatch = area.category.includes(activeFilter);
+
         }
 
         if (activeFilter === 'endemic') {
+
             filterMatch = area.category.includes('endemic');
+
         }
 
         if (activeFilter === 'wildlife') {
+
             filterMatch = areaAnimals.length > 0;
+
         }
 
         if (activeFilter === 'plants') {
+
             filterMatch = areaPlants.length > 0;
+
         }
 
         return queryMatch && filterMatch;
 
     }
 
+
     /* =========================================
-       DISPLAY SPECIES CARD
+       CREATE SPECIES CARD
     ========================================= */
 
-    function createSpeciesCard(emoji, name, subtitle, species, type) {
+    function createSpeciesCard(
+        emoji,
+        name,
+        subtitle,
+        species,
+        type
+    ) {
 
         const card = document.createElement('button');
+
         card.type = 'button';
+
         card.className = 'wv-species-item';
-        card.setAttribute('aria-label', 'View details for ' + name);
+
+        card.setAttribute(
+            'aria-label',
+            'View details for ' + name
+        );
 
         const icon = document.createElement('span');
+
         icon.className = 'wv-species-emoji';
+
         icon.textContent = emoji;
 
         const copy = document.createElement('span');
+
         copy.className = 'wv-species-copy';
 
         const title = document.createElement('strong');
+
         title.textContent = name;
 
         const note = document.createElement('small');
+
         note.textContent = subtitle;
 
         const action = document.createElement('span');
+
         action.className = 'wv-species-action';
+
         action.textContent = 'View details →';
 
         copy.append(title, note, action);
+
         card.append(icon, copy);
 
         card.addEventListener('click', function () {
+
             openSpeciesModal(species, type);
+
         });
 
         return card;
 
     }
+
 
     /* =========================================
        SELECT ISLAND
@@ -724,17 +873,24 @@ const areas = [
         selectedId = area.id;
 
         nameEl.textContent = area.name;
+
         descEl.textContent = area.description;
 
         listEl.innerHTML = '';
 
         const areaAnimals = getAreaAnimals(area);
+
         const areaPlants = getAreaPlants(area);
+
+
+        /* WILDLIFE SECTION */
 
         if (areaAnimals.length) {
 
             const heading = document.createElement('strong');
+
             heading.className = 'wv-list-heading';
+
             heading.textContent = 'WILDLIFE';
 
             listEl.appendChild(heading);
@@ -755,10 +911,15 @@ const areas = [
 
         }
 
+
+        /* NATIVE PLANTS SECTION */
+
         if (areaPlants.length) {
 
             const heading = document.createElement('strong');
+
             heading.className = 'wv-list-heading';
+
             heading.textContent = 'NATIVE PLANTS';
 
             listEl.appendChild(heading);
@@ -779,37 +940,57 @@ const areas = [
 
         }
 
+
+        /* EMPTY STATE */
+
         if (!areaAnimals.length && !areaPlants.length) {
 
             const empty = document.createElement('div');
+
             empty.className = 'wv-map-empty';
-            empty.textContent = 'No species from the current database are assigned to this island yet.';
+
+            empty.textContent =
+                'No species from the current database are assigned to this island yet.';
 
             listEl.appendChild(empty);
 
         }
 
+
+        /* HABITAT TAG */
+
         const tag = document.createElement('span');
+
         tag.className = 'wv-map-tag';
+
         tag.textContent = area.habitat.toUpperCase();
 
         listEl.appendChild(tag);
+
+
+        /* ZOOM TO ISLAND */
 
         if (zoom) {
 
             map.flyTo(
                 [area.lat, area.lng],
                 8,
-                { duration: .65 }
+                { duration: 0.65 }
             );
 
         }
 
+
         const marker = markers.get(area.id);
 
-        if (marker) marker.openPopup();
+        if (marker) {
+
+            marker.openPopup();
+
+        }
 
     }
+
 
     /* =========================================
        RENDER MAP MARKERS
@@ -818,13 +999,17 @@ const areas = [
     function renderMarkers() {
 
         markerLayer.clearLayers();
+
         markers.clear();
 
         const query = searchEl.value.trim();
 
-        const visible = areas.filter(area =>
-            matches(area, query)
-        );
+        const visible = areas.filter(function (area) {
+
+            return matches(area, query);
+
+        });
+
 
         visible.forEach(function (area) {
 
@@ -843,7 +1028,9 @@ const areas = [
             );
 
             marker.on('click', function () {
+
                 selectArea(area, false);
+
             });
 
             marker.addTo(markerLayer);
@@ -852,14 +1039,20 @@ const areas = [
 
         });
 
-        if (selectedId && !visible.some(area =>
-            area.id === selectedId
-        )) {
+
+        /* HANDLE SELECTED AREA */
+
+        if (
+            selectedId &&
+            !visible.some(function (area) {
+                return area.id === selectedId;
+            })
+        ) {
 
             nameEl.textContent = 'No matching area selected';
 
             descEl.textContent =
-                'Try another search or choose a different filter to explore more of the Visayas.';
+                'Try another search or choose a different filter to explore the Visayas.';
 
             listEl.innerHTML =
                 '<div class="wv-map-empty">No area matches your current search.</div>';
@@ -867,6 +1060,9 @@ const areas = [
             selectedId = null;
 
         }
+
+
+        /* DEFAULT DISPLAY */
 
         if (visible.length && !selectedId) {
 
@@ -883,6 +1079,9 @@ const areas = [
 
         }
 
+
+        /* NO RESULTS */
+
         if (!visible.length) {
 
             nameEl.textContent = 'No areas found';
@@ -896,6 +1095,7 @@ const areas = [
         }
 
     }
+
 
     /* =========================================
        FILTER BUTTONS
@@ -928,6 +1128,7 @@ const areas = [
 
     });
 
+
     /* =========================================
        SEARCH
     ========================================= */
@@ -940,25 +1141,45 @@ const areas = [
 
     });
 
+
     /* =========================================
        INITIALIZE MAP
     ========================================= */
 
     renderMarkers();
 
+
+    /* FIT MAP TO ALL ISLANDS */
+
     const bounds = L.latLngBounds(
-        areas.map(area => [area.lat, area.lng])
+        areas.map(function (area) {
+
+            return [area.lat, area.lng];
+
+        })
     );
 
-    map.fitBounds(bounds.pad(.18));
+    map.fitBounds(bounds.pad(0.18));
 
-    window.addEventListener('load', function () {
 
-        setTimeout(function () {
-            map.invalidateSize();
-        }, 250);
+    /* =========================================
+       REFRESH MAP SIZE
+    ========================================= */
 
-    });
+    function refreshMapSize() {
+
+        map.invalidateSize();
+
+    }
+
+    window.addEventListener('load', refreshMapSize);
+
+    setTimeout(refreshMapSize, 300);
+
+    setTimeout(refreshMapSize, 1000);
+
+
+    console.log('WildVisayas map initialized successfully.');
 
 });
 
