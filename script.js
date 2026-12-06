@@ -553,6 +553,22 @@ const plants = [
     habitat: "Tropical forests, forest margins, and coastal areas of the Philippines, including the Visayas",
     description: "A native flowering shrub known for its distinctive orange, banana-shaped fruits and glossy green leaves.",
     image: "./images/banana-bush.jpeg"
+  },
+  {
+    name: "Philippine Dillenia",
+    scientific: "Dillenia philippinensis",
+    type: "Evergreen flowering tree",
+    habitat: "Lowland primary and secondary forests of Panay, Negros, Cebu, Bohol, Leyte, and other Philippine islands",
+    description: "A Philippine-native tree known for its large glossy leaves and beautiful white flowers with prominent yellow stamens. Produces sour, apple-like fruits traditionally used in Filipino dishes, sauces, and preserves.",
+    image: "./images/katmon.jpeg"
+  },
+  {
+    name: "Philippine Ground Orchid",
+    scientific: "Spathoglottis plicata",
+    type: "Terrestrial flowering orchid",
+    habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
+    description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
+    image: "./images/ground-orchid.jpeg"
   }
 ];
 
