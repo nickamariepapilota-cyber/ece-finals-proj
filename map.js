@@ -1,113 +1,653 @@
-  // WildVisayas interactive biodiversity map. Locations are broad educational regions,
-    // not precise wildlife sightings or sensitive species coordinates.
-    document.addEventListener('DOMContentLoaded', function () {
-        const mapElement = document.getElementById('wildvisayasMap');
-        if (!mapElement || typeof L === 'undefined') return;
 
-        const areas = [
-            {id:'panay',name:'Panay Island',lat:11.12,lng:122.48,icon:'🦌',habitat:'Forest & mountain',category:['forest','endemic'],
-             description:'Panay’s remaining forests are important habitat for distinctive Visayan wildlife and native plants. Protecting connected forest areas helps species survive.',
-             species:[['🦌','Visayan spotted deer','A rare Visayan mammal associated with remaining forest habitat.'],['🐗','Visayan warty pig','An endemic wild pig threatened by habitat loss and hunting.'],['🌺','Rafflesia speciosa','A remarkable parasitic flowering plant recorded from Panay.']]},
-            {id:'negros',name:'Negros Island',lat:10.45,lng:123.05,icon:'🕊️',habitat:'Forest & mountain',category:['forest','endemic'],
-             description:'Negros has important remaining mountain forests. These habitats support unique birds and other wildlife, making forest protection especially valuable.',
-             species:[['🕊️','Negros bleeding-heart dove','A forest bird endemic to Negros and Panay.'],['🐗','Visayan warty pig','Native wildlife that depends on suitable natural habitat.'],['🌳','Native dipterocarp trees','Forest trees that help maintain habitat structure.']]},
-            {id:'cebu',name:'Cebu Island',lat:10.38,lng:123.78,icon:'🌿',habitat:'Forest & mountain',category:['forest','endemic'],
-             description:'Cebu’s remaining natural habitats are fragmented, so restoring native vegetation and protecting forest patches are important conservation priorities.',
-             species:[['🐦','Cebu flowerpecker','A critically endangered bird associated with Cebu’s remaining native forest.'],['🌳','Native forest trees','Indigenous trees provide food, shelter, and nesting places.'],['🦋','Native pollinators','Insects help support flowering plants and healthy ecosystems.']]},
-            {id:'bohol',name:'Bohol Island',lat:9.88,lng:124.18,icon:'🐒',habitat:'Forest & mountain',category:['forest'],
-             description:'Bohol’s forest landscapes and protected natural areas support wildlife, including the Philippine tarsier. Responsible tourism can help reduce pressure on habitats.',
-             species:[['🐒','Philippine tarsier','A small nocturnal primate that needs suitable forest and woodland habitat.'],['🦅','Philippine eagle','A native forest raptor whose conservation depends on large, healthy habitats.'],['🌱','Native understory plants','Smaller plants support insects and help maintain forest conditions.']]},
-            {id:'samar',name:'Samar Island',lat:11.55,lng:125.05,icon:'🌳',habitat:'Forest & mountain',category:['forest'],
-             description:'Samar contains extensive forest landscapes and limestone habitats. Protecting these ecosystems helps conserve native plants, birds, and other wildlife.',
-             species:[['🦜','Samar hornbill','A hornbill native to parts of the central and eastern Philippines.'],['🦅','Philippine eagle','A large forest raptor found in several Philippine islands.'],['🌿','Native forest flora','Forest plants help stabilize soil and sustain wildlife.']]},
-            {id:'leyte',name:'Leyte Island',lat:10.82,lng:124.85,icon:'🦋',habitat:'Forest & coastal',category:['forest','coastal'],
-             description:'Leyte includes upland forests, rivers, and coastal ecosystems. Conservation across these connected habitats benefits both terrestrial and marine life.',
-             species:[['🦅','Philippine eagle','A native raptor dependent on large forest habitats.'],['🌴','Native coastal vegetation','Coastal plants help protect shorelines and provide habitat.'],['🐢','Sea turtles','Marine wildlife that depends on healthy nesting beaches and waters.']]},
-            {id:'guimaras',name:'Guimaras Island',lat:10.58,lng:122.59,icon:'🐢',habitat:'Coastal & marine',category:['coastal'],
-             description:'Guimaras’ coastal environments include mangroves, seagrass, and coral reef ecosystems. These habitats support marine biodiversity and help protect shorelines.',
-             species:[['🐢','Sea turtles','Marine reptiles that use coastal waters and, in some places, sandy nesting beaches.'],['🌱','Mangroves','Coastal trees that shelter juvenile fish and reduce wave energy.'],['🪸','Coral reef life','Reefs provide habitat for many marine species.']]}
-        ];
+document.addEventListener('DOMContentLoaded', function () {
 
-        const map = L.map(mapElement, {scrollWheelZoom:false, zoomControl:true}).setView([10.72,123.55], 7);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom:18,
-            attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
+    const mapElement = document.getElementById('wildvisayasMap');
 
-        const markers = new Map();
-        const markerLayer = L.featureGroup().addTo(map);
-        const nameEl = document.getElementById('wvAreaName');
-        const descEl = document.getElementById('wvAreaDescription');
-        const listEl = document.getElementById('wvAreaSpeciesList');
-        const searchEl = document.getElementById('wvMapSearchInput');
-        const filterButtons = Array.from(document.querySelectorAll('.wv-filter-btn'));
-        let activeFilter = 'all';
-        let selectedId = null;
+    if (!mapElement || typeof L === 'undefined') return;
 
-        function makeIcon(emoji) {
-            return L.divIcon({className:'',html:'<div class="wv-leaflet-pin"><span>'+emoji+'</span></div>',iconSize:[42,48],iconAnchor:[21,43],popupAnchor:[0,-40]});
+    /* =========================================
+       ANIMAL DATABASE
+    ========================================= */
+
+    const animals = [
+        {
+            name: "Visayan Hornbill",
+            scientific: "Penelopides panini",
+            status: "ENDANGERED",
+            image: "images/visayan-hornbill.jpeg",
+            description: "The Visayan Hornbill is a rare forest bird native to Panay and Negros. Known for its distinctive bill and colorful appearance, this bird plays an essential role in maintaining healthy forests.",
+            habitat: "Tropical forests of Panay and Negros, particularly areas with mature trees.",
+            threats: "Deforestation, habitat fragmentation, and hunting threaten its survival.",
+            importance: "The Visayan Hornbill disperses seeds from the fruits it eats, helping forests regenerate and supporting biodiversity."
+        },
+        {
+            name: "Visayan Spotted Deer",
+            scientific: "Rusa alfredi",
+            status: "ENDANGERED",
+            image: "images/visayan-deer.jpeg",
+            description: "The Visayan Spotted Deer is one of the rarest deer species in the world. Recognized by its beautiful spotted coat, it is native to the islands of Panay and Negros.",
+            habitat: "Remaining tropical forest habitats of Panay and Negros.",
+            threats: "Illegal hunting, deforestation, and habitat fragmentation have severely reduced its population.",
+            importance: "As a native herbivore, the Visayan Spotted Deer contributes to ecological balance and vegetation dynamics in its forest habitat."
+        },
+        {
+            name: "Visayan Warty Pig",
+            scientific: "Sus cebifrons",
+            status: "CRITICALLY ENDANGERED",
+            image: "images/warty-pig.jpeg",
+            description: "The Visayan Warty Pig is a rare wild pig found in the Philippines. It is recognized for its distinctive facial features and the long mane developed by adult males.",
+            habitat: "Remaining forests and forest-edge habitats on Panay and Negros.",
+            threats: "Habitat destruction, hunting, and hybridization with domestic pigs threaten its survival.",
+            importance: "Its natural foraging behavior helps disturb and mix forest soil, influencing nutrient cycling and plant regeneration."
+        },
+        {
+            name: "Dulungan (Rufous-headed Hornbill)",
+            scientific: "Rhabdotorrhinus waldeni",
+            status: "CRITICALLY ENDANGERED",
+            image: "images/dulungan.jpeg",
+            description: "The Dulungan, also known as the Rufous-headed Hornbill, is one of the most remarkable birds in the Visayas. Its striking reddish head and large curved bill make it easily recognizable. It is a symbol of wildlife conservation in Panay.",
+            habitat: "Remaining tropical forests of Panay and Negros, especially forests with large nesting trees.",
+            threats: "Deforestation, habitat fragmentation, and hunting have contributed to its population decline.",
+            importance: "The Dulungan is an important seed disperser. By spreading seeds throughout the forest, it supports forest regeneration and biodiversity."
+        },
+        {
+            name: "Negros Bleeding-heart Dove",
+            scientific: "Gallicolumba keayi",
+            status: "CRITICALLY ENDANGERED",
+            image: "images/bleeding-heart.jpeg",
+            description: "The Negros Bleeding-heart Dove is a rare ground-dwelling bird native to the Visayas. It is recognized by the vivid red patch on its chest, which resembles a bleeding heart.",
+            habitat: "Remaining lowland tropical forests of Negros and Panay, particularly areas with dense forest vegetation.",
+            threats: "Habitat loss, forest fragmentation, and hunting threaten this rare bird.",
+            importance: "The Negros Bleeding-heart Dove contributes to the forest ecosystem through its feeding behavior and potential role in seed dispersal."
+        },
+        {
+            name: "Panay Monitor Lizard / Mabitang",
+            scientific: "Varanus mabitang",
+            status: "ENDANGERED",
+            image: "images/monitor-lizard.jpeg",
+            description: "The Panay Monitor Lizard, or Mabitang, is a rare, largely fruit-eating, tree-dwelling monitor lizard endemic to Panay's forests. Unlike many monitor lizards that are strictly carnivorous, Varanus mabitang feeds heavily on forest fruits.",
+            habitat: "Tropical forests of Panay Island, particularly arboreal and forest habitats where native fruiting trees occur.",
+            threats: "Habitat loss, forest fragmentation, and hunting threaten its limited population.",
+            importance: "As a fruit-eating arboreal species, it helps disperse seeds from forest fruits and supports ecological balance in Panay's forests."
+        },
+        {
+            name: "Philippine Tarsier",
+            scientific: "Carlito syrichta",
+            status: "NEAR THREATENED",
+            image: "images/ph-tarsiers.jpeg",
+            description: "The Philippine Tarsier is a small primate found in parts of the Visayas such as Bohol, Samar, and Leyte, as well as Mindanao. While famous in eco-tourism, it is highly sensitive to environmental changes.",
+            habitat: "Dense secondary growth, bamboo thickets, bushes, and forest edges in parts of the Visayas (including Bohol, Samar, and Leyte) and Mindanao.",
+            threats: "Habitat fragmentation, human disturbance, and improper captivity threaten wild populations.",
+            importance: "As an insectivorous primate, it helps keep insect populations in check within local forest and shrubland ecosystems."
         }
-        function matches(area, query) {
-            const text = [area.name,area.habitat,area.description,...area.species.flat()].join(' ').toLowerCase();
-            const queryMatch = !query || text.includes(query.toLowerCase());
-            const filterMatch = activeFilter === 'all' || area.category.includes(activeFilter) || (activeFilter === 'endemic' && area.category.includes('endemic'));
-            return queryMatch && filterMatch;
+    ];
+
+    /* =========================================
+       PLANT DATABASE
+    ========================================= */
+
+    const plants = [
+        {
+            name: "Rafflesia speciosa",
+            scientific: "Rafflesia speciosa",
+            type: "Flowering parasitic plant",
+            habitat: "Tropical forests of Panay",
+            description: "A remarkable parasitic plant known for its enormous flower.",
+            image: "./images/rafflesia.jpg"
+        },
+        {
+            name: "Cebu Cinnamon",
+            scientific: "Cinnamomum cebuense",
+            type: "Native tree",
+            habitat: "Cebu Island",
+            description: "A native Philippine tree associated with the forests of Cebu.",
+            image: "./images/cebu-cinnamon.jpg"
+        },
+        {
+            name: "Begonia",
+            scientific: "Begonia jurgenneae",
+            type: "Flowering plant",
+            habitat: "Iloilo and Capiz",
+            description: "A flowering plant with lance-shaped leaves, delicate white blooms, and graceful bell shape seed capsules.",
+            image: "./images/begonia.jpeg"
+        },
+        {
+            name: "Narra",
+            scientific: "Pterocarpus indicus",
+            type: "Native tree",
+            habitat: "Philippine forests",
+            description: "A valuable native tree known for its beautiful wood and ecological importance.",
+            image: "./images/narra.jpg"
         }
-        function selectArea(area, zoom) {
-            selectedId = area.id;
-            nameEl.textContent = area.name;
-            descEl.textContent = area.description;
-            listEl.innerHTML = '';
-            area.species.forEach(function (item) {
-                const card = document.createElement('div');
-                card.className = 'wv-species-item';
-                const emoji = document.createElement('span'); emoji.className = 'wv-species-emoji'; emoji.textContent = item[0];
-                const copy = document.createElement('div');
-                const title = document.createElement('strong'); title.textContent = item[1];
-                const note = document.createElement('small'); note.textContent = item[2];
-                copy.append(title,note); card.append(emoji,copy); listEl.appendChild(card);
-            });
-            const tag = document.createElement('span'); tag.className='wv-map-tag'; tag.textContent=area.habitat.toUpperCase(); listEl.appendChild(tag);
-            if (zoom) map.flyTo([area.lat,area.lng], 8, {duration:.65});
-            const marker = markers.get(area.id); if (marker) marker.openPopup();
+    ];
+
+    /* =========================================
+       ISLAND / REGION DATABASE
+    ========================================= */
+
+    const areas = [
+        {
+            id: 'panay',
+            name: 'Panay Island',
+            lat: 11.12,
+            lng: 122.48,
+            icon: '🦌',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
+            animalNames: [
+                'Visayan Hornbill',
+                'Visayan Spotted Deer',
+                'Visayan Warty Pig',
+                'Dulungan (Rufous-headed Hornbill)',
+                'Panay Monitor Lizard / Mabitang'
+            ],
+            plantNames: [
+                'Rafflesia speciosa',
+                'Begonia'
+            ],
+            description: "Panay’s remaining forests are important habitat for distinctive Visayan wildlife and native plants. Protecting connected forest areas helps species survive."
+        },
+        {
+            id: 'negros',
+            name: 'Negros Island',
+            lat: 10.45,
+            lng: 123.05,
+            icon: '🕊️',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
+            animalNames: [
+                'Visayan Hornbill',
+                'Visayan Spotted Deer',
+                'Visayan Warty Pig',
+                'Dulungan (Rufous-headed Hornbill)',
+                'Negros Bleeding-heart Dove'
+            ],
+            plantNames: [],
+            description: "Negros has important remaining mountain forests. These habitats support unique birds and other wildlife, making forest protection especially valuable."
+        },
+        {
+            id: 'cebu',
+            name: 'Cebu Island',
+            lat: 10.38,
+            lng: 123.78,
+            icon: '🌿',
+            habitat: 'Forest & mountain',
+            category: ['forest', 'endemic'],
+            animalNames: [],
+            plantNames: [
+                'Cebu Cinnamon'
+            ],
+            description: "Cebu’s remaining natural habitats are fragmented, so restoring native vegetation and protecting forest patches are important conservation priorities."
+        },
+        {
+            id: 'bohol',
+            name: 'Bohol Island',
+            lat: 9.88,
+            lng: 124.18,
+            icon: '🐒',
+            habitat: 'Forest & mountain',
+            category: ['forest'],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
+            plantNames: [],
+            description: "Bohol’s forest landscapes and protected natural areas support wildlife, including the Philippine tarsier. Responsible tourism can help reduce pressure on habitats."
+        },
+        {
+            id: 'samar',
+            name: 'Samar Island',
+            lat: 11.55,
+            lng: 125.05,
+            icon: '🌳',
+            habitat: 'Forest & mountain',
+            category: ['forest'],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
+            plantNames: [],
+            description: "Samar contains extensive forest landscapes and limestone habitats. Protecting these ecosystems helps conserve native plants, birds, and other wildlife."
+        },
+        {
+            id: 'leyte',
+            name: 'Leyte Island',
+            lat: 10.82,
+            lng: 124.85,
+            icon: '🦋',
+            habitat: 'Forest & coastal',
+            category: ['forest', 'coastal'],
+            animalNames: [
+                'Philippine Tarsier'
+            ],
+            plantNames: [],
+            description: "Leyte includes upland forests, rivers, and coastal ecosystems. Conservation across these connected habitats benefits both terrestrial and marine life."
+        },
+        {
+            id: 'guimaras',
+            name: 'Guimaras Island',
+            lat: 10.58,
+            lng: 122.59,
+            icon: '🐢',
+            habitat: 'Coastal & marine',
+            category: ['coastal'],
+            animalNames: [],
+            plantNames: [],
+            description: "Guimaras’ coastal environments include mangroves, seagrass, and coral reef ecosystems. These habitats support marine biodiversity and help protect shorelines."
         }
-        function renderMarkers() {
-            markerLayer.clearLayers(); markers.clear();
-            const query = searchEl.value.trim();
-            const visible = areas.filter(area => matches(area, query));
-            visible.forEach(function (area) {
-                const marker = L.marker([area.lat,area.lng], {icon:makeIcon(area.icon), title:area.name, alt:area.name});
-                marker.bindPopup('<strong>'+area.name+'</strong><br><span>'+area.habitat+'</span>');
-                marker.on('click', function () { selectArea(area, false); });
-                marker.addTo(markerLayer); markers.set(area.id, marker);
-            });
-            if (selectedId && !visible.some(area => area.id === selectedId)) {
-                nameEl.textContent='No matching area selected';
-                descEl.textContent='Try another search or choose a different filter to explore more of the Visayas.';
-                listEl.innerHTML='<div class="wv-map-empty">No area matches your current search.</div>';
-                selectedId=null;
-            }
-            if (visible.length && !selectedId) {
-                nameEl.textContent='Explore the Visayas';
-                descEl.textContent='Choose a marker to discover general habitat notes and examples of native wildlife and plants in that island region.';
-                listEl.innerHTML='<div class="wv-map-empty">'+visible.length+' areas match your selection. Tap a map pin to learn more.</div>';
-            }
-            if (!visible.length) {
-                nameEl.textContent='No areas found';
-                descEl.textContent='Try searching for an island such as Panay, Negros, Cebu, Bohol, Samar, Leyte, or Guimaras.';
-                listEl.innerHTML='<div class="wv-map-empty">No matching areas. Clear your search or select “All Areas”.</div>';
-            }
+    ];
+
+    /* =========================================
+       MAP INITIALIZATION
+    ========================================= */
+
+    const map = L.map(mapElement, {
+        scrollWheelZoom: false,
+        zoomControl: true
+    }).setView([10.72, 123.55], 7);
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }
-        filterButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
-                activeFilter = button.dataset.filter;
-                filterButtons.forEach(btn => { const active=btn===button; btn.classList.toggle('is-active',active); btn.setAttribute('aria-pressed',String(active)); });
-                selectedId=null; renderMarkers();
-            });
+    ).addTo(map);
+
+    const markers = new Map();
+    const markerLayer = L.featureGroup().addTo(map);
+
+    /* =========================================
+       HTML ELEMENT REFERENCES
+    ========================================= */
+
+    const nameEl = document.getElementById('wvAreaName');
+    const descEl = document.getElementById('wvAreaDescription');
+    const listEl = document.getElementById('wvAreaSpeciesList');
+    const searchEl = document.getElementById('wvMapSearchInput');
+
+    const filterButtons = Array.from(
+        document.querySelectorAll('.wv-filter-btn')
+    );
+
+    let activeFilter = 'all';
+    let selectedId = null;
+
+    /* =========================================
+       HELPER FUNCTIONS
+    ========================================= */
+
+    function makeIcon(emoji) {
+
+        return L.divIcon({
+            className: '',
+            html: '<div class="wv-leaflet-pin"><span>' + emoji + '</span></div>',
+            iconSize: [42, 48],
+            iconAnchor: [21, 43],
+            popupAnchor: [0, -40]
         });
-        searchEl.addEventListener('input', function () { selectedId=null; renderMarkers(); });
-        renderMarkers();
-        const bounds = L.latLngBounds(areas.map(area => [area.lat,area.lng]));
-        map.fitBounds(bounds.pad(.18));
-        window.addEventListener('load', function () { setTimeout(() => map.invalidateSize(), 250); });
+
+    }
+
+    function getAreaAnimals(area) {
+
+        return animals.filter(animal =>
+            area.animalNames.includes(animal.name)
+        );
+
+    }
+
+    function getAreaPlants(area) {
+
+        return plants.filter(plant =>
+            area.plantNames.includes(plant.name)
+        );
+
+    }
+
+    function matches(area, query) {
+
+        const areaAnimals = getAreaAnimals(area);
+        const areaPlants = getAreaPlants(area);
+
+        const animalText = areaAnimals.map(animal => [
+            animal.name,
+            animal.scientific,
+            animal.status,
+            animal.description,
+            animal.habitat,
+            animal.threats,
+            animal.importance
+        ].join(' '));
+
+        const plantText = areaPlants.map(plant => [
+            plant.name,
+            plant.scientific,
+            plant.type,
+            plant.habitat,
+            plant.description
+        ].join(' '));
+
+        const searchableText = [
+            area.name,
+            area.habitat,
+            area.description,
+            ...animalText,
+            ...plantText
+        ].join(' ').toLowerCase();
+
+        const queryMatch =
+            !query || searchableText.includes(query.toLowerCase());
+
+        let filterMatch = true;
+
+        if (activeFilter === 'forest' || activeFilter === 'coastal') {
+            filterMatch = area.category.includes(activeFilter);
+        }
+
+        if (activeFilter === 'endemic') {
+            filterMatch = area.category.includes('endemic');
+        }
+
+        if (activeFilter === 'wildlife') {
+            filterMatch = areaAnimals.length > 0;
+        }
+
+        if (activeFilter === 'plants') {
+            filterMatch = areaPlants.length > 0;
+        }
+
+        return queryMatch && filterMatch;
+
+    }
+
+    /* =========================================
+       DISPLAY SPECIES CARD
+    ========================================= */
+
+    function createSpeciesCard(emoji, name, subtitle, details) {
+
+        const card = document.createElement('div');
+        card.className = 'wv-species-item';
+
+        const icon = document.createElement('span');
+        icon.className = 'wv-species-emoji';
+        icon.textContent = emoji;
+
+        const copy = document.createElement('div');
+
+        const title = document.createElement('strong');
+        title.textContent = name;
+
+        const note = document.createElement('small');
+        note.textContent = subtitle;
+
+        copy.append(title, note);
+
+        if (details) {
+
+            const extra = document.createElement('small');
+            extra.textContent = details;
+            extra.style.display = 'block';
+            extra.style.marginTop = '.35rem';
+
+            copy.appendChild(extra);
+
+        }
+
+        card.append(icon, copy);
+
+        return card;
+
+    }
+
+    /* =========================================
+       SELECT ISLAND
+    ========================================= */
+
+    function selectArea(area, zoom) {
+
+        selectedId = area.id;
+
+        nameEl.textContent = area.name;
+        descEl.textContent = area.description;
+
+        listEl.innerHTML = '';
+
+        const areaAnimals = getAreaAnimals(area);
+        const areaPlants = getAreaPlants(area);
+
+        if (areaAnimals.length) {
+
+            const heading = document.createElement('strong');
+            heading.textContent = 'WILDLIFE';
+            heading.style.display = 'block';
+            heading.style.margin = '0 0 .5rem';
+            heading.style.color = '#54734f';
+            heading.style.fontSize = '.7rem';
+            heading.style.letterSpacing = '.12em';
+
+            listEl.appendChild(heading);
+
+            areaAnimals.forEach(function (animal) {
+
+                const card = createSpeciesCard(
+                    '🦋',
+                    animal.name,
+                    animal.scientific + ' • ' + animal.status,
+                    animal.description
+                );
+
+                listEl.appendChild(card);
+
+            });
+
+        }
+
+        if (areaPlants.length) {
+
+            const heading = document.createElement('strong');
+            heading.textContent = 'NATIVE PLANTS';
+            heading.style.display = 'block';
+            heading.style.margin = '1rem 0 .5rem';
+            heading.style.color = '#54734f';
+            heading.style.fontSize = '.7rem';
+            heading.style.letterSpacing = '.12em';
+
+            listEl.appendChild(heading);
+
+            areaPlants.forEach(function (plant) {
+
+                const card = createSpeciesCard(
+                    '🌱',
+                    plant.name,
+                    plant.scientific + ' • ' + plant.type,
+                    plant.description
+                );
+
+                listEl.appendChild(card);
+
+            });
+
+        }
+
+        if (!areaAnimals.length && !areaPlants.length) {
+
+            const empty = document.createElement('div');
+            empty.className = 'wv-map-empty';
+            empty.textContent = 'No species from the current database are assigned to this island yet.';
+
+            listEl.appendChild(empty);
+
+        }
+
+        const tag = document.createElement('span');
+        tag.className = 'wv-map-tag';
+        tag.textContent = area.habitat.toUpperCase();
+
+        listEl.appendChild(tag);
+
+        if (zoom) {
+
+            map.flyTo(
+                [area.lat, area.lng],
+                8,
+                { duration: .65 }
+            );
+
+        }
+
+        const marker = markers.get(area.id);
+
+        if (marker) marker.openPopup();
+
+    }
+
+    /* =========================================
+       RENDER MAP MARKERS
+    ========================================= */
+
+    function renderMarkers() {
+
+        markerLayer.clearLayers();
+        markers.clear();
+
+        const query = searchEl.value.trim();
+
+        const visible = areas.filter(area =>
+            matches(area, query)
+        );
+
+        visible.forEach(function (area) {
+
+            const marker = L.marker(
+                [area.lat, area.lng],
+                {
+                    icon: makeIcon(area.icon),
+                    title: area.name,
+                    alt: area.name
+                }
+            );
+
+            marker.bindPopup(
+                '<strong>' + area.name + '</strong><br><span>' +
+                area.habitat + '</span>'
+            );
+
+            marker.on('click', function () {
+                selectArea(area, false);
+            });
+
+            marker.addTo(markerLayer);
+
+            markers.set(area.id, marker);
+
+        });
+
+        if (selectedId && !visible.some(area =>
+            area.id === selectedId
+        )) {
+
+            nameEl.textContent = 'No matching area selected';
+
+            descEl.textContent =
+                'Try another search or choose a different filter to explore more of the Visayas.';
+
+            listEl.innerHTML =
+                '<div class="wv-map-empty">No area matches your current search.</div>';
+
+            selectedId = null;
+
+        }
+
+        if (visible.length && !selectedId) {
+
+            nameEl.textContent = 'Explore the Visayas';
+
+            descEl.textContent =
+                'Choose a marker to discover native wildlife, plants, and conservation information from each island region.';
+
+            listEl.innerHTML =
+                '<div class="wv-map-empty">' +
+                visible.length +
+                ' areas match your selection. Tap a map pin to learn more.' +
+                '</div>';
+
+        }
+
+        if (!visible.length) {
+
+            nameEl.textContent = 'No areas found';
+
+            descEl.textContent =
+                'Try searching for an island, animal, plant, or scientific name.';
+
+            listEl.innerHTML =
+                '<div class="wv-map-empty">No matching areas. Clear your search or select All Areas.</div>';
+
+        }
+
+    }
+
+    /* =========================================
+       FILTER BUTTONS
+    ========================================= */
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            activeFilter = button.dataset.filter;
+
+            filterButtons.forEach(function (btn) {
+
+                const active = btn === button;
+
+                btn.classList.toggle('is-active', active);
+
+                btn.setAttribute(
+                    'aria-pressed',
+                    String(active)
+                );
+
+            });
+
+            selectedId = null;
+
+            renderMarkers();
+
+        });
+
     });
+
+    /* =========================================
+       SEARCH
+    ========================================= */
+
+    searchEl.addEventListener('input', function () {
+
+        selectedId = null;
+
+        renderMarkers();
+
+    });
+
+    /* =========================================
+       INITIALIZE MAP
+    ========================================= */
+
+    renderMarkers();
+
+    const bounds = L.latLngBounds(
+        areas.map(area => [area.lat, area.lng])
+    );
+
+    map.fitBounds(bounds.pad(.18));
+
+    window.addEventListener('load', function () {
+
+        setTimeout(function () {
+            map.invalidateSize();
+        }, 250);
+
+    });
+
+});
