@@ -484,3 +484,156 @@
 
 }
 
+
+/* =========================================
+   SPECIES DETAILS MODAL
+========================================= */
+
+.wv-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.wv-modal.is-open {
+    display: flex;
+}
+
+.wv-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 24, 16, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.wv-modal-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--cream);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: wvModalAppear 0.25s ease;
+}
+
+@keyframes wvModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.wv-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(23, 44, 34, 0.85);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wv-modal-image-wrap {
+    width: 100%;
+    height: 280px;
+    background: var(--deep);
+}
+
+.wv-modal-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wv-modal-body {
+    padding: 28px;
+}
+
+.wv-modal-status {
+    display: inline-block;
+    padding: 6px 11px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background: #e4eadc;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.wv-modal-body h2 {
+    margin: 0;
+    color: var(--forest);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.wv-modal-scientific {
+    margin-top: 5px;
+    margin-bottom: 25px;
+    color: #71816f;
+    font-style: italic;
+}
+
+.wv-modal-section {
+    margin-top: 22px;
+}
+
+.wv-modal-section h3 {
+    margin-bottom: 7px;
+    color: var(--forest);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.wv-modal-section p {
+    margin: 0;
+    color: #59675b;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .wv-modal {
+        padding: 12px;
+    }
+
+    .wv-modal-content {
+        max-height: 92vh;
+    }
+
+    .wv-modal-image-wrap {
+        height: 210px;
+    }
+
+    .wv-modal-body {
+        padding: 21px;
+    }
+
+    .wv-modal-body h2 {
+        font-size: 25px;
+    }
+}
+
+
