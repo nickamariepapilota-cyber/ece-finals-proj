@@ -81,22 +81,30 @@ document.addEventListener('DOMContentLoaded', function () {
             importance: "As an insectivorous primate, it helps keep insect populations in check within local forest and shrubland ecosystems."
         },
         
+        
         {
             name: "Irrawaddy Dolphin",
             scientific: "Orcaella brevirostris",
-            type: "Endangered marine mammal",
+            status: "ENDANGERED",
+            type: "Marine mammal",
             habitat: "Shallow coastal waters and estuaries of the Iloilo–Guimaras Strait",
             description: "A rare coastal dolphin recognized by its rounded forehead and lack of a distinct beak. The small population in the Iloilo–Guimaras Strait faces serious conservation challenges, including fishing interactions and habitat disturbance.",
-            image: "./images/irrawaddy-dolphin.jpeg"
+            threats: "Fishing interactions, accidental entanglement, vessel activity, and habitat disturbance.",
+            importance: "As a marine predator, it contributes to the ecological balance of coastal waters.",
+            image: "images/irrawaddy-dolphin.jpeg"
         },
-        {
-            name: "Hawksbill Sea Turtle",
-            scientific: "Eretmochelys imbricata",    
-            type: "Critically endangered marine reptile",
-            habitat: "Coral reefs, shallow coastal waters, and nesting beaches around Guimaras",
-            description: "A critically endangered marine turtle recognized by its pointed, bird-like beak and beautifully patterned shell. Documented nesting records in Lawi, Guimaras highlight the importance of protecting coastal nesting habitats.",
-            image: "./images/hawksbill-turtle.jpeg"
-        }    
+{
+    name: "Hawksbill Sea Turtle",
+    scientific: "Eretmochelys imbricata",
+    status: "CRITICALLY ENDANGERED",
+    type: "Marine reptile",
+    habitat: "Coral reefs, shallow coastal waters, and nesting beaches around Guimaras",
+    description: "A critically endangered marine turtle recognized by its pointed, bird-like beak and patterned shell. Documented nesting records in Lawi, Guimaras highlight the importance of protecting coastal nesting habitats.",
+    threats: "Illegal collection, accidental capture in fishing gear, marine pollution, and destruction of nesting habitats.",
+    importance: "It helps maintain healthy coral reef ecosystems by feeding on certain reef organisms, including sponges.",
+    image: "images/hawksbill-turtle.jpeg"
+}
+    
 
     ];
 
