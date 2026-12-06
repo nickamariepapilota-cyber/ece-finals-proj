@@ -1,101 +1,486 @@
-<style>
+
 /* WildVisayas biodiversity map — page-specific styling */
-.wv-map-section{
-position:relative;
-isolation:isolate;
-overflow:hidden;
-padding:clamp(3.5rem,7vw,6.5rem) clamp(1rem,5vw,5rem);
-background:linear-gradient(145deg,#f4f5ec 0%,#e9efe3 48%,#f7f5eb 100%);
-color:#203d2d 
+.wv-map-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1rem, 5vw, 5rem);
+    background: linear-gradient(145deg,#f4f5ec 0%,#e9efe3 48%,#f7f5eb 100%);
+    color: #203d2d;
 }
 
-.wv-map-section:before,.wv-map-section:after{
-content:"";
-position:absolute;
-z-index:-1;
-border-radius:50%;
-pointer-events:none
+/* DECORATIVE BACKGROUND ELEMENTS */
+
+.wv-map-section:before,
+.wv-map-section:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
 }
 
-.wv-map-section:before{
-width:420px;
-height:420px;
-right:-190px;
-top:-190px;
-background:rgba(125,157,111,.13)
-}
-.wv-map-section:after{
-width:300px;
-height:300px;
-left:-170px;
-bottom:-160px;
-background:rgba(202,174,111,.12)
+.wv-map-section:before {
+    width: 420px;
+    height: 420px;
+    right: -190px;
+    top: -190px;
+    background: rgba(125, 157, 111, .13);
 }
 
-.wv-map-heading{
-max-width:760px;
-margin:0 auto 2rem;
-text-align:center
+.wv-map-section:after {
+    width: 300px;
+    height: 300px;
+    left: -170px;
+    bottom: -160px;
+    background: rgba(202, 174, 111, .12);
 }
 
-.wv-map-heading .eyebrow{
-display:inline-flex;
-align-items:center;
-gap:.5rem;padding:.48rem .85rem;
-border:1px solid rgba(62,99,68,.2);
-border-radius:999px;
-background:rgba(255,255,255,.65);
-color:#54734f;font-size:.7rem;
-font-weight:800;
-letter-spacing:.16em
+/* SECTION HEADING */
+
+.wv-map-heading {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    text-align: center;
 }
 
-.wv-map-heading h2{
-margin:.9rem 0 .7rem;color:#203d2d;font-family:inherit;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.08;letter-spacing:-.045em}
+.wv-map-heading .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .48rem .85rem;
+    border: 1px solid rgba(62, 99, 68, .2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .65);
+    color: #54734f;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
 
-.wv-map-heading h2 em{color:#6f8d5d;font-family:Georgia,serif;font-weight:500}
+.wv-map-heading h2 {
+    margin: .9rem 0 .7rem;
+    color: #203d2d;
+    font-family: inherit;
+    font-size: clamp(2rem, 4.5vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
 
-.wv-map-heading p{max-width:650px;margin:0 auto;color:#647366;font-size:1rem;line-height:1.75}
+.wv-map-heading h2 em {
+    color: #6f8d5d;
+    font-family: Georgia, serif;
+    font-weight: 500;
+}
 
-.wv-map-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;max-width:940px;margin:0 auto 1.35rem}
-.wv-map-highlight{display:flex;align-items:center;gap:.8rem;padding:.95rem 1rem;border:1px solid rgba(69,99,68,.12);border-radius:18px;background:rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(34,62,43,.045)}
-.wv-map-highlight-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:#e8efe2;font-size:1.2rem}
-.wv-map-highlight strong{display:block;color:#2c4b35;font-size:.95rem}
-.wv-map-highlight span{display:block;margin-top:.15rem;color:#788477;font-size:.73rem}
-.wv-map-tools{max-width:1200px;margin:0 auto 1rem;padding:1rem;border:1px solid rgba(69,99,68,.12);border-radius:20px;background:rgba(255,255,255,.76);box-shadow:0 10px 28px rgba(34,62,43,.05)}
-.wv-map-search{position:relative;margin-bottom:.8rem}
-.wv-map-search:before{content:"⌕";position:absolute;left:1rem;top:50%;transform:translateY(-53%);color:#789072;font-size:1.55rem;pointer-events:none}
-#wvMapSearchInput{display:block;width:100%;min-height:48px;padding:.8rem 1rem .8rem 2.8rem;border:1px solid #dce5d7;border-radius:13px;outline:none;background:#fbfcf8;color:#294331;font:inherit;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
-#wvMapSearchInput:focus{border-color:#78966e;box-shadow:0 0 0 4px rgba(120,150,110,.14)}
-.wv-map-filters{display:flex;flex-wrap:wrap;gap:.55rem}
-.wv-filter-btn{padding:.62rem .95rem;border:1px solid #dce5d7;border-radius:999px;background:#f8faf5;color:#5d705e;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
-.wv-filter-btn:hover{border-color:#8ca481;color:#35583c;transform:translateY(-1px)}
-.wv-filter-btn.is-active{border-color:#355b3d;background:#355b3d;color:#fff;box-shadow:0 5px 12px rgba(53,91,61,.16)}
-.wv-map-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:1rem;max-width:1200px;margin:0 auto;align-items:stretch}
-.wv-map-frame{min-width:0;overflow:hidden;border:1px solid rgba(58,88,60,.16);border-radius:22px;background:#dce8d8;box-shadow:0 16px 40px rgba(33,62,42,.11)}
-#wildvisayasMap{width:100%;height:510px;min-height:360px;background:#e4eadc;z-index:1}
-.wv-map-note{margin:0;padding:.8rem 1rem;background:#fbfcf7;color:#7b8879;font-size:.7rem;line-height:1.5}
-.wv-map-panel{display:flex;flex-direction:column;min-height:510px;padding:1.45rem;border:1px solid rgba(58,88,60,.13);border-radius:22px;background:rgba(255,255,255,.86);box-shadow:0 16px 40px rgba(33,62,42,.07)}
-.wv-map-panel>.eyebrow{color:#78936e;font-size:.68rem;font-weight:800;letter-spacing:.16em}
-.wv-map-panel h3{margin:.65rem 0 .55rem;color:#294832;font-size:1.55rem;line-height:1.2}
-#wvAreaDescription{margin:0;color:#69776a;font-size:.88rem;line-height:1.7}
-.wv-map-results{display:grid;gap:.65rem;margin:1.15rem 0}
-.wv-species-item{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem;border:1px solid #e6ece1;border-radius:14px;background:#f8faf5}
-.wv-species-emoji{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#eaf0e5;font-size:1.15rem}
-.wv-species-item strong{display:block;color:#35543b;font-size:.83rem}
-.wv-species-item small{display:block;margin-top:.2rem;color:#788477;font-size:.72rem;line-height:1.45}
-.wv-map-tag{display:inline-flex;align-self:flex-start;margin-top:.55rem;padding:.3rem .55rem;border-radius:999px;background:#edf3e8;color:#54734f;font-size:.65rem;font-weight:800;letter-spacing:.04em}
-.wv-map-source-note{margin:auto 0 0;padding-top:1rem;border-top:1px solid #e8ede4;color:#849084;font-size:.69rem;line-height:1.6}
-.wv-map-source-note strong{color:#647764}
-.wv-map-empty{padding:1rem;border:1px dashed #ccd9c7;border-radius:13px;color:#718071;font-size:.82rem;text-align:center}
-.wv-leaflet-pin{display:grid;place-items:center;width:42px;height:42px;border:3px solid #fff;border-radius:50% 50% 50% 8px;background:#456d4b;color:#fff;box-shadow:0 5px 15px rgba(26,53,34,.28);font-size:17px;transform:rotate(-45deg)}
-.wv-leaflet-pin span{transform:rotate(45deg)}
-.leaflet-popup-content-wrapper{border-radius:13px!important;box-shadow:0 8px 25px rgba(25,48,30,.16)!important}
-.leaflet-popup-content{margin:12px 15px!important;color:#35513a;font:600 13px/1.45 inherit}
-.leaflet-container a.leaflet-popup-close-button{color:#55745a!important}
-.wv-map-section .leaflet-control-zoom a{color:#355b3d!important}
-.wv-map-section .leaflet-control-attribution{font-size:9px}
-.wv-map-section .leaflet-tile{filter:saturate(.78) sepia(.08)}
-@media(max-width:850px){.wv-map-layout{grid-template-columns:1fr}.wv-map-panel{min-height:0}.wv-map-source-note{margin-top:1rem}.wv-map-highlights{max-width:700px}}
-@media(max-width:560px){.wv-map-section{padding:3.2rem 1rem}.wv-map-highlights{grid-template-columns:1fr;gap:.55rem}.wv-map-highlight{padding:.75rem}.wv-map-tools{padding:.75rem;border-radius:16px}.wv-map-filters{gap:.4rem}.wv-filter-btn{padding:.55rem .72rem;font-size:.7rem}#wildvisayasMap{height:390px;min-height:330px}.wv-map-panel{padding:1.1rem;border-radius:17px}.wv-map-frame{border-radius:17px}}
-</style>
+.wv-map-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #647366;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* MAP HIGHLIGHTS */
+
+.wv-map-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+    max-width: 940px;
+    margin: 0 auto 1.35rem;
+}
+
+.wv-map-highlight {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .95rem 1rem;
+    border: 1px solid rgba(69, 99, 68, .12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 8px 24px rgba(34, 62, 43, .045);
+}
+
+.wv-map-highlight-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: #e8efe2;
+    font-size: 1.2rem;
+}
+
+.wv-map-highlight strong {
+    display: block;
+    color: #2c4b35;
+    font-size: .95rem;
+}
+
+.wv-map-highlight span {
+    display: block;
+    margin-top: .15rem;
+    color: #788477;
+    font-size: .73rem;
+}
+
+/* SEARCH AND FILTER TOOLS */
+
+.wv-map-tools {
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(69, 99, 68, .12);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .76);
+    box-shadow: 0 10px 28px rgba(34, 62, 43, .05);
+}
+
+.wv-map-search {
+    position: relative;
+    margin-bottom: .8rem;
+}
+
+.wv-map-search:before {
+    content: "⌕";
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-53%);
+    color: #789072;
+    font-size: 1.55rem;
+    pointer-events: none;
+}
+
+#wvMapSearchInput {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: .8rem 1rem .8rem 2.8rem;
+    border: 1px solid #dce5d7;
+    border-radius: 13px;
+    outline: none;
+    background: #fbfcf8;
+    color: #294331;
+    font: inherit;
+    font-size: .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#wvMapSearchInput:focus {
+    border-color: #78966e;
+    box-shadow: 0 0 0 4px rgba(120, 150, 110, .14);
+}
+
+.wv-map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.wv-filter-btn {
+    padding: .62rem .95rem;
+    border: 1px solid #dce5d7;
+    border-radius: 999px;
+    background: #f8faf5;
+    color: #5d705e;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.wv-filter-btn:hover {
+    border-color: #8ca481;
+    color: #35583c;
+    transform: translateY(-1px);
+}
+
+.wv-filter-btn.is-active {
+    border-color: #355b3d;
+    background: #355b3d;
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(53, 91, 61, .16);
+}
+
+/* MAP AND INFORMATION PANEL LAYOUT */
+
+.wv-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, .8fr);
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* MAP CONTAINER */
+
+.wv-map-frame {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(58, 88, 60, .16);
+    border-radius: 22px;
+    background: #dce8d8;
+    box-shadow: 0 16px 40px rgba(33, 62, 42, .11);
+}
+
+#wildvisayasMap {
+    width: 100%;
+    height: 510px;
+    min-height: 360px;
+    background: #e4eadc;
+    z-index: 1;
+}
+
+.wv-map-note {
+    margin: 0;
+    padding: .8rem 1rem;
+    background: #fbfcf7;
+    color: #7b8879;
+    font-size: .7rem;
+    line-height: 1.5;
+}
+
+/* INFORMATION PANEL */
+
+.wv-map-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 510px;
+    padding: 1.45rem;
+    border: 1px solid rgba(58, 88, 60, .13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .86);
+    box-shadow: 0 16px 40px rgba(33, 62, 42, .07);
+}
+
+.wv-map-panel > .eyebrow {
+    color: #78936e;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.wv-map-panel h3 {
+    margin: .65rem 0 .55rem;
+    color: #294832;
+    font-size: 1.55rem;
+    line-height: 1.2;
+}
+
+#wvAreaDescription {
+    margin: 0;
+    color: #69776a;
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+/* SPECIES RESULTS */
+
+.wv-map-results {
+    display: grid;
+    gap: .65rem;
+    margin: 1.15rem 0;
+}
+
+.wv-species-item {
+    display: flex;
+    gap: .7rem;
+    align-items: flex-start;
+    padding: .8rem;
+    border: 1px solid #e6ece1;
+    border-radius: 14px;
+    background: #f8faf5;
+}
+
+.wv-species-emoji {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #eaf0e5;
+    font-size: 1.15rem;
+}
+
+.wv-species-item strong {
+    display: block;
+    color: #35543b;
+    font-size: .83rem;
+}
+
+.wv-species-item small {
+    display: block;
+    margin-top: .2rem;
+    color: #788477;
+    font-size: .72rem;
+    line-height: 1.45;
+}
+
+.wv-map-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: .55rem;
+    padding: .3rem .55rem;
+    border-radius: 999px;
+    background: #edf3e8;
+    color: #54734f;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+/* SOURCE AND EMPTY STATE */
+
+.wv-map-source-note {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #e8ede4;
+    color: #849084;
+    font-size: .69rem;
+    line-height: 1.6;
+}
+
+.wv-map-source-note strong {
+    color: #647764;
+}
+
+.wv-map-empty {
+    padding: 1rem;
+    border: 1px dashed #ccd9c7;
+    border-radius: 13px;
+    color: #718071;
+    font-size: .82rem;
+    text-align: center;
+}
+
+/* CUSTOM LEAFLET MARKERS */
+
+.wv-leaflet-pin {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 8px;
+    background: #456d4b;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(26, 53, 34, .28);
+    font-size: 17px;
+    transform: rotate(-45deg);
+}
+
+.wv-leaflet-pin span {
+    transform: rotate(45deg);
+}
+
+/* LEAFLET POPUPS AND CONTROLS */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 13px !important;
+    box-shadow: 0 8px 25px rgba(25, 48, 30, .16) !important;
+}
+
+.leaflet-popup-content {
+    margin: 12px 15px !important;
+    color: #35513a;
+    font: 600 13px/1.45 inherit;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    color: #55745a !important;
+}
+
+.wv-map-section .leaflet-control-zoom a {
+    color: #355b3d !important;
+}
+
+.wv-map-section .leaflet-control-attribution {
+    font-size: 9px;
+}
+
+.wv-map-section .leaflet-tile {
+    filter: saturate(.78) sepia(.08);
+}
+
+/* =========================================
+
+   RESPONSIVE DESIGN
+
+========================================= */
+
+/* TABLETS */
+
+@media (max-width: 850px) {
+
+    .wv-map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .wv-map-panel {
+        min-height: 0;
+    }
+
+    .wv-map-source-note {
+        margin-top: 1rem;
+    }
+
+    .wv-map-highlights {
+        max-width: 700px;
+    }
+
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 560px) {
+
+    .wv-map-section {
+        padding: 3.2rem 1rem;
+    }
+
+    .wv-map-highlights {
+        grid-template-columns: 1fr;
+        gap: .55rem;
+    }
+
+    .wv-map-highlight {
+        padding: .75rem;
+    }
+
+    .wv-map-tools {
+        padding: .75rem;
+        border-radius: 16px;
+    }
+
+    .wv-map-filters {
+        gap: .4rem;
+
+    }
+
+    .wv-filter-btn {
+        padding: .55rem .72rem;
+        font-size: .7rem;
+    }
+
+    #wildvisayasMap {
+        height: 390px;
+        min-height: 330px;
+    }
+
+    .wv-map-panel {
+        padding: 1.1rem;
+        border-radius: 17px;
+    }
+
+    .wv-map-frame {
+        border-radius: 17px;
+    }
+
+}
+
