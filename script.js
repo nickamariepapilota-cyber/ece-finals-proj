@@ -68,7 +68,23 @@ const animals = [
     habitat: "Dense secondary growth, bamboo thickets, bushes, and forest edges in parts of the Visayas (including Bohol, Samar, and Leyte) and Mindanao.",
     threats: "Habitat fragmentation, human disturbance, and improper captivity threaten wild populations.",
     importance: "As an insectivorous primate, it helps keep insect populations in check within local forest and shrubland ecosystems."
-  }
+  },
+{
+    name: "Irrawaddy Dolphin",
+    scientific: "Orcaella brevirostris",
+    type: "Endangered marine mammal",
+    habitat: "Shallow coastal waters and estuaries of the Iloilo–Guimaras Strait",
+    description: "A rare coastal dolphin recognized by its rounded forehead and lack of a distinct beak. The small population in the Iloilo–Guimaras Strait faces serious conservation challenges, including fishing interactions and habitat disturbance.",
+    image: "./images/irrawaddy-dolphin.jpeg"
+},
+{
+    name: "Hawksbill Sea Turtle",
+    scientific: "Eretmochelys imbricata",
+    type: "Critically endangered marine reptile",
+    habitat: "Coral reefs, shallow coastal waters, and nesting beaches around Guimaras",
+    description: "A critically endangered marine turtle recognized by its pointed, bird-like beak and beautifully patterned shell. Documented nesting records in Lawi, Guimaras highlight the importance of protecting coastal nesting habitats.",
+    image: "./images/hawksbill-turtle.jpeg"
+}
 ];
 
 
