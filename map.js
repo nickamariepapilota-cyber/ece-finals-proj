@@ -119,30 +119,31 @@ document.addEventListener('DOMContentLoaded', function () {
             description: "A valuable native tree known for its beautiful wood and ecological importance.",
             image: "./images/narra.jpg"
         },
-        {
-            name: "Banana Bush",
-            scientific: "Tabernaemontana pandacaqui",
-            type: "Flowering shrub",
-            habitat: "Tropical forests, forest margins, and coastal areas of the Philippines, including the Visayas",
-            description: "A native flowering shrub known for its distinctive orange, banana-shaped fruits and glossy green leaves.",
-            image: "./images/banana-bush.jpeg"
-        },
-         {
-            name: "Philippine Dillenia",
-            scientific: "Dillenia philippinensis",
-            type: "Evergreen flowering tree",
-            habitat: "Lowland primary and secondary forests of Panay, Negros, Cebu, Bohol, Leyte, and other Philippine islands",
-            description: "A Philippine-native tree known for its large glossy leaves and beautiful white flowers with prominent yellow stamens. Produces sour, apple-like fruits traditionally used in Filipino dishes, sauces, and preserves.",
-            image: "./images/katmon.jpeg"
-          },
-          {
-            name: "Philippine Ground Orchid",
-            scientific: "Spathoglottis plicata",
-            type: "Terrestrial flowering orchid",
-            habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
-            description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
-            image: "./images/ground-orchid.jpeg"
-          }
+        
+{
+    name: "Banana Bush",
+    scientific: "Tabernaemontana pandacaqui",
+    type: "Native flowering shrub",
+    habitat: "Forest margins, thickets, limestone areas, and open habitats across the Philippines, including documented localities throughout the Visayas",
+    description: "A widespread Philippine-native shrub with glossy green leaves, milky sap, and distinctive paired fruits. Also known as Pandakaki, it occurs across many Philippine islands.",
+    image: "./images/banana-bush.jpeg"
+},
+{
+    name: "Katmon",
+    scientific: "Dillenia philippinensis",
+    type: "Evergreen flowering tree",
+    habitat: "Lowland and medium-elevation forests in the Philippines, with documented Visayan records from Panay, Cebu, Guimaras, Leyte, and Samar",
+    description: "A Philippine-endemic tree recognized by its large glossy leaves and attractive white flowers with prominent yellow stamens. Its sour, fleshy fruits are traditionally used in Filipino food preparations.",
+    image: "./images/katmon.jpeg"
+},
+{
+    name: "Philippine Ground Orchid",
+    scientific: "Spathoglottis plicata",
+    type: "Terrestrial flowering orchid",
+    habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
+    description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
+    image: "./images/ground-orchid.jpeg"
+}
     ];
 
 
