@@ -1393,434 +1393,88 @@ footer {
     }
 }
 
-
 /* =========================================
-   WILDVISAYAS — SOFT RAINFOREST THEME
+   BUTTON COLOR THEME
 ========================================= */
 
-:root {
-    --home-deep: #253e30;
-    --home-forest: #405b49;
-    --home-sage: #a7b59b;
-    --home-cream: #f7f5ed;
-    --home-paper: #eeede3;
-    --home-pale: #e4e8dc;
-    --home-orange: #c87b4c;
-
-    --home-text: #344638;
-    --home-muted: #68786a;
-    --home-card: #ffffff;
-    --home-border: #d6dcd0;
-}
-
-/* GLOBAL */
-
-body:has(.hero) {
-    background: var(--home-cream);
-    color: var(--home-text);
-}
-
-/* NAVIGATION */
-
-body:has(.hero) .navbar {
-    background: rgba(247, 245, 237, 0.96);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .logo {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .logo span {
-    color: var(--home-orange);
-}
-
-body:has(.hero) .nav-links a {
-    color: var(--home-text);
-}
-
-body:has(.hero) .nav-links a:hover {
-    color: var(--home-orange);
-}
-
-body:has(.hero) .nav-cta {
-    background: var(--home-forest);
-    color: white !important;
-}
-
-/* HERO */
-
-body:has(.hero) .hero {
-    background: var(--home-cream);
-}
-
-body:has(.hero) .hero-content h1 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .hero-content h1 em {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .hero-content > p {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .hero-note {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .hero-art {
-    background: var(--home-forest);
-}
-
-body:has(.hero) .primary-btn {
-    background: var(--home-orange);
-    color: white;
-}
-
-body:has(.hero) .primary-btn:hover {
-    background: #ad6841;
-}
-
-/* SECTION BACKGROUNDS */
-
-body:has(.hero) .wildlife-section {
-    background: var(--home-cream);
-}
-
-body:has(.hero) .wildlife-section.section-alt {
-    background: var(--home-pale);
-}
-
-body:has(.hero) .simulator-section {
-    background: var(--home-cream);
-}
-
-body:has(.hero) .simulator-section.section-alt {
-    background: var(--home-pale);
-}
-
-body:has(.hero) .wv-map-section {
-    background: var(--home-pale);
-}
-
-/* HEADINGS */
-
-body:has(.hero) .section-heading h2,
-body:has(.hero) .wv-map-heading h2 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .section-heading h2 em {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .section-heading p,
-body:has(.hero) .wv-map-heading p {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .eyebrow {
-    color: var(--home-forest);
-}
-
-/* ANIMAL AND PLANT CARDS */
-
-body:has(.hero) .animal-card {
-    background: var(--home-card);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .animal-content h3 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .animal-number {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .scientific-name {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .animal-description {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .image-tag {
-    background: rgba(247, 245, 237, 0.95);
-    color: var(--home-deep);
-}
-
-body:has(.hero) .status {
-    background: var(--home-pale);
-    color: var(--home-forest);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .learn-btn {
-    color: var(--home-forest);
-    border-color: var(--home-forest);
-}
-
-body:has(.hero) .animal-details h4 {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .animal-details p {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .carousel-controls button {
-    background: white;
-    color: var(--home-forest);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .carousel-controls button:hover {
-    background: var(--home-forest);
-    color: white;
-}
-
-body:has(.hero) .carousel-dots button.active {
-    background: var(--home-orange);
-}
-
-/* BIODIVERSITY MAP */
-
-body:has(.hero) .wv-map-highlight,
-body:has(.hero) .wv-map-frame,
-body:has(.hero) .wv-map-panel {
-    background: white;
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .wv-map-panel h3 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .wv-map-panel p {
-    color: var(--home-muted);
-}
-
-body:has(.hero) .wv-map-search input {
-    background: white;
-    color: var(--home-text);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .wv-filter-btn {
-    background: white;
-    color: var(--home-forest);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .wv-filter-btn.is-active,
-body:has(.hero) .wv-filter-btn:hover {
-    background: var(--home-forest);
-    color: white;
-}
-
-body:has(.hero) .wv-map-highlight strong {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .wv-map-highlight span {
-    color: var(--home-muted);
-}
-
-/* MAP POPUPS */
-
-body:has(.hero) .leaflet-popup-content-wrapper,
-body:has(.hero) .leaflet-popup-tip {
-    background: white;
-    color: var(--home-text);
-}
-
-body:has(.hero) .leaflet-popup-content h3,
-body:has(.hero) .leaflet-popup-content strong {
-    color: var(--home-forest);
-}
-
-/* SPECIES MODAL */
-
-body:has(.hero) .wv-modal-overlay {
-    background: rgba(23, 44, 34, 0.75);
-}
-
-body:has(.hero) .wv-modal-content {
-    background: var(--home-cream);
-    color: var(--home-text);
-}
-
-body:has(.hero) .wv-modal-body h2 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .wv-modal-body h3 {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .wv-modal-body p {
-    color: var(--home-muted);
-}
-
-/* MISSION */
-
-body:has(.hero) .mission-section {
-    background: var(--home-pale);
-}
-
-body:has(.hero) .mission-section h2 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .mission-section h2 em {
-    color: var(--home-forest);
-}
-
-body:has(.hero) .mission-content {
-    color: var(--home-muted);
-}
-
-/* SIMULATORS */
-
-body:has(.hero) .simulator-controls,
-body:has(.hero) .simulator-results {
-    background: white;
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .simulator-controls h3,
-body:has(.hero) .simulator-results h3 {
-    color: var(--home-deep);
-}
-
-body:has(.hero) .simulator-controls label {
-    color: var(--home-text);
-}
-
-body:has(.hero) .simulator-controls select,
-body:has(.hero) .simulator-controls input[type="number"] {
-    background: var(--home-cream);
-    color: var(--home-text);
-    border-color: var(--home-border);
-}
-
-body:has(.hero) .simulator-controls input[type="range"] {
-    accent-color: var(--home-forest);
-}
-
-body:has(.hero) .simulator-controls button:not(.lab-preset),
-body:has(.hero) .lab-bridge-btn {
-    background: var(--home-forest);
-    color: white;
-}
-
-body:has(.hero) .simulator-controls button:not(.lab-preset):hover,
-body:has(.hero) .lab-bridge-btn:hover {
-    background: var(--home-orange);
-}
-
-body:has(.hero) .lab-tab {
-    background: var(--home-cream);
-    color: var(--home-forest);
+/* Main buttons */
+.primary-btn,
+.nav-cta,
+#runSimulation,
+.simulator-controls button:not(.lab-preset),
+.lab-bridge-btn {
+    background: #d6a45d;
+    color: #253e30;
+    border: 1px solid #d6a45d;
+    transition: all 0.25s ease;
 }
 
-body:has(.hero) .lab-tab.is-active {
-    background: var(--home-forest);
-    color: white;
+/* Hover */
+.primary-btn:hover,
+.nav-cta:hover,
+#runSimulation:hover:not(:disabled),
+.simulator-controls button:not(.lab-preset):hover:not(:disabled),
+.lab-bridge-btn:hover {
+    background: #bd8741;
+    border-color: #bd8741;
+    color: #ffffff;
 }
 
-body:has(.hero) .lab-chart-box {
-    background: var(--home-cream);
-    border-color: var(--home-border);
+/* Secondary buttons */
+.carousel-controls button {
+    background: #ffffff;
+    color: #bd8741;
+    border-color: #d6a45d;
 }
 
-body:has(.hero) .sim-stat-card,
-body:has(.hero) .sim-chart-card,
-body:has(.hero) .plant-match-card {
-    background: var(--home-cream);
-    border-color: var(--home-border);
+.carousel-controls button:hover {
+    background: #d6a45d;
+    color: #253e30;
+    border-color: #d6a45d;
 }
 
-body:has(.hero) .sim-stat-card strong,
-body:has(.hero) .sim-chart-card h4,
-body:has(.hero) .growth-value {
-    color: var(--home-forest);
+/* Learn more buttons */
+.learn-btn {
+    color: #bd8741;
+    border-color: #d6a45d;
 }
 
-body:has(.hero) .sim-projected-badge {
-    background: var(--home-pale);
+.learn-btn:hover {
+    color: #253e30;
+    border-color: #bd8741;
 }
 
-body:has(.hero) .sim-projected-badge strong {
-    color: var(--home-deep);
+/* Plant lab tabs */
+.lab-tab.is-active {
+    background: #d6a45d;
+    color: #253e30;
+    border-color: #d6a45d;
 }
 
-body:has(.hero) .projection-table {
-    color: var(--home-text);
+/* Plant lab presets */
+.simulator-controls .lab-preset:hover:not(:disabled) {
+    background: #d6a45d;
+    color: #253e30;
+    border-color: #d6a45d;
 }
 
-body:has(.hero) .projection-table thead th {
-    background: var(--home-forest);
-    color: white;
+/* Range sliders */
+.simulator-controls input[type="range"] {
+    accent-color: #bd8741;
 }
 
-/* ACTION SECTION */
-
-body:has(.hero) .action-section {
-    background: var(--home-forest);
-    color: white;
-}
-
-body:has(.hero) .action-section h2,
-body:has(.hero) .action-section h2 em {
-    color: var(--home-cream);
-}
-
-body:has(.hero) .action-section h2 em {
-    color: #c6d3bd;
-}
-
-body:has(.hero) .action-section > p {
-    color: #e1e8dd;
-}
-
-body:has(.hero) .action-section .light-btn {
-    background: var(--home-orange);
-    color: white;
-}
-
-/* FOOTER */
-
-body:has(.hero) footer {
-    background: var(--home-deep);
-    color: var(--home-cream);
+/* Carousel active dots */
+.carousel-dots button.active {
+    background: #d6a45d;
 }
 
-body:has(.hero) footer h3 {
-    color: var(--home-cream);
+/* Action button */
+.light-btn {
+    background: #d6a45d;
+    color: #253e30;
 }
-
-body:has(.hero) .footer-note {
-    color: #c1cdbd;
-}
-
-/* MOBILE NAVIGATION */
 
-@media (max-width: 850px) {
-    body:has(.hero) .nav-links {
-        background: var(--home-cream);
-        border-color: var(--home-border);
-    }
-
-    body:has(.hero) .nav-links a {
-        color: var(--home-deep);
-    }
+.light-btn:hover {
+    background: #bd8741;
+    color: #ffffff;
 }
-
-
-
-
