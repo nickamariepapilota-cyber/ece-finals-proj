@@ -118,6 +118,14 @@ document.addEventListener('DOMContentLoaded', function () {
             habitat: "Philippine forests",
             description: "A valuable native tree known for its beautiful wood and ecological importance.",
             image: "./images/narra.jpg"
+        },
+        {
+            name: "Banana Bush",
+            scientific: "Tabernaemontana pandacaqui",
+            type: "Flowering shrub",
+            habitat: "Tropical forests, forest margins, and coastal areas of the Philippines, including the Visayas",
+            description: "A native flowering shrub known for its distinctive orange, banana-shaped fruits and glossy green leaves.",
+            image: "./images/banana-bush.jpeg"
         }
     ];
 
