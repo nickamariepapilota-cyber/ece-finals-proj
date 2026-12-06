@@ -346,40 +346,64 @@ if (
     });
   }
 
-  async function initializeSimulator() {
-    runSimulation.disabled = true;
+ 
+async function initializeSimulator() {
+  runSimulation.disabled = true;
 
-    if (typeof createPopulationSimulator !== "function") {
-      simulationOutput.innerHTML =
-        "<h3>Simulator unavailable</h3>" +
-        "<p>WebAssembly could not be loaded. Check the generated files.</p>";
-      return;
-    }
-
-    try {
-      populationModule = await createPopulationSimulator();
-
-      const speciesCount = populationModule._get_species_count();
-
-      if (speciesCount !== animals.length) {
-        throw new Error("Species database mismatch.");
-      }
-
-      runSimulation.disabled = false;
-
-      simulationOutput.innerHTML =
-        "<h3>Ready to explore!</h3>" +
-        "<p>Select a species and adjust the environmental conditions.</p>";
-    } catch (error) {
-      console.error("Simulator initialization failed:", error);
-
-      simulationOutput.innerHTML =
-        "<h3>Unable to initialize simulator</h3>" +
-        "<p>Please check the WebAssembly files and try again.</p>";
-
-      runSimulation.disabled = true;
-    }
+  if (typeof createPopulationSimulator !== "function") {
+    simulationOutput.innerHTML =
+      "<h3>Simulator unavailable</h3>" +
+      "<p>WebAssembly could not be loaded. Check the generated files.</p>";
+    return;
   }
+
+  try {
+    populationModule = await createPopulationSimulator();
+
+    const speciesCount = populationModule._get_species_count();
+
+    // The C simulator currently supports seven terrestrial species.
+    const simulatorSpeciesCount = 7;
+
+    if (speciesCount !== simulatorSpeciesCount) {
+      throw new Error(
+        `Species count mismatch. C database: ${speciesCount}, expected: ${simulatorSpeciesCount}.`
+      );
+    }
+
+    // Verify that all required WASM functions exist.
+    const requiredFunctions = [
+      "_get_initial_population",
+      "_get_population_at_year",
+      "_project_population"
+    ];
+
+    for (const functionName of requiredFunctions) {
+      if (typeof populationModule[functionName] !== "function") {
+        throw new Error(`Missing WebAssembly function: ${functionName}`);
+      }
+    }
+
+    runSimulation.disabled = false;
+
+    simulationOutput.innerHTML =
+      "<h3>Ready to explore!</h3>" +
+      "<p>Select a species and adjust the environmental conditions.</p>";
+
+    console.log("Population simulator initialized successfully.");
+    console.log("Species supported:", speciesCount);
+
+  } catch (error) {
+    console.error("Simulator initialization failed:", error);
+
+    simulationOutput.innerHTML =
+      "<h3>Unable to initialize simulator</h3>" +
+      `<p>${error.message}</p>`;
+
+    runSimulation.disabled = true;
+  }
+}
+
 
   forestInput.addEventListener("input", () => {
     forestDisplay.textContent = forestInput.value + "%";
