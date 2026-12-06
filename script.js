@@ -585,7 +585,25 @@ const plants = [
     habitat: "Moist grasslands, forest margins, and open areas throughout the Philippines, including Panay, Negros, Cebu, and other Visayan islands",
     description: "A hardy terrestrial orchid recognized by its pleated green leaves and clusters of vibrant purple to pink flowers. Unlike epiphytic orchids, it grows directly in the soil and is commonly cultivated as an ornamental plant.",
     image: "./images/ground-orchid.jpeg"
-  }
+  },
+  {
+    name: "Wallis Giant Orchid",
+    scientific: "Grammatophyllum wallisii",
+    type: "Critically endangered epiphytic orchid",
+    habitat: "Humid lowland forests of Samar and Leyte, growing on large trees",
+    description: "A spectacular Philippine-native orchid known for its enormous clusters of yellow flowers marked with brown spots and its long, cane-like pseudobulbs. It is listed as Critically Endangered under the Philippine national threatened-species list.",
+    image: "./images/wallis-giant-orchid.jpeg"
+
+},
+
+{
+    name: "Gapas-gapas",
+    scientific: "Camptostemon philippinensis",
+    type: "Endangered mangrove tree",
+    habitat: "Mangrove forests and tidal wetlands, including documented localities in Tacloban City, Leyte",
+    description: "A rare Philippine-native mangrove tree that grows in coastal wetlands and tidal channels. It is classified as Endangered under DENR Administrative Order No. 2017-11. Protecting its mangrove habitat is important for coastal biodiversity.",
+    image: "./images/gapas-gapas.jpeg"
+}
 ];
 
 const plantImage = document.getElementById("plantImage");
