@@ -93,9 +93,9 @@
     line-height: 1.75;
 }
 
-/* =========================================
+/*
    MAP HIGHLIGHTS
-========================================= */
+*/
 
 .wv-map-highlights {
     display: grid;
@@ -140,9 +140,9 @@
     font-size: .73rem;
 }
 
-/* =========================================
+/*
    SEARCH AND FILTER TOOLS
-========================================= */
+*/
 
 .wv-map-tools {
     max-width: 1200px;
@@ -222,9 +222,9 @@
     box-shadow: 0 5px 12px rgba(53, 91, 61, .16);
 }
 
-/* =========================================
+/*
    MAP AND INFORMATION PANEL LAYOUT
-========================================= */
+*/
 
 .wv-map-layout {
     display: grid;
@@ -235,9 +235,9 @@
     align-items: stretch;
 }
 
-/* =========================================
+/*
    MAP CONTAINER
-========================================= */
+*/
 
 .wv-map-frame {
     min-width: 0;
@@ -265,9 +265,9 @@
     line-height: 1.5;
 }
 
-/* =========================================
+/*
    INFORMATION PANEL
-========================================= */
+*/
 
 .wv-map-panel {
     display: flex;
@@ -301,9 +301,9 @@
     line-height: 1.7;
 }
 
-/* =========================================
+/*
    SPECIES RESULTS
-========================================= */
+*/
 
 .wv-map-results {
     display: grid;
@@ -411,9 +411,9 @@
     letter-spacing: .04em;
 }
 
-/* =========================================
+/* 
    SOURCE AND EMPTY STATE
-========================================= */
+*/
 
 .wv-map-source-note {
     margin: auto 0 0;
@@ -438,9 +438,9 @@
     text-align: center;
 }
 
-/* =========================================
+/*
    CUSTOM LEAFLET MARKERS
-========================================= */
+*/
 
 .wv-leaflet-pin {
     display: grid;
@@ -460,9 +460,9 @@
     transform: rotate(45deg);
 }
 
-/* =========================================
+/*
    LEAFLET POPUPS AND CONTROLS
-========================================= */
+*/
 
 .leaflet-popup-content-wrapper {
     border-radius: 13px !important;
@@ -498,9 +498,9 @@
     filter: saturate(.78) sepia(.08);
 }
 
-/* =========================================
+/*
    SPECIES DETAILS MODAL
-========================================= */
+*/
 
 .wv-modal {
     position: fixed;
@@ -661,9 +661,9 @@
     line-height: 1.8;
 }
 
-/* =========================================
+/*
    TABLET RESPONSIVENESS
-========================================= */
+*/
 
 @media (max-width: 850px) {
 
@@ -685,9 +685,9 @@
 
 }
 
-/* =========================================
+/*
    MOBILE RESPONSIVENESS
-========================================= */
+*/
 
 @media (max-width: 560px) {
 
@@ -759,9 +759,9 @@
 
 }
 
-/* =========================================
+/*
    REDUCED MOTION ACCESSIBILITY
-========================================= */
+*/
 
 @media (prefers-reduced-motion: reduce) {
 
