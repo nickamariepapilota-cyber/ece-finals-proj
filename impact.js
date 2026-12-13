@@ -1,171 +1,357 @@
 
-/* =====================================
-   WILDVISAYAS IMPACT DASHBOARD
-===================================== */
+/* ==================================================
+   WILDVISAYAS — CONSERVATION IMPACT DASHBOARD
+================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    const dashboard = document.querySelector("#impact-dashboard");
+    const dashboard = document.getElementById("impact-dashboard");
 
     if (!dashboard) return;
 
-    // ANIMATED STATISTICS
+
+    /* ==============================================
+       1. ANIMATED COUNTERS
+    ============================================== */
+
     const counters = dashboard.querySelectorAll(".impact-counter");
 
-    function animateCounters() {
-        counters.forEach(counter => {
-            if (counter.dataset.animated === "true") return;
+    let countersStarted = false;
 
-            counter.dataset.animated = "true";
+    function animateCounters() {
+
+        if (countersStarted) return;
+
+        countersStarted = true;
+
+        counters.forEach(counter => {
 
             const target = Number(counter.dataset.target);
-            const duration = 1500;
+
+            if (!Number.isFinite(target)) return;
+
+            const duration = 1300;
             const startTime = performance.now();
 
-            function updateCounter(currentTime) {
-                const progress = Math.min(
-                    (currentTime - startTime) / duration,
-                    1
-                );
+            function update(currentTime) {
 
+                const elapsed = currentTime - startTime;
+
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Smooth ease-out animation
                 const eased = 1 - Math.pow(1 - progress, 3);
 
-                counter.textContent = Math.floor(target * eased);
+                counter.textContent = Math.round(target * eased);
 
                 if (progress < 1) {
-                    requestAnimationFrame(updateCounter);
+                    requestAnimationFrame(update);
                 } else {
                     counter.textContent = target;
                 }
             }
 
-            requestAnimationFrame(updateCounter);
+            requestAnimationFrame(update);
+
         });
     }
 
-    // START COUNTERS WHEN DASHBOARD IS VISIBLE
+
+    /* ==============================================
+       2. START COUNTERS WHEN VISIBLE
+    ============================================== */
+
     if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounters();
-                    observer.disconnect();
-                }
-            });
-        }, { threshold: 0.2 });
 
-        observer.observe(dashboard);
+        const counterObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    animateCounters();
+
+                    counterObserver.disconnect();
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.25
+        });
+
+        counterObserver.observe(dashboard);
+
     } else {
+
         animateCounters();
+
     }
 
-    // CHECK CHART.JS
+
+    /* ==============================================
+       3. CHECK CHART.JS
+    ============================================== */
+
     if (typeof Chart === "undefined") {
-        dashboard.querySelectorAll(".impact-chart-wrapper").forEach(wrapper => {
-            wrapper.innerHTML =
-                "<p>Charts are unavailable. Please check your internet connection and Chart.js script.</p>";
-        });
+
+        dashboard.querySelectorAll(".impact-chart-container, .impact-doughnut-wrap")
+            .forEach(container => {
+
+                container.innerHTML = `
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        height:100%;
+                        min-height:180px;
+                        padding:20px;
+                        color:#7c887b;
+                        text-align:center;
+                        font-size:13px;
+                        line-height:1.7;
+                    ">
+                        Charts could not load.
+                        Please check your internet connection
+                        and Chart.js script.
+                    </div>
+                `;
+
+            });
+
         return;
     }
 
-    // HABITAT TREND CHART
-    const habitatCanvas = document.getElementById("habitatChart");
 
-    if (habitatCanvas) {
-        new Chart(habitatCanvas, {
-            type: "line",
+    /* ==============================================
+       4. GLOBAL CHART SETTINGS
+    ============================================== */
 
-            data: {
-                labels: ["2021", "2022", "2023", "2024", "2025", "2026"],
+    Chart.defaults.font.family = "inherit";
 
-                datasets: [{
-                    label: "Illustrative Habitat Index",
-                    data: [85, 78, 82, 70, 75, 80],
+    Chart.defaults.color = "#7c887b";
 
-                    borderColor: "#5d895e",
-                    backgroundColor: "rgba(93, 137, 94, 0.13)",
+    Chart.defaults.plugins.tooltip.backgroundColor = "#294b37";
 
-                    fill: true,
-                    tension: 0.4,
+    Chart.defaults.plugins.tooltip.titleColor = "#ffffff";
 
-                    pointBackgroundColor: "#426b45",
-                    pointRadius: 5,
-                    pointHoverRadius: 7
-                }]
-            },
+    Chart.defaults.plugins.tooltip.bodyColor = "#edf2e7";
 
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
+    Chart.defaults.plugins.tooltip.padding = 12;
 
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: "bottom"
-                    }
-                },
+    Chart.defaults.plugins.tooltip.cornerRadius = 8;
 
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100,
-                        grid: {
-                            color: "#edf0e8"
-                        }
-                    },
 
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-    }
+    /* ==============================================
+       5. EDUCATIONAL RESOURCES BAR CHART
+    ============================================== */
 
-    // SPECIES STATUS CHART
-    const speciesCanvas = document.getElementById("speciesChart");
+    const resourcesCanvas = document.getElementById(
+        "impactResourcesChart"
+    );
 
-    if (speciesCanvas) {
-        new Chart(speciesCanvas, {
-            type: "doughnut",
+    if (resourcesCanvas) {
+
+        new Chart(resourcesCanvas, {
+
+            type: "bar",
 
             data: {
+
                 labels: [
-                    "Illustrative Category A",
-                    "Illustrative Category B",
-                    "Illustrative Category C"
+                    "Wildlife",
+                    "Flora",
+                    "Map Areas",
+                    "Learning Tools"
                 ],
 
                 datasets: [{
-                    data: [45, 30, 25],
+
+                    label: "Number of resources",
+
+                    data: [7, 4, 7, 2],
 
                     backgroundColor: [
-                        "#527d50",
-                        "#a6bd83",
-                        "#e4bd79"
+                        "#527b55",
+                        "#a8bd91",
+                        "#78966c",
+                        "#c7d4a5"
                     ],
 
-                    borderWidth: 3,
-                    borderColor: "#ffffff",
-                    hoverOffset: 10
+                    borderRadius: 6,
+
+                    borderSkipped: false,
+
+                    maxBarThickness: 48
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+
                 maintainAspectRatio: false,
 
-                cutout: "65%",
+                animation: {
+                    duration: 1200,
+                    easing: "easeOutQuart"
+                },
 
                 plugins: {
+
                     legend: {
-                        position: "bottom"
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: context => {
+                                return ` ${context.parsed.y} resources`;
+                            }
+
+                        }
+
                     }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        suggestedMax: 8,
+
+                        ticks: {
+                            precision: 0,
+                            stepSize: 2,
+                            padding: 10
+                        },
+
+                        grid: {
+                            color: "#edf0e8",
+                            drawBorder: false
+                        },
+
+                        border: {
+                            display: false
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        },
+
+                        border: {
+                            display: false
+                        },
+
+                        ticks: {
+                            maxRotation: 0,
+                            minRotation: 0,
+                            font: {
+                                size: 10
+                            }
+                        }
+
+                    }
+
                 }
+
             }
+
         });
+
+    }
+
+
+    /* ==============================================
+       6. WILDLIFE AND FLORA DOUGHNUT CHART
+    ============================================== */
+
+    const collectionCanvas = document.getElementById(
+        "impactCollectionChart"
+    );
+
+    if (collectionCanvas) {
+
+        new Chart(collectionCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Wildlife Profiles",
+                    "Flora Profiles"
+                ],
+
+                datasets: [{
+
+                    data: [7, 4],
+
+                    backgroundColor: [
+                        "#527b55",
+                        "#c5d29c"
+                    ],
+
+                    borderColor: "#fffefa",
+
+                    borderWidth: 5,
+
+                    hoverOffset: 7
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                cutout: "76%",
+
+                animation: {
+                    animateRotate: true,
+                    animateScale: true,
+                    duration: 1200
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: context => {
+                                return ` ${context.label}: ${context.raw}`;
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
     }
 
 });
